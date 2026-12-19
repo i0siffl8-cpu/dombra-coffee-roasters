@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Montserrat:wght@200;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=8">
-  <link rel="stylesheet" href="css/main.css?v=8">
-  <link rel="stylesheet" href="css/shop.css?v=8">
+  <link rel="stylesheet" href="css/tokens.css?v=9">
+  <link rel="stylesheet" href="css/main.css?v=9">
+  <link rel="stylesheet" href="css/shop.css?v=9">
 </head>
 <body>
 
@@ -311,73 +311,129 @@
           </div>
         </div>
 
-        <div class="roast-grid">
-          <div class="roast-visual" data-reveal="scale">
-            <img class="roast-visual__img is-active" src="assets/brand/real-1.webp" style="object-position:75% 42%;" alt="Марк и ростер Stronghold S7 Pro">
-            <img class="roast-visual__img" src="assets/images/coffee-craft.jpg" alt="Карамелизация зерна">
-            <img class="roast-visual__img" src="assets/images/espresso-dark.jpg" alt="Точность веса и первый крэк">
-            <img class="roast-visual__img" src="assets/brand/real-2.webp" style="object-position:50% 60%;" alt="Свежие пачки рядом с ростером S7">
+        <!-- Интерактивный Scroll-Driven театр обжарки -->
+        <div class="roast-scroll-track" id="roast-scroll-track">
+          <div class="roast-sticky-stage">
+            <div class="roast-thermal-glow" id="roast-thermal-glow" aria-hidden="true"></div>
 
-            <div class="roast-visual__overlay">
-              <div class="roast-telemetry">
-                <span class="roast-pill" id="roast-tag">01 · СУШКА</span>
-                <div class="roast-temp-readout" id="roast-temp">162<span class="deg-unit">°C</span></div>
+            <div class="roast-stage-bar">
+              <span class="roast-scroll-hint" data-i18n="roast_scroll_hint">Листайте вниз, чтобы прожарить партию</span>
+              <div class="roast-progress-rail" aria-hidden="true">
+                <div class="roast-progress-fill" id="roast-progress-fill"></div>
+              </div>
+              <span class="roast-timer-readout" id="roast-timer">00:00</span>
+            </div>
+
+            <div class="roast-grid">
+              <div class="roast-visual">
+                <img class="roast-visual__img is-active" src="assets/brand/real-1.webp" style="object-position:75% 42%;" alt="Марк и ростер Stronghold S7 Pro">
+                <img class="roast-visual__img" src="assets/images/coffee-craft.jpg" alt="Карамелизация зерна">
+                <img class="roast-visual__img" src="assets/images/espresso-dark.jpg" alt="Точность веса и первый крэк">
+                <img class="roast-visual__img" src="assets/brand/real-2.webp" style="object-position:50% 60%;" alt="Свежие пачки рядом с ростером S7">
+
+                <div class="roast-visual__overlay">
+                  <div class="roast-telemetry">
+                    <span class="roast-pill" id="roast-tag">01 · СУШКА</span>
+                    <div class="roast-temp-readout" id="roast-temp">160<span class="deg-unit">°C</span></div>
+                  </div>
+
+                  <!-- Живое трансформирующееся кофейное зерно по центру сцены -->
+                  <div class="roast-bean-orb" id="roast-bean-orb" aria-hidden="true">
+                    <span class="roast-crack-ring roast-crack-ring--1"></span>
+                    <span class="roast-crack-ring roast-crack-ring--2"></span>
+                    <span class="roast-crack-label" data-i18n="roast_crack_badge">✦ Первый крэк</span>
+                    <svg class="roast-bean-svg" id="roast-bean-svg" viewBox="0 0 120 120" fill="none">
+                      <defs>
+                        <radialGradient id="beanGrad" cx="38%" cy="32%" r="68%">
+                          <stop offset="0%" id="bean-stop-hi" stop-color="#9ca676"/>
+                          <stop offset="55%" id="bean-stop-mid" stop-color="#6d7849"/>
+                          <stop offset="100%" id="bean-stop-lo" stop-color="#3c4427"/>
+                        </radialGradient>
+                      </defs>
+                      <!-- Объёмное кофейное зерно -->
+                      <ellipse cx="60" cy="60" rx="34" ry="46" fill="url(#beanGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                      <!-- Характерная S-образная бороздка кофейного зерна -->
+                      <path d="M62 16 C 50 38, 72 52, 60 62 C 48 72, 68 88, 58 104" stroke="rgba(12,8,5,0.72)" stroke-width="4.2" stroke-linecap="round"/>
+                      <path d="M63 17 C 52 38, 73 52, 61 62 C 50 72, 69 88, 59 103" stroke="rgba(255,245,225,0.34)" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="roast-curve-box">
+                    <!-- 3 шкалы тройного нагрева (Галоген / Воздух / Барабан) -->
+                    <div class="roast-heat-meters">
+                      <div class="heat-meter">
+                        <span data-i18n="roast_heat_rad">Галоген</span>
+                        <div class="heat-meter__track"><div class="heat-meter__fill" id="heat-rad" style="width:45%"></div></div>
+                      </div>
+                      <div class="heat-meter">
+                        <span data-i18n="roast_heat_air">Воздух</span>
+                        <div class="heat-meter__track"><div class="heat-meter__fill heat-meter__fill--air" id="heat-air" style="width:80%"></div></div>
+                      </div>
+                      <div class="heat-meter">
+                        <span data-i18n="roast_heat_drum">Барабан</span>
+                        <div class="heat-meter__track"><div class="heat-meter__fill heat-meter__fill--drum" id="heat-drum" style="width:60%"></div></div>
+                      </div>
+                    </div>
+
+                    <div class="roast-curve-label">
+                      <span data-i18n="roast_curve_lbl">Температура в ростере</span>
+                      <span id="roast-curve-time">00:00 / 11:30</span>
+                    </div>
+                    <svg class="roast-curve-svg" viewBox="0 0 520 96" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="roastGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#84a955"/>
+                          <stop offset="48%" stop-color="#e0a96d"/>
+                          <stop offset="100%" stop-color="#dc3538"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="roast-curve-bg" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14"/>
+                      <path class="roast-curve-path" id="roast-curve-path" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14"/>
+                      <circle class="roast-curve-dot" id="roast-curve-dot" cx="10" cy="86" r="6"/>
+                    </svg>
+                  </div>
+                </div>
               </div>
 
-              <div class="roast-curve-box">
-                <div class="roast-curve-label">
-                  <span data-i18n="roast_curve_lbl">Температура в ростере</span>
-                  <span>00:00 → 11:30</span>
-                </div>
-                <svg class="roast-curve-svg" viewBox="0 0 520 96" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="roastGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#7c3aed"/>
-                      <stop offset="45%" stop-color="#e0a96d"/>
-                      <stop offset="100%" stop-color="#dc3538"/>
-                    </linearGradient>
-                  </defs>
-                  <path class="roast-curve-bg" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14"/>
-                  <path class="roast-curve-path" id="roast-curve-path" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14" stroke-dasharray="1000" stroke-dashoffset="760"/>
-                  <circle class="roast-curve-dot" id="roast-curve-dot" cx="110" cy="74" r="6"/>
-                </svg>
+              <div class="roast-steps" id="roast-steps">
+                <button type="button" class="roast-step is-active" data-stage-idx="0">
+                  <span class="roast-step__bar"><span class="roast-step__bar-fill"></span></span>
+                  <span class="roast-step__num">01</span>
+                  <div>
+                    <h3 class="roast-step__title">Мягкий прогрев галогеном</h3>
+                    <p class="roast-step__text">Засыпаем до 850 г зелёного зерна в электрический ростер.</p>
+                  </div>
+                  <span class="roast-step__metric">162°C</span>
+                </button>
+                <button type="button" class="roast-step" data-stage-idx="1">
+                  <span class="roast-step__bar"><span class="roast-step__bar-fill"></span></span>
+                  <span class="roast-step__num">02</span>
+                  <div>
+                    <h3 class="roast-step__title">Карамелизация без дыма</h3>
+                    <p class="roast-step__text">Чистый электрический жар сохраняет сладость терруара.</p>
+                  </div>
+                  <span class="roast-step__metric">186°C</span>
+                </button>
+                <button type="button" class="roast-step" data-stage-idx="2">
+                  <span class="roast-step__bar"><span class="roast-step__bar-fill"></span></span>
+                  <span class="roast-step__num">03</span>
+                  <div>
+                    <h3 class="roast-step__title">Точка ритма — первый крэк</h3>
+                    <p class="roast-step__text">Точная настройка тепла под фильтр или эспрессо.</p>
+                  </div>
+                  <span class="roast-step__metric">201°C</span>
+                </button>
+                <button type="button" class="roast-step" data-stage-idx="3">
+                  <span class="roast-step__bar"><span class="roast-step__bar-fill"></span></span>
+                  <span class="roast-step__num">04</span>
+                  <div>
+                    <h3 class="roast-step__title">Охлаждение, проба и клапан</h3>
+                    <p class="roast-step__text">Каппинг и ручная фасовка в фирменные пачки.</p>
+                  </div>
+                  <span class="roast-step__metric">206°C</span>
+                </button>
               </div>
             </div>
-          </div>
-
-          <div class="roast-steps" id="roast-steps" data-reveal>
-            <button type="button" class="roast-step is-active">
-              <span class="roast-step__num">01</span>
-              <div>
-                <h3 class="roast-step__title">Мягкий прогрев галогеном</h3>
-                <p class="roast-step__text">Засыпаем до 850 г зелёного зерна в электрический ростер.</p>
-              </div>
-              <span class="roast-step__metric">162°C</span>
-            </button>
-            <button type="button" class="roast-step">
-              <span class="roast-step__num">02</span>
-              <div>
-                <h3 class="roast-step__title">Карамелизация без дыма</h3>
-                <p class="roast-step__text">Чистый электрический жар сохраняет сладость терруара.</p>
-              </div>
-              <span class="roast-step__metric">186°C</span>
-            </button>
-            <button type="button" class="roast-step">
-              <span class="roast-step__num">03</span>
-              <div>
-                <h3 class="roast-step__title">Точка ритма — первый крэк</h3>
-                <p class="roast-step__text">Точная настройка тепла под фильтр или эспрессо.</p>
-              </div>
-              <span class="roast-step__metric">201°C</span>
-            </button>
-            <button type="button" class="roast-step">
-              <span class="roast-step__num">04</span>
-              <div>
-                <h3 class="roast-step__title">Охлаждение, проба и клапан</h3>
-                <p class="roast-step__text">Каппинг и ручная фасовка в фирменные пачки.</p>
-              </div>
-              <span class="roast-step__metric">206°C</span>
-            </button>
           </div>
         </div>
       </div>
@@ -841,10 +897,10 @@
   </nav>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/i18n.js?v=8"></script>
-  <script src="js/catalog-data.js?v=8"></script>
-  <script src="js/webgl-pack.js?v=8"></script>
-  <script src="js/animations.js?v=8"></script>
-  <script src="js/shop.js?v=8"></script>
+  <script src="js/i18n.js?v=9"></script>
+  <script src="js/catalog-data.js?v=9"></script>
+  <script src="js/webgl-pack.js?v=9"></script>
+  <script src="js/animations.js?v=9"></script>
+  <script src="js/shop.js?v=9"></script>
 </body>
 </html>
