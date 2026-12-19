@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOMBRA COFFEE ROASTERS — Specialty Coffee Roastery Almaty · #FindYourRhythm</title>
+  <meta name="description" content="Dombra Coffee Roasters — независимая спешелти-обжарочная в Алматы. Свежее зерно 250 г и 1 кг, Dombra Drip, опт для кофеен и English Speaking Club.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Montserrat:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css?v=8">
+  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/shop.css?v=8">
+</head>
+<body>
+
+  <!-- ================= 0. PRELOADER ================= -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__strings">
+      <div class="preloader__string"></div>
+      <div class="preloader__string"></div>
+    </div>
+    <div class="preloader__logo">DOM<br>BRA</div>
+    <div class="preloader__meta">
+      <span>ALMATY ROASTERY</span>
+      <span class="preloader__temp" id="preloader-temp">158°C</span>
+      <span>#FINDYOURRHYTHM</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. FLOATING EDITORIAL HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <!-- Главный логотип с морфингом в ДОМБРУ по наведению -->
+    <a href="#hero" class="brand-logo brand-logo--morph" aria-label="Dombra Coffee Roasters — На главную">
+      <span class="brand-logo__text">
+        <span class="brand-logo__mark"><span>DOM</span><span>BRA</span></span>
+        <span class="brand-logo__sub">COFFEE ROASTERS</span>
+      </span>
+      <span class="brand-logo__dombra" aria-hidden="true">
+        <svg viewBox="0 0 124 46" fill="none">
+          <!-- Каплевидный корпус казахской домбры -->
+          <path class="dombra-body-path" d="M12 23 C12 10, 26 6, 40 12 C48 15, 53 19, 57 20 L57 26 C53 27, 48 31, 40 34 C26 40, 12 36, 12 23 Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Резонаторное отверстие (розетка) и порожек -->
+          <circle cx="31" cy="23" r="3.2" stroke="#e0a96d" stroke-width="1.6"/>
+          <line x1="21" y1="18.5" x2="21" y2="27.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Тонкий гриф и головка с двумя колками -->
+          <path class="dombra-neck-path" d="M57 20.5 L108 20.5 L118 18 L118 28 L108 25.5 L57 25.5" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Лады на грифе -->
+          <line x1="68" y1="20.5" x2="68" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <line x1="78" y1="20.5" x2="78" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <line x1="88" y1="20.5" x2="88" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <line x1="98" y1="20.5" x2="98" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <!-- Две золотые вибрирующие струны -->
+          <line class="dombra-str dombra-str--1" x1="21" y1="21.5" x2="114" y2="21.5" stroke="#e0a96d" stroke-width="1.2"/>
+          <line class="dombra-str dombra-str--2" x1="21" y1="24.5" x2="114" y2="24.5" stroke="#ffffff" stroke-width="1.2"/>
+          <!-- Два колка -->
+          <circle cx="113" cy="16" r="1.8" fill="#e0a96d"/>
+          <circle cx="113" cy="30" r="1.8" fill="#e0a96d"/>
+        </svg>
+      </span>
+    </a>
+
+    <!-- Лаконичная капсульная навигация (4 главные точки) -->
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="#catalog" class="site-nav__link" data-i18n="nav_shop">Магазин</a>
+      <a href="#roast" class="site-nav__link" data-i18n="nav_roaster">Обжарка</a>
+      <a href="#community" class="site-nav__link" data-i18n="nav_community">Комьюнити</a>
+      <a href="#b2b" class="site-nav__link" data-i18n="nav_wholesale">Опт</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Трёхязычность RU / KZ / EN -->
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang-btn="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang-btn="kk">KZ</button>
+        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+      </div>
+
+      <button type="button" class="sound-toggle" id="sound-toggle" title="Включить звук струн домбры">
+        <span class="sound-bars"><span></span><span></span><span></span></span>
+        <span class="sound-toggle__label" data-i18n="btn_sound">Звук</span>
+      </button>
+
+      <button type="button" class="cart-trigger" data-open-cart aria-label="Корзина">
+        <span data-i18n="btn_cart">Корзина</span>
+        <span class="cart-trigger__count">0</span>
+      </button>
+
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#catalog" class="mobile-menu__link" data-i18n="nav_shop">Магазин</a>
+    <a href="catalog.html" class="mobile-menu__link" data-i18n="nav_catalog_full">Каталог</a>
+    <a href="#roast" class="mobile-menu__link" data-i18n="nav_roaster">Обжарка</a>
+    <a href="#drip" class="mobile-menu__link">Dombra Drip</a>
+    <a href="#community" class="mobile-menu__link" data-i18n="nav_community">Комьюнити</a>
+    <a href="#b2b" class="mobile-menu__link" data-i18n="nav_wholesale">Опт</a>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button type="button" class="lang-btn is-active" data-lang-btn="ru" style="border:1px solid rgba(255,255,255,0.25); padding:8px 18px;">RU</button>
+      <button type="button" class="lang-btn" data-lang-btn="kk" style="border:1px solid rgba(255,255,255,0.25); padding:8px 18px;">KZ</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" style="border:1px solid rgba(255,255,255,0.25); padding:8px 18px;">EN</button>
+    </div>
+    <div class="mobile-menu__footer">
+      <a href="https://wa.me/77022563315" target="_blank" rel="noopener">+7 702 256 33 15</a>
+      <a href="https://www.instagram.com/dombracoffeeroasters/" target="_blank" rel="noopener">@dombracoffeeroasters</a>
+      <a href="https://t.me/dcrspeakingclub" target="_blank" rel="noopener">Telegram Club</a>
+    </div>
+  </div>
+
+  <!-- ================= 2. HERO + ИНТЕРАКТИВНАЯ WebGL 3D-ПАЧКА ================= -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__media">
+        <img class="hero__img" src="assets/images/hero-beans.jpg" alt="Свежеобжаренные зёрна Dombra Coffee Roasters">
+      </div>
+      <div class="hero__vignette"></div>
+
+      <!-- Две интерактивные физические струны домбры -->
+      <canvas class="dombra-strings-canvas" id="dombra-strings"></canvas>
+
+      <div class="hero__inner container">
+        <div>
+          <div class="hero__badge">
+            <span class="hero__pulse"></span>
+            <span data-i18n="hero_badge">Алматы · Люби кофе, люби людей</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_1">Жарим кофе</span></span>
+            <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_2">в своём темпе.</span></span>
+            <span class="hero__title-line"><span class="hero__title-word">Find your rhythm</span></span>
+          </h1>
+
+          <p class="hero__lead" data-i18n="hero_lead">
+            Независимая обжарочная в Алматы. Малые партии 100% арабики с доставкой домой и в кофейни — а по вторникам и воскресеньям собираем живой English Speaking Club.
+          </p>
+
+          <div class="hero__cta-row">
+            <a href="#catalog" class="btn btn--primary">
+              <span data-i18n="hero_cta_shop">Выбрать кофе</span> <span class="btn__arrow">→</span>
+            </a>
+            <a href="#club" class="btn btn--outline" data-i18n="hero_cta_club">
+              Speaking Club
+            </a>
+          </div>
+        </div>
+
+        <!-- Фирменная упаковка Dombra -->
+        <aside class="hero-3d-panel" id="pack3d-panel">
+          <div class="hero-3d-head">
+            <span data-i18n="pack_hint">Свежая партия · 250 г</span>
+            <span class="hero-3d-badge">↻ 360°</span>
+          </div>
+
+          <div class="webgl-pack-canvas" id="webgl-pack-canvas" aria-label="Упаковка кофе Dombra"></div>
+
+          <div class="pack3d-switcher" role="group" aria-label="Выбор сорта">
+            <button type="button" class="pack3d-pill is-active" data-pack3d-select="ethiopia-natural">Ethiopia</button>
+            <button type="button" class="pack3d-pill" data-pack3d-select="nicaragua-natural">Limoncillo</button>
+            <button type="button" class="pack3d-pill" data-pack3d-select="colombia-papayo">Papayo</button>
+            <button type="button" class="pack3d-pill" data-pack3d-select="rhythm-blend">Rhythm</button>
+          </div>
+
+          <div class="pack3d-bar">
+            <div style="min-width:0;">
+              <div class="hero__showcase-title" id="pack3d-title" style="font-size:1.12rem; margin-bottom:2px;">Ethiopia Natural</div>
+              <div class="hero__showcase-notes" id="pack3d-notes" style="font-size:0.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Тёмные ягоды · Мандарин · Лаванда</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+              <strong id="pack3d-price" style="font-size:1.05rem;">6 500 ₸</strong>
+              <button type="button" class="btn btn--accent btn--sm" id="pack3d-add-btn" data-quick-add="ethiopia-natural">
+                <span data-i18n="pack_add">В корзину</span> +
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero__bottom container">
+        <div class="hero__stats">
+          <div class="hero__stat" data-i18n="hero_stat_1"><strong>Электрический ростер</strong> чистый вкус</div>
+          <div class="hero__stat" data-i18n="hero_stat_2"><strong>до 89 SCA</strong> 250 г и 1 кг</div>
+          <div class="hero__stat" data-i18n="hero_stat_3"><strong>Вт и Вс</strong> Speaking Club</div>
+        </div>
+
+        <div class="hero__string-hint" data-i18n="hero_hint">
+          ✦ Покрутите пачку, чтобы рассмотреть
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. БЕГУЩАЯ ПОЛОСА ================= -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Love coffee, love people <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--art">#FINDYOURRHYTHM <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Small-batch roastery · Almaty <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Nicaragua Limoncillo 89 SCA <span class="marquee-dot"></span></span>
+        <span class="marquee-item">English Speaking Club <span class="marquee-dot"></span></span>
+        <!-- Дубль -->
+        <span class="marquee-item">Love coffee, love people <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--art">#FINDYOURRHYTHM <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Small-batch roastery · Almaty <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Nicaragua Limoncillo 89 SCA <span class="marquee-dot"></span></span>
+        <span class="marquee-item">English Speaking Club <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- ================= 4. КАТАЛОГ ЗЕРНА (CHROMA SPLIT HOVER) ================= -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--dark" data-i18n="cat_eyebrow">Зерно · 250 г и 1 кг</span>
+            <h2 class="section-title" data-i18n="cat_title">Свежее зерно и дрипы</h2>
+          </div>
+          <p class="section-desc section-desc--dark" data-i18n="cat_desc">
+            Жарим небольшими партиями в Алматы — кофе приезжает свежим, а не пролежавшим месяцы на складе. При желании смелем бесплатно под ваш способ заваривания.
+          </p>
+        </div>
+
+        <!-- Быстрый подбор -->
+        <div class="matcher-bar" data-reveal>
+          <div>
+            <span class="eyebrow" data-i18n="matcher_eyebrow">Не знаете, что взять?</span>
+            <div class="matcher-bar__title" data-i18n="matcher_title">Подберём лот<br>за два клика</div>
+          </div>
+
+          <div class="matcher-controls">
+            <div class="matcher-group">
+              <span class="matcher-group__label" data-i18n="matcher_q1">1. Как варите дома?</span>
+              <div class="matcher-pills">
+                <button type="button" class="matcher-pill" data-match-brew="filter" data-i18n="matcher_brew_filter">Воронка / Фильтр</button>
+                <button type="button" class="matcher-pill" data-match-brew="espresso" data-i18n="matcher_brew_espresso">Эспрессо / Машина</button>
+                <button type="button" class="matcher-pill" data-match-brew="turka" data-i18n="matcher_brew_turka">Турка / Гейзер</button>
+                <button type="button" class="matcher-pill" data-match-brew="drip" data-i18n="matcher_brew_drip">В кружке (Дрип)</button>
+              </div>
+            </div>
+
+            <div class="matcher-group">
+              <span class="matcher-group__label" data-i18n="matcher_q2">2. Какой вкус ближе?</span>
+              <div class="matcher-pills">
+                <button type="button" class="matcher-pill" data-match-flavor="chocolate" data-i18n="matcher_fl_choc">Шоколад и карамель</button>
+                <button type="button" class="matcher-pill" data-match-flavor="fruity" data-i18n="matcher_fl_fruit">Ягоды и фрукты</button>
+                <button type="button" class="matcher-pill" data-match-flavor="floral" data-i18n="matcher_fl_flor">Цветы и цитрус</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="matcher-reset" id="matcher-reset" data-i18n="matcher_reset">Сбросить</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="catalog-toolbar" data-reveal>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-category="all" data-i18n="tab_all">Все лоты</button>
+            <button type="button" class="filter-tab" data-category="filter" data-i18n="tab_filter">Фильтр</button>
+            <button type="button" class="filter-tab" data-category="espresso" data-i18n="tab_espresso">Эспрессо</button>
+            <button type="button" class="filter-tab" data-category="drip" data-i18n="tab_drip">Dombra Drip</button>
+          </div>
+          <div class="catalog-meta" id="catalog-meta">Свежая обжарка в Алматы</div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+
+        <div style="text-align:center; margin-top:42px;" data-reveal>
+          <a href="catalog.html" class="btn btn--outline-dark">
+            <span data-i18n="cat_full_btn">Все лоты и рецепты заваривания</span> <span class="btn__arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. РОСТЕР И ПРОФИЛЬ ОБЖАРКИ ================= -->
+    <section class="roast-section" id="roast">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow" data-i18n="roaster_eyebrow">Как мы жарим</span>
+            <h2 class="section-title" data-i18n="roaster_title">Чистая электрическая обжарка без дыма</h2>
+          </div>
+          <p class="section-desc" data-i18n="roaster_desc">
+            Жарим на электрическом ростере Stronghold S7 Pro — без открытого огня и газового привкуса. Так в чашке остаются только природная сладость и чистый вкус зерна.
+          </p>
+        </div>
+
+        <!-- 3 ключевых факта о Stronghold S7 Pro -->
+        <div class="s7-bento-cards" data-reveal>
+          <div class="s7-card">
+            <div class="s7-card__num">01</div>
+            <h3 data-i18n="bento_1_title">Тройной нагрев без газа</h3>
+            <p data-i18n="bento_1_text">Галоген, конвекция и кондукция прогревают зерно изнутри и снаружи одновременно. Вкус получается удивительно чистым и сладким.</p>
+          </div>
+          <div class="s7-card">
+            <div class="s7-card__num">02</div>
+            <h3 data-i18n="bento_2_title">Малые партии до 850 г</h3>
+            <p data-i18n="bento_2_text">Не жарим тоннами впрок. Каждая маленькая партия попадает в пакет на пике аромата и уезжает к вам свежей.</p>
+          </div>
+          <div class="s7-card">
+            <div class="s7-card__num">03</div>
+            <h3 data-i18n="bento_3_title">Стабильный вкус</h3>
+            <p data-i18n="bento_3_text">Контролируем температуру на каждом этапе — ваш любимый Rhythm Blend или Ethiopia всегда одного вкуса.</p>
+          </div>
+        </div>
+
+        <div class="roast-grid">
+          <div class="roast-visual" data-reveal="scale">
+            <img class="roast-visual__img is-active" src="assets/brand/real-1.webp" style="object-position:75% 42%;" alt="Марк и ростер Stronghold S7 Pro">
+            <img class="roast-visual__img" src="assets/images/coffee-craft.jpg" alt="Карамелизация зерна">
+            <img class="roast-visual__img" src="assets/images/espresso-dark.jpg" alt="Точность веса и первый крэк">
+            <img class="roast-visual__img" src="assets/brand/real-2.webp" style="object-position:50% 60%;" alt="Свежие пачки рядом с ростером S7">
+
+            <div class="roast-visual__overlay">
+              <div class="roast-telemetry">
+                <span class="roast-pill" id="roast-tag">01 · СУШКА</span>
+                <div class="roast-temp-readout" id="roast-temp">162<span class="deg-unit">°C</span></div>
+              </div>
+
+              <div class="roast-curve-box">
+                <div class="roast-curve-label">
+                  <span data-i18n="roast_curve_lbl">Температура в ростере</span>
+                  <span>00:00 → 11:30</span>
+                </div>
+                <svg class="roast-curve-svg" viewBox="0 0 520 96" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="roastGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7c3aed"/>
+                      <stop offset="45%" stop-color="#e0a96d"/>
+                      <stop offset="100%" stop-color="#dc3538"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="roast-curve-bg" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14"/>
+                  <path class="roast-curve-path" id="roast-curve-path" d="M 10 86 C 120 82, 220 58, 320 38 C 400 22, 460 18, 505 14" stroke-dasharray="1000" stroke-dashoffset="760"/>
+                  <circle class="roast-curve-dot" id="roast-curve-dot" cx="110" cy="74" r="6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="roast-steps" id="roast-steps" data-reveal>
+            <button type="button" class="roast-step is-active">
+              <span class="roast-step__num">01</span>
+              <div>
+                <h3 class="roast-step__title">Мягкий прогрев галогеном</h3>
+                <p class="roast-step__text">Засыпаем до 850 г зелёного зерна в электрический ростер.</p>
+              </div>
+              <span class="roast-step__metric">162°C</span>
+            </button>
+            <button type="button" class="roast-step">
+              <span class="roast-step__num">02</span>
+              <div>
+                <h3 class="roast-step__title">Карамелизация без дыма</h3>
+                <p class="roast-step__text">Чистый электрический жар сохраняет сладость терруара.</p>
+              </div>
+              <span class="roast-step__metric">186°C</span>
+            </button>
+            <button type="button" class="roast-step">
+              <span class="roast-step__num">03</span>
+              <div>
+                <h3 class="roast-step__title">Точка ритма — первый крэк</h3>
+                <p class="roast-step__text">Точная настройка тепла под фильтр или эспрессо.</p>
+              </div>
+              <span class="roast-step__metric">201°C</span>
+            </button>
+            <button type="button" class="roast-step">
+              <span class="roast-step__num">04</span>
+              <div>
+                <h3 class="roast-step__title">Охлаждение, проба и клапан</h3>
+                <p class="roast-step__text">Каппинг и ручная фасовка в фирменные пачки.</p>
+              </div>
+              <span class="roast-step__metric">206°C</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. DOMBRA DRIP ================= -->
+    <section class="drip-section" id="drip">
+      <div class="container">
+        <div class="drip-grid">
+          <div data-reveal>
+            <span class="eyebrow eyebrow--dark" data-i18n="drip_eyebrow">В горы, офис или самолёт</span>
+            <h2 class="section-title"><span data-i18n="drip_title">Кофе в дрипах</span><br><span class="section-title__art">DOMBRA DRIP</span></h2>
+            <p class="section-desc section-desc--dark" style="margin-top:20px; max-width:540px;" data-i18n="drip_desc">
+              То же самое свежее зерно, уже помолотое и запаянное с азотом в порционных пакетах. Кинули в рюкзак на Шымбулак или взяли в поездку — нужна только кружка и кипяток.
+            </p>
+
+            <div class="drip-steps">
+              <div class="drip-step-card">
+                <div class="drip-step-card__num">01</div>
+                <h4 data-i18n="drip_s1_t">Откройте</h4>
+                <p data-i18n="drip_s1_p">Оторвите верх и повесьте пакет на края обычной кружки.</p>
+              </div>
+              <div class="drip-step-card">
+                <div class="drip-step-card__num">02</div>
+                <h4 data-i18n="drip_s2_t">3 пролива</h4>
+                <p data-i18n="drip_s2_p">Влейте 180 мл горячей воды за 2 минуты без весов и спешки.</p>
+              </div>
+              <div class="drip-step-card">
+                <div class="drip-step-card__num">03</div>
+                <h4 data-i18n="drip_s3_t">Готово</h4>
+                <p data-i18n="drip_s3_p">Снимите фильтр — в кружке чистый ароматный спешелти-фильтр.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--dark" data-quick-add="dombra-drip-mix">
+              <span data-i18n="drip_cta">Взять микс 10 шт · 5 500 ₸</span> <span class="btn__arrow">→</span>
+            </button>
+          </div>
+
+          <div class="drip-stage" data-reveal="scale">
+            <div class="drip-photo-wrap">
+              <img src="assets/brand/real-5.webp" style="object-position:50% 62%;" alt="Холодный фильтр Dombra на столике">
+              <div class="drip-floating-card">
+                <div>
+                  <strong style="display:block; font-size:0.95rem;">Dombra Drip · Mix</strong>
+                  <span style="font-size:0.78rem; color:#555;">Ethiopia · Colombia · Nicaragua · 11.5 g</span>
+                </div>
+                <svg class="drip-pour-anim" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M12 22H36V36C36 40.4 32.4 44 28 44H20C15.6 44 12 40.4 12 36V22Z" stroke="#111" stroke-width="2"/>
+                  <path d="M36 25H39C41.2 25 43 26.8 43 29C43 31.2 41.2 33 39 33H36" stroke="#111" stroke-width="2"/>
+                  <path class="drip-stream" d="M24 4V26" stroke="#c87941" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M16 22L24 31L32 22" stroke="#111" stroke-width="1.6" stroke-dasharray="3 2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. КОМЬЮНИТИ: ЖИВЫЕ REELS, КОНЦЕРТЫ И SPEAKING CLUB ================= -->
+    <section class="stories-section" id="community">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow" data-i18n="comm_eyebrow">Марк, Кейси и живые встречи в Алматы</span>
+            <h2 class="section-title" data-i18n="comm_title">Больше, чем обжарочная</h2>
+          </div>
+          <p class="section-desc" data-i18n="comm_desc">
+            Своей кофейни у нас сейчас нет, но комьюнити живёт: снимаем честные будни за ростером, собираем музыкальные вечера и каждую неделю проводим English Speaking Club на площадке друзей.
+          </p>
+        </div>
+
+        <div class="reels-grid" data-reveal>
+          <article class="reel-card" data-video-card>
+            <video src="assets/brand/video-mark-kaycee.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="reel-card__shade"></div>
+            <div class="reel-card__top">
+              <span class="reel-card__tag" data-i18n="reel_1_tag">США → Казахстан</span>
+              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
+            </div>
+            <div class="reel-card__bottom">
+              <h3 class="reel-card__title" data-i18n="reel_1_t">Привет, мы Марк и Кейси</h3>
+              <p class="reel-card__caption" data-i18n="reel_1_p">Как мы привезли любовь к спешелти в Алматы и назвали проект в честь домбры.</p>
+            </div>
+          </article>
+
+          <article class="reel-card" data-video-card>
+            <video src="assets/brand/video-day-at-dombra.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="reel-card__shade"></div>
+            <div class="reel-card__top">
+              <span class="reel-card__tag" data-i18n="reel_2_tag">День в Dombra</span>
+              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
+            </div>
+            <div class="reel-card__bottom">
+              <h3 class="reel-card__title" data-i18n="reel_2_t">Один день в обжарочной</h3>
+              <p class="reel-card__caption" data-i18n="reel_2_p">Обжарка в ростере, настройка помола и живая работа без постановок.</p>
+            </div>
+          </article>
+
+          <article class="reel-card" data-video-card>
+            <video src="assets/brand/video-one-rhythm.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="reel-card__shade"></div>
+            <div class="reel-card__top">
+              <span class="reel-card__tag" data-i18n="reel_3_tag">#FindYourRhythm</span>
+              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
+            </div>
+            <div class="reel-card__bottom">
+              <h3 class="reel-card__title" data-i18n="reel_3_t">Вкус, тепло и один ритм</h3>
+              <p class="reel-card__caption" data-i18n="reel_3_p">Создаём вкус, делимся теплом и смеёмся вместе — всё часть одного ритма.</p>
+            </div>
+          </article>
+
+          <article class="reel-card" data-video-card>
+            <video src="assets/brand/video-warm-talks.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="reel-card__shade"></div>
+            <div class="reel-card__top">
+              <span class="reel-card__tag" data-i18n="reel_4_tag">Speaking Club</span>
+              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
+            </div>
+            <div class="reel-card__bottom">
+              <h3 class="reel-card__title" data-i18n="reel_4_t">Жылы әңгімелер · Тёплые разговоры</h3>
+              <p class="reel-card__caption" data-i18n="reel_4_p">Хороший кофе, живой английский и новые друзья каждую неделю.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Реальное фото вечернего концерта Dombra -->
+        <div class="concert-banner" data-reveal>
+          <img src="assets/brand/real-4.webp" alt="Вечерний акустический концерт Dombra под гирляндами">
+          <div class="concert-banner__shade"></div>
+          <div class="concert-banner__content">
+            <span class="eyebrow" data-i18n="club_concert_tag">Живая музыка и ритм</span>
+            <p style="font-size:1.05rem; margin-top:10px; line-height:1.58; color:rgba(255,255,255,0.9);" data-i18n="club_concert_text">
+              Акустические вечера, живой звук и тёплый круг друзей — именно так мы понимаем #FindYourRhythm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. ENGLISH SPEAKING CLUB ================= -->
+    <section class="club-section" id="club">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--dark" data-i18n="club_eyebrow">На площадке партнёра</span>
+            <h2 class="section-title" data-i18n="club_title">English Speaking Club</h2>
+          </div>
+          <p class="section-desc section-desc--dark" data-i18n="club_lead">
+            Никаких школьных упражнений — живые темы, носители языка, настолки, квизы Trivia Night и вкусный кофе.
+          </p>
+        </div>
+
+        <div class="club-grid">
+          <div class="club-media-card" data-video-card data-reveal="scale" style="cursor:pointer;">
+            <video class="club-media-card__bg" src="assets/brand/video-warm-talks.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="club-media-card__overlay"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div class="club-badges">
+                <span class="club-badge">Native Speakers</span>
+                <span class="club-badge">Trivia Night</span>
+                <span class="club-badge">470+ Telegram</span>
+              </div>
+              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
+            </div>
+
+            <div class="club-partner-box">
+              <div class="club-partner-box__label" data-i18n="club_where">Где встречаемся сейчас</div>
+              <div class="club-partner-box__name" style="font-family:var(--font-display); font-weight:800;">Do. Star Coffee</div>
+              <div class="club-partner-box__addr" data-i18n="club_addr">г. Алматы, ул. Кунаева, 163 (ТД «Восход»)</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a href="https://2gis.kz/almaty/geo/70000001080319326" target="_blank" rel="noopener" class="btn btn--primary btn--sm">2GIS →</a>
+                <a href="https://t.me/dcrspeakingclub" target="_blank" rel="noopener" class="btn btn--outline btn--sm">@dcrspeakingclub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="club-register-card" data-reveal>
+            <div>
+              <span class="eyebrow eyebrow--dark">Tue &amp; Sun</span>
+              <h3 class="display-font" style="font-size:clamp(1.55rem, 2.4vw, 2.15rem); margin-top:8px;">
+                Жылы әңгімелер · Warm talks
+              </h3>
+
+              <div class="club-schedule-cards">
+                <div class="club-slot">
+                  <div class="club-slot__day" data-i18n="club_tue">Вторник · Вечер</div>
+                  <div class="club-slot__time" style="font-family:var(--font-display); font-weight:800;">19:00</div>
+                  <div class="club-slot__note" data-i18n="club_tue_note">После работы · Разговоры и игры</div>
+                </div>
+                <div class="club-slot">
+                  <div class="club-slot__day" data-i18n="club_sun">Воскресенье · День</div>
+                  <div class="club-slot__time" style="font-family:var(--font-display); font-weight:800;">15:00</div>
+                  <div class="club-slot__note" data-i18n="club_sun_note">Воскресный клуб · Носители языка</div>
+                </div>
+              </div>
+            </div>
+
+            <form class="club-form" id="club-form">
+              <div class="club-form__row">
+                <input type="text" name="name" class="field-input field-input--light" placeholder="Как вас зовут?" data-i18n-placeholder="club_ph_name" required>
+                <select name="slot" class="field-input field-input--light" aria-label="Day">
+                  <option value="Sunday 15:00">Sunday / Вс · 15:00</option>
+                  <option value="Tuesday 19:00">Tuesday / Вт · 19:00</option>
+                </select>
+              </div>
+              <select name="level" class="field-input field-input--light" aria-label="Level">
+                <option value="Pre-Intermediate (A2–B1)">Pre-Intermediate (A2–B1)</option>
+                <option value="Intermediate (B1–B2)" selected>Intermediate (B1–B2)</option>
+                <option value="Upper-Intermediate / Fluent">Upper-Intermediate / Fluent</option>
+              </select>
+              <button type="submit" class="btn btn--dark" style="width:100%;">
+                <span data-i18n="club_submit">Записаться на встречу</span> <span class="btn__arrow">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="club-topics-wrap" data-reveal>
+          <div class="club-topics-label" data-i18n="club_topics_lbl">Темы прошлых встреч клуба:</div>
+          <div class="club-topics-grid">
+            <span class="topic-chip">The Ship of Theseus</span>
+            <span class="topic-chip">The Lost Art of Doing Nothing</span>
+            <span class="topic-chip">The Invisible Gorilla Experiment</span>
+            <span class="topic-chip">The Art of Being Interesting</span>
+            <span class="topic-chip">The Gift of Being Uncomfortable</span>
+            <span class="topic-chip">Absolute Truth &amp; Certainty</span>
+            <span class="topic-chip">Kids vs. Adults</span>
+            <span class="topic-chip">Trivia Night</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. ОПТ / B2B ================= -->
+    <section class="b2b-section" id="b2b">
+      <div class="container">
+        <div class="b2b-layout">
+          <div data-reveal>
+            <span class="eyebrow" data-i18n="b2b_eyebrow">Опт для кофеен и офисов</span>
+            <h2 class="section-title" data-i18n="b2b_title">Партнёрство без суеты</h2>
+            <p class="section-desc" style="margin-top:20px; max-width:540px;" data-i18n="b2b_desc">
+              «Люби кофе, люби людей» — так мы работаем и с бизнесом. Привезём образцы на дегустацию, настроим эспрессо с вашими бариста и будем жарить стабильно каждую неделю.
+            </p>
+
+            <div class="b2b-benefits">
+              <div class="b2b-benefit">
+                <div class="b2b-benefit__icon">01</div>
+                <h4 data-i18n="b2b_b1_t">Образцы на пробу</h4>
+                <p data-i18n="b2b_b1_p">Привезём Rhythm Blend и фильтры на пробу прямо в вашу кофейню.</p>
+              </div>
+              <div class="b2b-benefit">
+                <div class="b2b-benefit__icon">02</div>
+                <h4 data-i18n="b2b_b2_t">Ровный профиль обжарки</h4>
+                <p data-i18n="b2b_b2_p">Точность электрического ростера — вкус не плавает от партии к партии.</p>
+              </div>
+              <div class="b2b-benefit">
+                <div class="b2b-benefit__icon">03</div>
+                <h4 data-i18n="b2b_b3_t">Свежие отгрузки</h4>
+                <p data-i18n="b2b_b3_p">Жарим под ваш график и доставляем по Алматы и всему Казахстану.</p>
+              </div>
+              <div class="b2b-benefit">
+                <div class="b2b-benefit__icon">04</div>
+                <h4 data-i18n="b2b_b4_t">Помощь с меню</h4>
+                <p data-i18n="b2b_b4_p">Подскажем рецепты воронок и сезонных хитов вроде вишнёвого колд-брю.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="b2b-calc" data-reveal="scale">
+            <div class="b2b-calc__photo">
+              <img src="assets/images/drip-morning.jpg" alt="Экстракция эспрессо">
+            </div>
+
+            <div class="b2b-slider-head">
+              <span style="font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-light);" data-i18n="b2b_vol">Объём в месяц</span>
+              <span class="b2b-kg-value" id="b2b-kg-val">40 кг</span>
+            </div>
+
+            <input type="range" id="b2b-kg-slider" class="b2b-range" min="10" max="200" step="10" value="40" aria-label="Monthly volume">
+
+            <div class="b2b-stats-row">
+              <div class="b2b-stat-box">
+                <span data-i18n="b2b_pkg">Примерно за 1 кг</span>
+                <strong id="b2b-price-kg">13 600 ₸</strong>
+              </div>
+              <div class="b2b-stat-box">
+                <span data-i18n="b2b_cups">Чашек в месяц</span>
+                <strong id="b2b-cups-val">~2 200</strong>
+              </div>
+              <div class="b2b-stat-box">
+                <span data-i18n="b2b_disc">Скидка опта</span>
+                <strong id="b2b-discount-val" style="color:var(--accent-crema);">22%</strong>
+              </div>
+            </div>
+
+            <form id="b2b-form">
+              <div class="b2b-form-row">
+                <input type="text" name="company" class="field-input" placeholder="Кофейня или офис" data-i18n-placeholder="b2b_ph_comp" required>
+                <input type="tel" name="phone" class="field-input" placeholder="+7 (700) 000-00-00" required>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%;">
+                <span data-i18n="b2b_submit">Запросить образцы на пробу</span> <span class="btn__arrow">→</span>
+              </button>
+              <p style="font-size:0.74rem; color:var(--muted-light); margin-top:10px; text-align:center;" data-i18n="b2b_note">
+                Напишем в WhatsApp · Отвечаем быстро
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. МАНИФЕСТ ================= -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="pattern-layer" id="brand-pattern-layer" aria-hidden="true"></div>
+
+      <div class="container manifesto-inner">
+        <span class="eyebrow" data-i18n="man_eyebrow">Почему Dombra</span>
+        <p class="manifesto-quote" id="manifesto-quote"></p>
+
+        <div class="manifesto-pillars" data-reveal>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title" data-i18n="man_p1_t">Люби людей</h3>
+            <p data-i18n="man_p1_p">Кофе для нас — повод собраться. Честные отношения с фермерами, кофейнями и гостями важнее цифр.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title" data-i18n="man_p2_t">Люби кофе</h3>
+            <p data-i18n="man_p2_p">100% спешелти-арабика из Колумбии, Эфиопии и Никарагуа. Обжариваем малыми партиями и отвечаем за каждую пачку.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title" data-i18n="man_p3_t">Ритм, а не спешка</h3>
+            <p data-i18n="man_p3_p">Спасибо, что поддерживаете независимый кофе в Алматы. Заварите чашку и поймайте свой темп.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 11. FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#hero" class="brand-logo" style="margin-bottom:18px;">
+            <span class="brand-logo__mark"><span>DOM</span><span>BRA</span></span>
+            <span class="brand-logo__sub">COFFEE ROASTERS</span>
+          </a>
+          <p style="font-size:0.86rem; color:var(--muted-light); max-width:320px; line-height:1.65;" data-i18n="foot_desc">
+            Независимая обжарочная в Алматы. Зерно 250 г и 1 кг, дрипы, опт и English Speaking Club.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col__title" data-i18n="foot_col1">Разделы</div>
+          <div class="footer-links">
+            <a href="#catalog" data-i18n="nav_shop">Магазин</a>
+            <a href="catalog.html" data-i18n="nav_catalog_full">Каталог</a>
+            <a href="#roast" data-i18n="nav_roaster">Обжарка</a>
+            <a href="#community" data-i18n="nav_community">Комьюнити</a>
+            <a href="#b2b" data-i18n="nav_wholesale">Опт</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col__title" data-i18n="foot_col2">Связь</div>
+          <div class="footer-links">
+            <a href="tel:+77022563315">+7 702 256 33 15</a>
+            <a href="https://wa.me/77022563315" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.instagram.com/dombracoffeeroasters/" target="_blank" rel="noopener">Instagram @dombracoffeeroasters</a>
+            <a href="https://t.me/dcrspeakingclub" target="_blank" rel="noopener">Telegram @dcrspeakingclub</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col__title" data-i18n="foot_col3">Как работаем</div>
+          <div class="footer-links">
+            <span style="color:rgba(255,255,255,0.85);">Almaty, Kazakhstan</span>
+            <span style="color:var(--muted-light); font-size:0.82rem;" data-i18n="foot_online">Заказы принимаем онлайн, доставляем по Алматы и РК</span>
+            <span style="color:var(--accent-crema); font-size:0.82rem; margin-top:6px;">Speaking Club: Do. Star Coffee, 163 Kunaev St</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-monument" aria-hidden="true">DOMBRA</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dombra Coffee Roasters · Almaty</span>
+        <span>Love coffee, love people · #FindYourRhythm</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="qv-close" aria-label="Close">×</button>
+      <div class="modal-media" id="qv-media"></div>
+      <div class="modal-content" id="qv-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Order Cart">
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title" data-i18n="cart_title">Ваш заказ</h2>
+      <button type="button" class="modal-close" id="cart-close" style="position:static;" aria-label="Close">×</button>
+    </div>
+
+    <div class="shipping-progress">
+      <div id="shipping-text">До бесплатной доставки по Алматы: <strong>15 000 ₸</strong></div>
+      <div class="shipping-progress__bar">
+        <div class="shipping-progress__fill" id="shipping-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer__items" id="cart-items"></div>
+
+    <div class="cart-drawer__foot">
+      <div>
+        <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#666; margin-bottom:6px;" data-i18n="cart_how">Как заберёте</div>
+        <div class="cart-delivery-select">
+          <button type="button" class="delivery-opt is-active" data-i18n="cart_del_1">Курьер Алматы</button>
+          <button type="button" class="delivery-opt" data-i18n="cart_del_2">По Казахстану</button>
+          <button type="button" class="delivery-opt" data-i18n="cart_del_3">На Speaking Club</button>
+        </div>
+      </div>
+
+      <div class="cart-total-row">
+        <span data-i18n="cart_total">Итого</span>
+        <strong id="cart-total">0 ₸</strong>
+      </div>
+
+      <button type="button" class="btn btn--dark" id="cart-checkout-btn" style="width:100%;">
+        <span data-i18n="cart_checkout">Оформить в WhatsApp</span> <span class="btn__arrow">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MOBILE-FIRST BOTTOM DOCK ================= -->
+  <nav class="mobile-dock" aria-label="Быстрая навигация">
+    <a href="#catalog" class="mobile-dock__item">
+      <span class="mobile-dock__icon">☕</span>
+      <span data-i18n="dock_coffee">Кофе</span>
+    </a>
+    <a href="#club" class="mobile-dock__item">
+      <span class="mobile-dock__icon">💬</span>
+      <span data-i18n="dock_club">Клуб</span>
+    </a>
+    <a href="#b2b" class="mobile-dock__item">
+      <span class="mobile-dock__icon">📦</span>
+      <span data-i18n="dock_b2b">Опт</span>
+    </a>
+    <button type="button" class="mobile-dock__item mobile-dock__cart" data-open-cart>
+      <span data-i18n="dock_cart">Корзина</span>
+      <span class="cart-trigger__count">0</span>
+    </button>
+  </nav>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/catalog-data.js?v=8"></script>
+  <script src="js/webgl-pack.js?v=8"></script>
+  <script src="js/animations.js?v=8"></script>
+  <script src="js/shop.js?v=8"></script>
+</body>
+</html>

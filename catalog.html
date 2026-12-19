@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog — DOMBRA COFFEE ROASTERS · Almaty</title>
+  <meta name="description" content="Весь ассортимент зерна Dombra Coffee Roasters в Алматы: Ethiopia Sidamo 86, Nicaragua Limoncillo 89, Colombia Papayo, Rhythm Blend и Dombra Drip.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Montserrat:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css?v=8">
+  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/shop.css?v=8">
+</head>
+<body class="is-ready">
+
+  <header class="site-header site-header--light-page" id="site-header">
+    <a href="index.html" class="brand-logo brand-logo--morph" aria-label="Dombra Coffee Roasters">
+      <span class="brand-logo__text">
+        <span class="brand-logo__mark"><span>DOM</span><span>BRA</span></span>
+        <span class="brand-logo__sub">COFFEE ROASTERS</span>
+      </span>
+      <span class="brand-logo__dombra" aria-hidden="true">
+        <svg viewBox="0 0 124 46" fill="none">
+          <path class="dombra-body-path" d="M12 23 C12 10, 26 6, 40 12 C48 15, 53 19, 57 20 L57 26 C53 27, 48 31, 40 34 C26 40, 12 36, 12 23 Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="31" cy="23" r="3.2" stroke="#e0a96d" stroke-width="1.6"/>
+          <line x1="21" y1="18.5" x2="21" y2="27.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="dombra-neck-path" d="M57 20.5 L108 20.5 L118 18 L118 28 L108 25.5 L57 25.5" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+          <line class="dombra-str dombra-str--1" x1="21" y1="21.5" x2="114" y2="21.5" stroke="#e0a96d" stroke-width="1.2"/>
+          <line class="dombra-str dombra-str--2" x1="21" y1="24.5" x2="114" y2="24.5" stroke="#ffffff" stroke-width="1.2"/>
+          <circle cx="113" cy="16" r="1.8" fill="#e0a96d"/>
+          <circle cx="113" cy="30" r="1.8" fill="#e0a96d"/>
+        </svg>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="site-nav__link">Home</a>
+      <a href="catalog.html" class="site-nav__link is-active" data-i18n="nav_shop">Магазин</a>
+      <a href="index.html#roast" class="site-nav__link" data-i18n="nav_roaster">Обжарка</a>
+      <a href="index.html#community" class="site-nav__link" data-i18n="nav_community">Комьюнити</a>
+      <a href="index.html#b2b" class="site-nav__link" data-i18n="nav_wholesale">Опт</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang-btn="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang-btn="kk">KZ</button>
+        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+      </div>
+      <button type="button" class="cart-trigger" data-open-cart aria-label="Cart">
+        <span data-i18n="btn_cart">Корзина</span>
+        <span class="cart-trigger__count">0</span>
+      </button>
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" class="mobile-menu__link">Home / Главная</a>
+    <a href="catalog.html" class="mobile-menu__link" data-i18n="nav_shop">Магазин</a>
+    <a href="index.html#b2b" class="mobile-menu__link" data-i18n="nav_wholesale">Опт</a>
+    <a href="index.html#community" class="mobile-menu__link" data-i18n="nav_community">Комьюнити</a>
+  </div>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="cat_eyebrow">Зерно · 250 г и 1 кг</span>
+        <h1 class="section-title" style="font-size:clamp(2.8rem, 6vw, 5.4rem); margin-top:14px;">
+          <span data-i18n="nav_catalog_full">Каталог</span> <span class="section-title__art">DOMBRA</span>
+        </h1>
+        <p class="section-desc" style="margin-top:16px; max-width:600px;" data-i18n="cat_desc">
+          Жарим небольшими партиями в Алматы — кофе приезжает свежим, а не пролежавшим месяцы на складе. При желании смелем бесплатно под ваш способ заваривания.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="matcher-bar" data-reveal>
+          <div>
+            <span class="eyebrow" data-i18n="matcher_eyebrow">Не знаете, что взять?</span>
+            <div class="matcher-bar__title" data-i18n="matcher_title">Подберём лот<br>за два клика</div>
+          </div>
+
+          <div class="matcher-controls">
+            <div class="matcher-group">
+              <span class="matcher-group__label" data-i18n="matcher_q1">1. Как варите дома?</span>
+              <div class="matcher-pills">
+                <button type="button" class="matcher-pill" data-match-brew="filter" data-i18n="matcher_brew_filter">Воронка / Фильтр</button>
+                <button type="button" class="matcher-pill" data-match-brew="espresso" data-i18n="matcher_brew_espresso">Эспрессо / Машина</button>
+                <button type="button" class="matcher-pill" data-match-brew="turka" data-i18n="matcher_brew_turka">Турка / Гейзер</button>
+                <button type="button" class="matcher-pill" data-match-brew="drip" data-i18n="matcher_brew_drip">В кружке (Дрип)</button>
+              </div>
+            </div>
+            <div class="matcher-group">
+              <span class="matcher-group__label" data-i18n="matcher_q2">2. Какой вкус ближе?</span>
+              <div class="matcher-pills">
+                <button type="button" class="matcher-pill" data-match-flavor="chocolate" data-i18n="matcher_fl_choc">Шоколад и карамель</button>
+                <button type="button" class="matcher-pill" data-match-flavor="fruity" data-i18n="matcher_fl_fruit">Ягоды и фрукты</button>
+                <button type="button" class="matcher-pill" data-match-flavor="floral" data-i18n="matcher_fl_flor">Цветы и цитрус</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="matcher-reset" id="matcher-reset" data-i18n="matcher_reset">Сбросить</button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-category="all" data-i18n="tab_all">Все лоты</button>
+            <button type="button" class="filter-tab" data-category="filter" data-i18n="tab_filter">Фильтр</button>
+            <button type="button" class="filter-tab" data-category="espresso" data-i18n="tab_espresso">Эспрессо</button>
+            <button type="button" class="filter-tab" data-category="drip" data-i18n="tab_drip">Dombra Drip</button>
+          </div>
+          <div class="catalog-meta" id="catalog-meta">Свежая обжарка · Алматы</div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-monument" aria-hidden="true">DOMBRA</div>
+      <div class="footer-bottom">
+        <span>© 2026 Dombra Coffee Roasters · Almaty</span>
+        <div style="display:flex; gap:18px;">
+          <a href="index.html">Home</a>
+          <a href="https://wa.me/77022563315" target="_blank" rel="noopener">+7 702 256 33 15</a>
+          <a href="https://www.instagram.com/dombracoffeeroasters/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="qv-close" aria-label="Close">×</button>
+      <div class="modal-media" id="qv-media"></div>
+      <div class="modal-content" id="qv-body"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Order Cart">
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title" data-i18n="cart_title">Ваш заказ</h2>
+      <button type="button" class="modal-close" id="cart-close" style="position:static;" aria-label="Close">×</button>
+    </div>
+    <div class="shipping-progress">
+      <div id="shipping-text">До бесплатной доставки по Алматы: <strong>15 000 ₸</strong></div>
+      <div class="shipping-progress__bar"><div class="shipping-progress__fill" id="shipping-fill" style="width:0%"></div></div>
+    </div>
+    <div class="cart-drawer__items" id="cart-items"></div>
+    <div class="cart-drawer__foot">
+      <div>
+        <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#666; margin-bottom:6px;" data-i18n="cart_how">Как заберёте</div>
+        <div class="cart-delivery-select">
+          <button type="button" class="delivery-opt is-active" data-i18n="cart_del_1">Курьер Алматы</button>
+          <button type="button" class="delivery-opt" data-i18n="cart_del_2">По Казахстану</button>
+          <button type="button" class="delivery-opt" data-i18n="cart_del_3">На Speaking Club</button>
+        </div>
+      </div>
+      <div class="cart-total-row">
+        <span data-i18n="cart_total">Итого</span>
+        <strong id="cart-total">0 ₸</strong>
+      </div>
+      <button type="button" class="btn btn--dark" id="cart-checkout-btn" style="width:100%;">
+        <span data-i18n="cart_checkout">Оформить в WhatsApp</span> <span class="btn__arrow">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <nav class="mobile-dock" aria-label="Быстрая навигация">
+    <a href="index.html" class="mobile-dock__item">
+      <span class="mobile-dock__icon">🏠</span>
+      <span>Dombra</span>
+    </a>
+    <a href="index.html#club" class="mobile-dock__item">
+      <span class="mobile-dock__icon">💬</span>
+      <span data-i18n="dock_club">Клуб</span>
+    </a>
+    <a href="index.html#b2b" class="mobile-dock__item">
+      <span class="mobile-dock__icon">📦</span>
+      <span data-i18n="dock_b2b">Опт</span>
+    </a>
+    <button type="button" class="mobile-dock__item mobile-dock__cart" data-open-cart>
+      <span data-i18n="dock_cart">Корзина</span>
+      <span class="cart-trigger__count">0</span>
+    </button>
+  </nav>
+
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/catalog-data.js?v=8"></script>
+  <script src="js/animations.js?v=8"></script>
+  <script src="js/shop.js?v=8"></script>
+</body>
+</html>
