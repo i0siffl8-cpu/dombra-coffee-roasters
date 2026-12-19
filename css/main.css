@@ -1082,10 +1082,79 @@ body.is-ready .hero__title-word {
   color: #4f4c48;
 }
 
+/* --- SCROLL-DRIVEN ROAST THEATRE (Скролл-анимация обжарки) --- */
+.roast-scroll-track {
+  position: relative;
+  height: 290vh;
+}
+
+.roast-sticky-stage {
+  position: sticky;
+  top: 86px;
+  min-height: calc(100vh - 112px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.roast-thermal-glow {
+  position: absolute;
+  inset: -60px -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 50%, rgba(132, 169, 85, 0.14), transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.35s linear;
+}
+
+.roast-stage-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+
+.roast-scroll-hint {
+  white-space: nowrap;
+}
+
+.roast-progress-rail {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.roast-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #84a955, #e0a96d, #dc3538);
+  border-radius: 3px;
+  will-change: width;
+}
+
+.roast-timer-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  font-weight: 700;
+  min-width: 48px;
+  text-align: right;
+}
+
 .roast-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(24px, 3.6vw, 56px);
   align-items: center;
 }
 
@@ -1095,7 +1164,148 @@ body.is-ready .hero__title-word {
   overflow: hidden;
   border: 1px solid var(--border-dark);
   background: var(--charcoal);
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.1;
+  max-height: calc(100vh - 180px);
+}
+
+/* Живое трансформирующееся кофейное зерно в центре сцены */
+.roast-bean-orb {
+  position: relative;
+  align-self: center;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: auto;
+}
+
+.roast-bean-svg {
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+
+.roast-crack-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 169, 109, 0.85);
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+
+.roast-bean-orb.is-cracking .roast-crack-ring--1 {
+  animation: crackPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.roast-bean-orb.is-cracking .roast-crack-ring--2 {
+  animation: crackPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.4s infinite;
+}
+
+@keyframes crackPulse {
+  0% { transform: scale(0.72); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.roast-crack-label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(220, 53, 56, 0.92);
+  color: var(--white);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.roast-bean-orb.is-cracking .roast-crack-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 3 шкалы нагрева ростера */
+.roast-heat-meters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.heat-meter span {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+  margin-bottom: 5px;
+}
+
+.heat-meter__track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.heat-meter__fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #e0a96d;
+  transition: width 0.25s linear;
+}
+
+.heat-meter__fill--air { background: #38bdf8; }
+.heat-meter__fill--drum { background: #dc3538; }
+
+.roast-step {
+  position: relative;
+  overflow: hidden;
+}
+
+.roast-step__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.roast-step__bar-fill {
+  display: block;
+  width: 100%;
+  height: 0%;
+  background: var(--accent-crema);
+  will-change: height;
+}
+
+@media (max-width: 1100px) {
+  .roast-scroll-track {
+    height: auto;
+  }
+  .roast-sticky-stage {
+    position: static;
+    min-height: auto;
+  }
+  .roast-visual {
+    max-height: none;
+  }
+  .roast-scroll-hint {
+    display: none;
+  }
 }
 
 .roast-visual__img {
@@ -1210,16 +1420,14 @@ body.is-ready .hero__title-word {
 .roast-curve-path {
   fill: none;
   stroke: url(#roastGrad);
-  stroke-width: 3;
+  stroke-width: 3.2;
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.75s var(--ease-out-expo);
 }
 
 .roast-curve-dot {
   fill: var(--white);
   stroke: var(--accent-roast);
   stroke-width: 4;
-  transition: cx 0.75s var(--ease-out-expo), cy 0.75s var(--ease-out-expo);
 }
 
 .roast-steps {
