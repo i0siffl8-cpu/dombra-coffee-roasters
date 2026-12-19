@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Montserrat:wght@200;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=9">
-  <link rel="stylesheet" href="css/main.css?v=9">
-  <link rel="stylesheet" href="css/shop.css?v=9">
+  <link rel="stylesheet" href="css/tokens.css?v=10">
+  <link rel="stylesheet" href="css/main.css?v=10">
+  <link rel="stylesheet" href="css/shop.css?v=10">
 </head>
 <body>
 
@@ -555,7 +555,7 @@
               <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
             </div>
             <div class="reel-card__bottom">
-              <h3 class="reel-card__title" data-i18n="reel_4_t">Жылы әңгімелер · Тёплые разговоры</h3>
+              <h3 class="reel-card__title" data-i18n="reel_4_t">Тёплые разговоры</h3>
               <p class="reel-card__caption" data-i18n="reel_4_p">Хороший кофе, живой английский и новые друзья каждую неделю.</p>
             </div>
           </article>
@@ -595,7 +595,7 @@
 
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
               <div class="club-badges">
-                <span class="club-badge">Native Speakers</span>
+                <span class="club-badge" data-i18n="club_badge_1">Носители языка</span>
                 <span class="club-badge">Trivia Night</span>
                 <span class="club-badge">470+ Telegram</span>
               </div>
@@ -607,7 +607,7 @@
               <div class="club-partner-box__name" style="font-family:var(--font-display); font-weight:800;">Do. Star Coffee</div>
               <div class="club-partner-box__addr" data-i18n="club_addr">г. Алматы, ул. Кунаева, 163 (ТД «Восход»)</div>
               <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <a href="https://2gis.kz/almaty/geo/70000001080319326" target="_blank" rel="noopener" class="btn btn--primary btn--sm">2GIS →</a>
+                <a href="https://2gis.kz/almaty/geo/70000001080319326" target="_blank" rel="noopener" class="btn btn--primary btn--sm" data-i18n="club_map_btn">2ГИС →</a>
                 <a href="https://t.me/dcrspeakingclub" target="_blank" rel="noopener" class="btn btn--outline btn--sm">@dcrspeakingclub</a>
               </div>
             </div>
@@ -615,9 +615,9 @@
 
           <div class="club-register-card" data-reveal>
             <div>
-              <span class="eyebrow eyebrow--dark">Tue &amp; Sun</span>
-              <h3 class="display-font" style="font-size:clamp(1.55rem, 2.4vw, 2.15rem); margin-top:8px;">
-                Жылы әңгімелер · Warm talks
+              <span class="eyebrow eyebrow--dark" data-i18n="club_days_eyebrow">Вторник и воскресенье</span>
+              <h3 class="display-font" style="font-size:clamp(1.55rem, 2.4vw, 2.15rem); margin-top:8px;" data-i18n="club_card_title">
+                Тёплые разговоры за кофе
               </h3>
 
               <div class="club-schedule-cards">
@@ -638,8 +638,8 @@
               <div class="club-form__row">
                 <input type="text" name="name" class="field-input field-input--light" placeholder="Как вас зовут?" data-i18n-placeholder="club_ph_name" required>
                 <select name="slot" class="field-input field-input--light" aria-label="Day">
-                  <option value="Sunday 15:00">Sunday / Вс · 15:00</option>
-                  <option value="Tuesday 19:00">Tuesday / Вт · 19:00</option>
+                  <option value="Воскресенье 15:00" data-i18n="club_opt_sun">Воскресенье · 15:00</option>
+                  <option value="Вторник 19:00" data-i18n="club_opt_tue">Вторник · 19:00</option>
                 </select>
               </div>
               <select name="level" class="field-input field-input--light" aria-label="Level">
@@ -813,9 +813,9 @@
         <div>
           <div class="footer-col__title" data-i18n="foot_col3">Как работаем</div>
           <div class="footer-links">
-            <span style="color:rgba(255,255,255,0.85);">Almaty, Kazakhstan</span>
+            <span style="color:rgba(255,255,255,0.85);" data-i18n="foot_city">Алматы, Казахстан</span>
             <span style="color:var(--muted-light); font-size:0.82rem;" data-i18n="foot_online">Заказы принимаем онлайн, доставляем по Алматы и РК</span>
-            <span style="color:var(--accent-crema); font-size:0.82rem; margin-top:6px;">Speaking Club: Do. Star Coffee, 163 Kunaev St</span>
+            <span style="color:var(--accent-crema); font-size:0.82rem; margin-top:6px;" data-i18n="foot_club_addr">Speaking Club: Do. Star Coffee, ул. Кунаева, 163</span>
           </div>
         </div>
       </div>
@@ -897,10 +897,10 @@
   </nav>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/i18n.js?v=9"></script>
-  <script src="js/catalog-data.js?v=9"></script>
-  <script src="js/webgl-pack.js?v=9"></script>
-  <script src="js/animations.js?v=9"></script>
-  <script src="js/shop.js?v=9"></script>
+  <script src="js/i18n.js?v=10"></script>
+  <script src="js/catalog-data.js?v=10"></script>
+  <script src="js/webgl-pack.js?v=10"></script>
+  <script src="js/animations.js?v=10"></script>
+  <script src="js/shop.js?v=10"></script>
 </body>
 </html>
