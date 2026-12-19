@@ -274,23 +274,185 @@
     els.forEach((el) => io.observe(el));
   }
 
-  /* --- 6. STRONGHOLD S7 PRO INTERACTIVE CURVE (RU / EN) --- */
+  /* --- 6. SCROLL-DRIVEN ROAST THEATRE (Живой скролл-театр обжарки) --- */
   function initRoastCurve() {
-    const section = document.getElementById('roast');
+    const track = document.getElementById('roast-scroll-track');
     const stepsWrap = document.getElementById('roast-steps');
     const tempEl = document.getElementById('roast-temp');
     const tagEl = document.getElementById('roast-tag');
     const pathEl = document.getElementById('roast-curve-path');
     const dotEl = document.getElementById('roast-curve-dot');
+    const progressFill = document.getElementById('roast-progress-fill');
+    const timerEl = document.getElementById('roast-timer');
+    const curveTimeEl = document.getElementById('roast-curve-time');
+    const glowEl = document.getElementById('roast-thermal-glow');
+    const beanOrb = document.getElementById('roast-bean-orb');
+    const beanSvg = document.getElementById('roast-bean-svg');
+    const stopHi = document.getElementById('bean-stop-hi');
+    const stopMid = document.getElementById('bean-stop-mid');
+    const stopLo = document.getElementById('bean-stop-lo');
+    const heatRad = document.getElementById('heat-rad');
+    const heatAir = document.getElementById('heat-air');
+    const heatDrum = document.getElementById('heat-drum');
     const images = document.querySelectorAll('.roast-visual__img');
-    if (!section || !stepsWrap || !window.DOMBRA_ROAST_STAGES) return;
+
+    if (!track || !stepsWrap || !window.DOMBRA_ROAST_STAGES) return;
 
     const stages = window.DOMBRA_ROAST_STAGES;
-    let activeIdx = 0;
+    const stepBtns = Array.from(stepsWrap.querySelectorAll('.roast-step'));
+    const pathLength = pathEl ? pathEl.getTotalLength() : 540;
+
+    if (pathEl) {
+      pathEl.style.strokeDasharray = String(pathLength);
+      pathEl.style.strokeDashoffset = String(pathLength);
+    }
+
+    // Ключевые цветовые точки трансформации кофейного зерна (зелёное → жёлтое → карамель → шоколад)
+    const beanColors = [
+      { p: 0.0, hi: [158, 174, 114], mid: [108, 124, 72], lo: [58, 70, 38], glow: [132, 169, 85] },
+      { p: 0.36, hi: [224, 182, 102], mid: [176, 126, 56], lo: [102, 68, 28], glow: [224, 169, 109] },
+      { p: 0.70, hi: [188, 112, 62], mid: [128, 66, 32], lo: [64, 32, 16], glow: [220, 86, 56] },
+      { p: 1.0, hi: [124, 76, 48], mid: [72, 42, 26], lo: [32, 18, 12], glow: [200, 121, 65] }
+    ];
+
+    // Ключевые значения тройного нагрева (Галоген / Воздух / Барабан)
+    const heatStops = [
+      { p: 0.0, rad: 42, air: 82, drum: 62 },
+      { p: 0.38, rad: 88, air: 64, drum: 78 },
+      { p: 0.72, rad: 68, air: 74, drum: 58 },
+      { p: 1.0, rad: 12, air: 100, drum: 22 }
+    ];
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function sampleRGB(stops, key, p) {
+      let s0 = stops[0], s1 = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (p >= stops[i].p && p <= stops[i + 1].p) {
+          s0 = stops[i]; s1 = stops[i + 1]; break;
+        }
+      }
+      const span = Math.max(0.0001, s1.p - s0.p);
+      const t = Math.max(0, Math.min(1, (p - s0.p) / span));
+      const r = Math.round(lerp(s0[key][0], s1[key][0], t));
+      const g = Math.round(lerp(s0[key][1], s1[key][1], t));
+      const b = Math.round(lerp(s0[key][2], s1[key][2], t));
+      return [r, g, b];
+    }
+
+    function sampleHeat(p) {
+      let s0 = heatStops[0], s1 = heatStops[heatStops.length - 1];
+      for (let i = 0; i < heatStops.length - 1; i++) {
+        if (p >= heatStops[i].p && p <= heatStops[i + 1].p) {
+          s0 = heatStops[i]; s1 = heatStops[i + 1]; break;
+        }
+      }
+      const t = Math.max(0, Math.min(1, (p - s0.p) / Math.max(0.0001, s1.p - s0.p)));
+      return {
+        rad: Math.round(lerp(s0.rad, s1.rad, t)),
+        air: Math.round(lerp(s0.air, s1.air, t)),
+        drum: Math.round(lerp(s0.drum, s1.drum, t))
+      };
+    }
+
+    let currentProgress = 0;
+    let activeStage = -1;
+    let crackSoundPlayed = false;
+    let isVisible = false;
+    let ticking = false;
+
+    function applyProgress(p) {
+      currentProgress = Math.max(0, Math.min(1, p));
+      const l = currentLang();
+
+      // 1. Температура (160°C → 206°C) и таймер (00:00 → 11:30 = 690 сек)
+      const temp = Math.round(160 + 46 * Math.pow(currentProgress, 0.88));
+      const totalSec = Math.round(currentProgress * 690);
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+
+      if (tempEl) tempEl.innerHTML = `${temp}<span class="deg-unit">°C</span>`;
+      if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+      if (curveTimeEl) curveTimeEl.textContent = `${mm}:${ss} / 11:30`;
+      if (progressFill) progressFill.style.width = (currentProgress * 100).toFixed(2) + '%';
+
+      // 2. Кривая обжарки + бегущая точка по точному SVG-пути
+      if (pathEl && dotEl) {
+        const drawLen = Math.max(0.02, currentProgress) * pathLength;
+        pathEl.style.strokeDashoffset = String(pathLength - drawLen);
+        const pt = pathEl.getPointAtLength(drawLen);
+        dotEl.setAttribute('cx', pt.x.toFixed(1));
+        dotEl.setAttribute('cy', pt.y.toFixed(1));
+      }
+
+      // 3. Трансформация живого кофейного зерна (цвет + поворот + расширение при крэке)
+      const hi = sampleRGB(beanColors, 'hi', currentProgress);
+      const mid = sampleRGB(beanColors, 'mid', currentProgress);
+      const lo = sampleRGB(beanColors, 'lo', currentProgress);
+      const gl = sampleRGB(beanColors, 'glow', currentProgress);
+
+      if (stopHi) stopHi.setAttribute('stop-color', `rgb(${hi[0]},${hi[1]},${hi[2]})`);
+      if (stopMid) stopMid.setAttribute('stop-color', `rgb(${mid[0]},${mid[1]},${mid[2]})`);
+      if (stopLo) stopLo.setAttribute('stop-color', `rgb(${lo[0]},${lo[1]},${lo[2]})`);
+      if (glowEl) glowEl.style.background = `radial-gradient(circle at 32% 48%, rgba(${gl[0]},${gl[1]},${gl[2]},0.22), transparent 64%)`;
+
+      const isCracking = currentProgress >= 0.56 && currentProgress <= 0.78;
+      if (beanSvg) {
+        const rot = -22 + currentProgress * 56;
+        const scale = 0.92 + currentProgress * 0.2 + (isCracking ? 0.04 : 0);
+        beanSvg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      }
+
+      if (beanOrb) {
+        beanOrb.classList.toggle('is-cracking', isCracking);
+        if (isCracking && !crackSoundPlayed) {
+          crackSoundPlayed = true;
+          DombraAudio.pluck(0, 0.14);
+        } else if (!isCracking) {
+          crackSoundPlayed = false;
+        }
+      }
+
+      // 4. Шкалы тройного нагрева
+      const heat = sampleHeat(currentProgress);
+      if (heatRad) heatRad.style.width = heat.rad + '%';
+      if (heatAir) heatAir.style.width = heat.air + '%';
+      if (heatDrum) heatDrum.style.width = heat.drum + '%';
+
+      // 5. Активный этап (0..3) и полосы прогресса внутри карточек
+      const stageIdx = Math.min(3, Math.floor(currentProgress * 3.999));
+      stepBtns.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === stageIdx);
+        const barFill = btn.querySelector('.roast-step__bar-fill');
+        if (barFill) {
+          const segStart = i * 0.25;
+          const segP = Math.max(0, Math.min(1, (currentProgress - segStart) / 0.25));
+          barFill.style.height = (segP * 100).toFixed(1) + '%';
+        }
+      });
+
+      if (stageIdx !== activeStage) {
+        activeStage = stageIdx;
+        images.forEach((img, i) => img.classList.toggle('is-active', i === stageIdx));
+        if (tagEl && stages[stageIdx]) {
+          tagEl.textContent = stages[stageIdx].tag[l] || stages[stageIdx].tag.ru;
+        }
+      }
+    }
+
+    function onScrollUpdate() {
+      ticking = false;
+      if (!isVisible) return;
+      const rect = track.getBoundingClientRect();
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 80) return; // На мобильном/узком экране управляем кликами
+      const raw = (-rect.top + 86) / scrollable;
+      applyProgress(raw);
+    }
 
     function renderStepsText() {
       const l = currentLang();
-      stepsWrap.querySelectorAll('.roast-step').forEach((btn, i) => {
+      stepBtns.forEach((btn, i) => {
         const st = stages[i];
         if (!st) return;
         const h = btn.querySelector('.roast-step__title');
@@ -298,32 +460,41 @@
         if (h) h.textContent = st.title[l] || st.title.ru;
         if (p) p.textContent = st.text[l] || st.text.ru;
       });
-      activateStage(activeIdx);
-    }
-
-    function activateStage(index) {
-      activeIdx = index;
-      const st = stages[index];
-      const l = currentLang();
-
-      stepsWrap.querySelectorAll('.roast-step').forEach((btn, i) => btn.classList.toggle('is-active', i === index));
-      images.forEach((img, i) => img.classList.toggle('is-active', i === index));
-
-      if (tempEl) tempEl.innerHTML = `${st.temp}<span class="deg-unit">°C</span>`;
-      if (tagEl) tagEl.textContent = st.tag[l] || st.tag.ru;
-      if (pathEl) pathEl.style.strokeDashoffset = String(st.curveOffset);
-      if (dotEl) {
-        dotEl.setAttribute('cx', String(st.dot.x));
-        dotEl.setAttribute('cy', String(st.dot.y));
+      if (tagEl && stages[Math.max(0, activeStage)]) {
+        const st = stages[Math.max(0, activeStage)];
+        tagEl.textContent = st.tag[l] || st.tag.ru;
       }
     }
 
-    stepsWrap.querySelectorAll('.roast-step').forEach((btn, idx) => {
-      btn.addEventListener('click', () => activateStage(idx));
+    // Клик по этапу: на десктопе плавно доскролливает к нужной точке обжарки, на мобильном — сразу выставляет этап
+    stepBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const targetP = idx === 0 ? 0.08 : idx === 1 ? 0.38 : idx === 2 ? 0.67 : 0.96;
+        const scrollable = track.offsetHeight - window.innerHeight;
+        if (scrollable > 80) {
+          const trackTop = track.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: trackTop - 86 + scrollable * targetP, behavior: 'smooth' });
+        } else {
+          applyProgress(targetP);
+        }
+      });
     });
+
+    new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) onScrollUpdate();
+    }, { threshold: 0.01 }).observe(track);
+
+    window.addEventListener('scroll', () => {
+      if (isVisible && !ticking) {
+        ticking = true;
+        requestAnimationFrame(onScrollUpdate);
+      }
+    }, { passive: true });
 
     window.addEventListener('dombra:langchange', renderStepsText);
     renderStepsText();
+    applyProgress(0.06);
   }
 
   /* --- 7. MANIFESTO + GPU PATTERN --- */
