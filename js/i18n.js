@@ -112,18 +112,24 @@
       reel_3_t: 'Вкус, тепло и один ритм',
       reel_3_p: 'Создаём вкус, делимся теплом и смеёмся вместе — всё часть одного ритма.',
       reel_4_tag: 'Speaking Club',
-      reel_4_t: 'Жылы әңгімелер · Тёплые разговоры',
+      reel_4_t: 'Тёплые разговоры',
       reel_4_p: 'Хороший кофе, живой английский и новые друзья каждую неделю.',
 
       club_eyebrow: 'На площадке партнёра',
       club_title: 'English Speaking Club',
       club_lead: 'Никаких школьных упражнений — живые темы, носители языка, настолки, квизы Trivia Night и вкусный кофе.',
+      club_badge_1: 'Носители языка',
+      club_map_btn: '2ГИС →',
+      club_days_eyebrow: 'Вторник и воскресенье',
+      club_card_title: 'Тёплые разговоры за кофе',
       club_where: 'Где встречаемся сейчас',
       club_addr: 'г. Алматы, ул. Кунаева, 163 (ТД «Восход»)',
       club_tue: 'Вторник · Вечер',
       club_tue_note: 'После работы · Разговоры и игры',
       club_sun: 'Воскресенье · День',
       club_sun_note: 'Воскресный клуб · Носители языка',
+      club_opt_sun: 'Воскресенье · 15:00',
+      club_opt_tue: 'Вторник · 19:00',
       club_ph_name: 'Как вас зовут?',
       club_submit: 'Записаться на встречу',
       club_topics_lbl: 'Темы прошлых встреч клуба:',
@@ -142,7 +148,9 @@
       foot_col1: 'Разделы',
       foot_col2: 'Связь',
       foot_col3: 'Как работаем',
+      foot_city: 'Алматы, Казахстан',
       foot_online: 'Заказы принимаем онлайн, доставляем по Алматы и РК',
+      foot_club_addr: 'Speaking Club: Do. Star Coffee, ул. Кунаева, 163',
       cart_title: 'Ваш заказ',
       cart_how: 'Как заберёте',
       cart_del_1: 'Курьер Алматы',
@@ -260,18 +268,24 @@
       reel_3_t: 'Дәм, жылулық және бір ырғақ',
       reel_3_p: 'Дәм жаратамыз, жылулық сыйлаймыз және бірге күлеміз — бәрі бір ырғақтың бөлігі.',
       reel_4_tag: 'Speaking Club',
-      reel_4_t: 'Жылы әңгімелер · Дәмді кофе · Жаңа достар',
+      reel_4_t: 'Жылы әңгімелер',
       reel_4_p: 'Апта сайын тіл тасымалдаушылармен бірге еркін ағылшынша сөйлесу.',
 
       club_eyebrow: 'Серіктес алаңында',
       club_title: 'English Speaking Club',
       club_lead: 'Ешқандай мектеп жаттығуынсыз — қызықты тақырыптар, тіл тасымалдаушылар, үстел ойындары, Trivia Night және дәмді кофе.',
+      club_badge_1: 'Тіл тасымалдаушылар',
+      club_map_btn: '2ГИС →',
+      club_days_eyebrow: 'Сейсенбі және жексенбі',
+      club_card_title: 'Жылы әңгімелер мен дәмді кофе',
       club_where: 'Қазір қайда кездесеміз',
       club_addr: 'Алматы қ., Қонаев көш., 163 («Восход» СҮ)',
       club_tue: 'Сейсенбі · Кеш',
       club_tue_note: 'Жұмыстан кейін · Әңгімелер мен ойындар',
       club_sun: 'Жексенбі · Күндіз',
       club_sun_note: 'Жексенбілік клуб · Тіл тасымалдаушылар',
+      club_opt_sun: 'Жексенбі · 15:00',
+      club_opt_tue: 'Сейсенбі · 19:00',
       club_ph_name: 'Атыңыз кім?',
       club_submit: 'Кездесуге жазылу',
       club_topics_lbl: 'Клубта талқылаған тақырыптарымыз:',
@@ -290,7 +304,9 @@
       foot_col1: 'Бөлімдер',
       foot_col2: 'Байланыс',
       foot_col3: 'Жұмыс форматы',
+      foot_city: 'Алматы, Қазақстан',
       foot_online: 'Тапсырыстарды онлайн қабылдаймыз, Алматы мен ҚР бойынша жеткіземіз',
+      foot_club_addr: 'Speaking Club: Do. Star Coffee, Қонаев көш., 163',
       cart_title: 'Тапсырысыңыз',
       cart_how: 'Алу тәсілі',
       cart_del_1: 'Алматы курьер',
@@ -408,18 +424,24 @@
       reel_3_t: 'Flavor, warmth & one rhythm',
       reel_3_p: 'We create flavor, share warmth and laugh together — all part of one rhythm.',
       reel_4_tag: 'Speaking Club',
-      reel_4_t: 'Warm talks · Good coffee · New friends',
+      reel_4_t: 'Warm talks & new friends',
       reel_4_p: 'Real English conversation with native speakers every week.',
 
       club_eyebrow: 'Hosted at partner venue',
       club_title: 'English Speaking Club',
       club_lead: 'No textbooks or awkward drills — just thought-provoking topics, native speakers, board games, Trivia Nights and great coffee.',
+      club_badge_1: 'Native Speakers',
+      club_map_btn: '2GIS →',
+      club_days_eyebrow: 'Tue & Sun',
+      club_card_title: 'Warm talks & good coffee',
       club_where: 'Current partner location',
       club_addr: 'Almaty, 163 Kunaev St (Voskhod)',
       club_tue: 'Tuesday · Evening',
       club_tue_note: 'After work · Conversations & games',
       club_sun: 'Sunday · Afternoon',
       club_sun_note: 'Sunday club · Native speakers',
+      club_opt_sun: 'Sunday · 15:00',
+      club_opt_tue: 'Tuesday · 19:00',
       club_ph_name: 'Your name',
       club_submit: 'Reserve a spot',
       club_topics_lbl: 'Topics we’ve explored together:',
@@ -438,7 +460,9 @@
       foot_col1: 'Explore',
       foot_col2: 'Connect',
       foot_col3: 'How we operate',
+      foot_city: 'Almaty, Kazakhstan',
       foot_online: 'Online roastery · Delivery across Almaty & Kazakhstan',
+      foot_club_addr: 'Speaking Club: Do. Star Coffee, 163 Kunaev St',
       cart_title: 'Your Order',
       cart_how: 'Delivery method',
       cart_del_1: 'Almaty Courier',
@@ -466,7 +490,13 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       const val = t(key);
-      if (val) el.innerHTML = val;
+      if (!val) return;
+      if (el.tagName === 'OPTION') {
+        el.textContent = val;
+        el.value = val;
+      } else {
+        el.innerHTML = val;
+      }
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
