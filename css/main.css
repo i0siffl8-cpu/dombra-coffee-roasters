@@ -2348,6 +2348,24 @@ body.is-ready .hero__title-word {
 }
 
 /* --- RESPONSIVE & MOBILE-FIRST OVERRIDES (В самом конце каскада!) --- */
+@media (max-width: 1180px) {
+  .sound-toggle {
+    display: none;
+  }
+  .site-header {
+    gap: 14px;
+    padding-inline: clamp(16px, 2.5vw, 32px);
+  }
+  .site-nav {
+    gap: 14px;
+    padding: 7px 16px;
+  }
+  .cart-trigger {
+    flex-shrink: 0;
+    padding: 9px 14px;
+  }
+}
+
 @media (max-width: 1100px) {
   .hero__inner,
   .roast-grid,
