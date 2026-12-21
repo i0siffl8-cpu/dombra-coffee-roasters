@@ -4010,16 +4010,34 @@ body.is-ready .hero__title-word {
   }
 }
 
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 @media (max-width: 860px) {
   :root {
     --gutter: 16px;
-    --section-py: 56px;
+    --section-py: 48px;
   }
 
+  section[id] {
+    scroll-margin-top: 66px;
+  }
+
+  /* Прелоадер без переноса строк на узком экране */
+  .preloader__meta {
+    gap: 10px;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+
+  /* Компактная мобильная шапка */
   .site-header {
-    min-height: 70px;
-    padding: 12px var(--gutter);
-    background: rgba(8, 8, 8, 0.92);
+    min-height: 62px;
+    padding: 9px var(--gutter);
+    background: rgba(8, 8, 8, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom-color: var(--border-dark);
@@ -4033,247 +4051,289 @@ body.is-ready .hero__title-word {
 
   .burger-btn {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  .lang-switch {
+    padding: 3px;
+  }
+
+  .lang-btn {
+    padding: 5px 8px;
+    font-size: 0.66rem;
   }
 
   .brand-logo--morph {
-    width: 112px;
-    height: 46px;
+    width: 96px;
+    height: 40px;
   }
 
   .brand-logo__mark {
-    font-size: 1.42rem;
+    font-size: 1.24rem;
   }
 
   .brand-logo__sub {
-    font-size: 0.44rem;
-    letter-spacing: 0.32em;
-    margin-top: 4px;
+    font-size: 0.4rem;
+    letter-spacing: 0.28em;
+    margin-top: 3px;
   }
 
+  /* === 1. HERO — КОМПАКТНЫЙ MOBILE-FIRST ЭКРАН === */
   .hero-cinema {
     min-height: auto;
-    padding: 88px 0 32px;
+    padding: 76px 0 28px;
+  }
+
+  /* Скрываем десктопные струны, чтобы линия не резала кнопки */
+  .dombra-strings-canvas {
+    display: none;
   }
 
   .hero-cinema__grid {
-    gap: 24px;
+    gap: 18px;
+  }
+
+  .hero-cinema__top-meta {
+    margin-bottom: 10px;
+  }
+
+  .hero__kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
   }
 
   .hero-cinema__title {
-    font-size: clamp(2.15rem, 9vw, 3rem);
-    margin-bottom: 14px;
+    font-size: clamp(1.88rem, 8.2vw, 2.48rem);
+    line-height: 1.03;
+    margin-bottom: 10px;
   }
 
   .hero-cinema__lead {
-    font-size: 0.92rem;
-    margin-bottom: 22px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
   }
 
+  /* Две строгие прямоугольные кнопки в один аккуратный ряд */
   .hero-cinema__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    gap: 10px;
+    gap: 8px;
   }
 
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
     justify-content: center;
-    height: 52px;
+    height: 46px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .hero-btn__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-btn-secondary__meta {
+    display: none;
   }
 
   .hero-cinema__facts {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    margin-top: 14px;
   }
 
   .hero-fact {
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
+  .hero-fact__num {
+    font-size: 0.88rem;
+  }
+
+  .hero-fact__txt {
+    font-size: 0.76rem;
+  }
+
+  /* Широкое кино-видео 16:10 вместо гигантского вертикального столба 522px */
   .hero-cinema__frame {
-    min-height: 440px;
-    aspect-ratio: 9 / 13.5;
-    border-radius: 18px;
+    min-height: 215px;
+    max-height: 255px;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+
+  .hero-cinema__frame-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .hero-cinema__frame-bottom {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .hero-cinema__live-pill {
+    padding: 5px 10px;
+    font-size: 0.6rem;
   }
 
   .hero-film-btn {
-    padding: 6px 10px;
-    font-size: 0.66rem;
+    padding: 5px 9px;
+    font-size: 0.64rem;
   }
 
+  .hero-cinema__scroll-cue {
+    width: 34px;
+    height: 34px;
+    font-size: 0.88rem;
+  }
+
+  /* === 2. 3D-ГАЛЕРЕЯ ПАЧКИ — КОМПАКТНАЯ МОБИЛЬНАЯ КОМПОЗИЦИЯ === */
   .pack-gallery-section {
-    padding-block: 54px;
+    padding-block: 40px;
+  }
+
+  .pack-gallery__grid {
+    gap: 14px;
+  }
+
+  .pack-gallery__title {
+    font-size: 1.65rem;
+    line-height: 1.06;
+    margin-top: 6px;
+  }
+
+  .pack-gallery__title br {
+    display: none;
+  }
+
+  .pack-gallery__desc {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  /* Горизонтальная свайп-лента пилюль сортов вместо 4 громоздких строк */
+  .pack-gallery__list {
+    margin-top: 14px;
+    border-top: none;
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 4px;
+    scrollbar-width: none;
+  }
+
+  .pack-gallery__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pack-list-item {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(11, 10, 9, 0.14);
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    white-space: nowrap;
+  }
+
+  .pack-list-item.is-active {
+    border-radius: var(--radius-pill);
+    padding-left: 13px;
+    border-color: #0b0a09;
+  }
+
+  .pack-list-item__num {
+    font-size: 0.85rem;
+  }
+
+  .pack-list-item__name {
+    font-size: 0.8rem;
+  }
+
+  .pack-list-item__tag {
+    display: none;
   }
 
   .pack-gallery__canvas {
-    height: 360px;
+    height: 235px;
   }
 
-  .hero {
-    min-height: auto;
-    padding: 84px 0 28px;
+  .pack-gallery__buy-card {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(10, 10, 10, 0.06);
   }
 
-  .hero[data-hero-variant="a"] .hero__grid,
-  .hero[data-hero-variant="c"] .hero__grid {
-    grid-template-areas:
-      "head"
-      "pack"
-      "story"
-      "reel";
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .pack-gallery__lot-title {
+    font-size: 1.24rem;
   }
 
-  .hero[data-hero-variant="b"] .hero__grid {
-    grid-template-areas:
-      "head"
-      "story"
-      "pack";
-    grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
-    border-radius: 18px;
+  .pack-gallery__lot-notes {
+    font-size: 0.8rem;
   }
 
-  .hero[data-hero-variant="b"] .hero__head {
-    padding: 22px 18px 10px;
+  .pack-gallery__lot-price-row {
+    padding-top: 10px;
   }
 
-  .hero[data-hero-variant="b"] .hero__story {
-    padding: 4px 18px 22px;
+  .pack-gallery__lot-price {
+    font-size: 1.35rem;
   }
 
-  .hero[data-hero-variant="b"] .hero-reel-block {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    grid-area: pack;
-    height: 100%;
-    min-height: 410px;
+  .pack-gallery__add-btn {
+    padding: 12px 16px;
+    font-size: 0.84rem;
   }
 
-  .hero[data-hero-variant="b"] .hero-pack-stage {
-    padding: 18px 16px 20px;
+  .pack-gallery__all-link {
+    font-size: 0.74rem;
   }
 
-  .hero[data-hero-variant="a"] .hero__title,
-  .hero[data-hero-variant="b"] .hero__title,
-  .hero[data-hero-variant="c"] .hero__title {
-    font-size: clamp(1.95rem, 8.2vw, 2.75rem);
-  }
-
-  .hero[data-hero-variant="a"] .hero__title-line:nth-child(1),
-  .hero[data-hero-variant="a"] .hero__title-line:nth-child(2),
-  .hero[data-hero-variant="c"] .hero__title-line:nth-child(1),
-  .hero[data-hero-variant="c"] .hero__title-line:nth-child(2) {
-    display: block;
-    margin-right: 0;
-  }
-
-  .hero[data-hero-variant="c"] .hero__head {
-    text-align: left;
-    align-items: flex-start;
-  }
-
-  .hero__wave {
-    display: none;
-  }
-
-  .hero-reel-block {
-    aspect-ratio: 16 / 10;
-    max-height: 240px;
-  }
-
-  .roast-dispatch-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dispatch-item {
-    padding: 14px 10px;
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .dispatch-item:first-child {
-    padding-left: 10px;
-  }
-
-  .hero-variant-bar {
-    margin-top: 16px;
-  }
-
-  .hero-variant-dock {
-    padding: 4px 5px;
-    max-width: 100%;
-  }
-
-  .hero-variant-dock__lbl {
-    display: none;
-  }
-
-  .hero-var-btn {
-    padding: 6px 9px;
-    font-size: 0.66rem;
-  }
-
-  .hero__cta-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-  }
-
-  .hero-cta-primary {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .hero-cta-primary__text {
-    padding: 14px 20px;
-  }
-
-  .hero-pack-stage {
-    width: 100%;
-    max-width: 100%;
-    padding-top: 6px;
-  }
-
-  .webgl-pack-canvas {
-    height: 270px;
-  }
-
-  .pack3d-tab {
-    font-size: 0.66rem;
-    padding: 8px 2px 10px;
-  }
-
-  .pack3d-tab span {
-    display: none;
-  }
-
-  .pack3d-credit {
-    flex-wrap: wrap;
+  /* === 3. ОБЩИЕ ЗАГОЛОВКИ СЕКЦИЙ === */
+  .section-head {
+    margin-bottom: 20px;
     gap: 10px;
   }
 
-  .hero__bottom {
-    display: none;
+  .section-title {
+    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+    margin-top: 8px;
   }
 
-  /* Горизонтальный свайп для Bento-карточек, шагов Dombra Drip и Reels */
+  .section-desc {
+    font-size: 0.86rem;
+    line-height: 1.54;
+  }
+
+  /* === 4. ОБЖАРКА (#roast) — БЕЗ STICKY-ПРОСТЫНИ И КВАДРАТОВ === */
   .s7-bento-cards,
   .drip-steps {
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 78vw;
-    gap: 12px;
+    grid-auto-columns: 74vw;
+    gap: 10px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -4284,21 +4344,203 @@ body.is-ready .hero__title-word {
 
   .s7-bento-cards::-webkit-scrollbar,
   .drip-steps::-webkit-scrollbar,
-  .reels-grid::-webkit-scrollbar {
+  .reels-grid::-webkit-scrollbar,
+  .manifesto-pillars::-webkit-scrollbar {
     display: none;
   }
 
   .s7-card,
   .drip-step-card {
     scroll-snap-align: start;
+    padding: 16px;
   }
 
+  .s7-card__num,
+  .drip-step-card__num {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+
+  .s7-card h3,
+  .drip-step-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+
+  .s7-card p,
+  .drip-step-card p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .roast-scroll-track {
+    height: auto !important;
+    margin-top: 20px;
+  }
+
+  .roast-sticky-stage {
+    position: static;
+    top: auto;
+    min-height: auto;
+    gap: 12px;
+  }
+
+  .roast-stage-bar {
+    gap: 10px;
+    font-size: 0.64rem;
+  }
+
+  .roast-scroll-hint {
+    display: none;
+  }
+
+  .roast-grid {
+    gap: 14px;
+  }
+
+  /* Широкий экран ростера 16:11 с чистой телеметрией без наездов */
+  .roast-visual {
+    aspect-ratio: 16 / 11;
+    max-height: none;
+    border-radius: 16px;
+  }
+
+  .roast-visual__overlay {
+    padding: 12px;
+  }
+
+  .roast-telemetry-left {
+    gap: 5px;
+  }
+
+  .roast-pill,
+  .roast-agtron {
+    padding: 4px 8px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .roast-agtron__dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .roast-temp-readout {
+    font-size: 1.45rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .roast-crack-pill {
+    padding: 5px 10px;
+    font-size: 0.6rem;
+    margin-bottom: 6px;
+  }
+
+  .roast-curve-box {
+    padding: 9px 11px;
+    border-radius: 12px;
+  }
+
+  .roast-heat-meters {
+    gap: 8px;
+    margin-bottom: 7px;
+    padding-bottom: 7px;
+  }
+
+  .heat-meter span {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+
+  .roast-curve-label {
+    font-size: 0.58rem;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .roast-curve-svg {
+    height: 36px;
+  }
+
+  /* 4 этапа обжарки компактной сеткой 2×2 вместо 824px столба */
+  .roast-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .roast-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 6px;
+    border-radius: 14px;
+    text-align: left;
+  }
+
+  .roast-step__num {
+    font-size: 1.15rem;
+  }
+
+  .roast-step__title {
+    font-size: 0.82rem;
+    line-height: 1.22;
+    margin-bottom: 3px;
+  }
+
+  .roast-step__text {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .roast-step__metric {
+    margin-top: auto;
+    font-size: 0.62rem;
+    padding: 3px 8px;
+  }
+
+  /* === 5. DOMBRA DRIP — БЕЗ КВАДРАТНОГО ФОТО === */
+  .drip-grid {
+    gap: 20px;
+  }
+
+  .drip-steps {
+    margin-block: 18px;
+  }
+
+  .drip-stage {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .drip-photo-wrap {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+
+  .drip-floating-card {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    gap: 10px;
+  }
+
+  .drip-pour-anim {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* === 6. КОМЬЮНИТИ REELS — ЭЛЕГАНТНАЯ СВАЙП-ЛЕНТА === */
   .reels-grid {
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 76vw;
-    gap: 14px;
+    grid-auto-columns: 66vw;
+    gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -4309,84 +4551,308 @@ body.is-ready .hero__title-word {
 
   .reel-card {
     scroll-snap-align: start;
-    aspect-ratio: 9 / 14.5;
+    aspect-ratio: 9 / 13.5;
+    max-width: 260px;
+    border-radius: 16px;
   }
 
-  .section-head {
-    margin-bottom: 24px;
-    gap: 14px;
+  .reel-card__title {
+    font-size: 0.94rem;
   }
 
-  .section-title {
-    font-size: clamp(1.85rem, 7.8vw, 2.6rem);
-  }
-
-  .roast-visual {
-    aspect-ratio: 4 / 3.8;
-  }
-
-  .roast-step {
-    grid-template-columns: 38px 1fr;
-    padding: 16px;
-    gap: 12px;
-  }
-
-  .roast-step__metric {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .b2b-benefits,
-  .manifesto-pillars,
-  .club-schedule-cards,
-  .club-form__row,
-  .b2b-form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .club-media-card {
-    min-height: 390px;
-    padding: 18px;
+  .reel-card__caption {
+    font-size: 0.72rem;
   }
 
   .concert-banner {
-    min-height: 220px;
-    margin-top: 22px;
+    min-height: 175px;
+    margin-top: 18px;
+    border-radius: 16px;
   }
 
+  .concert-banner__content {
+    padding: 16px;
+  }
+
+  .concert-banner__content p {
+    font-size: 0.88rem !important;
+  }
+
+  /* === 7. SPEAKING CLUB — ГОРИЗОНТАЛЬНАЯ КАРТОЧКА + 2 СЛОТА В РЯД === */
+  .club-grid {
+    gap: 16px;
+  }
+
+  .club-media-card {
+    min-height: 265px;
+    aspect-ratio: 16 / 11.5;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .club-badges {
+    gap: 6px;
+  }
+
+  .club-badge {
+    padding: 4px 9px;
+    font-size: 0.6rem;
+  }
+
+  .club-partner-box {
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .club-partner-box__name {
+    font-size: 1.32rem;
+  }
+
+  .club-partner-box__addr {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
+
+  .club-register-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .club-schedule-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 14px;
+  }
+
+  .club-slot {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .club-slot__day {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .club-slot__time {
+    font-size: 1.55rem;
+    margin-bottom: 4px;
+  }
+
+  .club-slot__note {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .club-form {
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .club-form__row,
+  .b2b-form-row {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .club-topics-wrap {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .club-topics-grid {
+    gap: 7px;
+  }
+
+  .topic-chip {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+
+  /* === 8. ОПТ / B2B — 2×2 ПРЕИМУЩЕСТВА + 3 СТАТА В РЯД === */
+  .b2b-layout {
+    gap: 22px;
+  }
+
+  .b2b-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .b2b-benefit {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .b2b-benefit__icon {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .b2b-benefit h4 {
+    font-size: 0.84rem;
+    line-height: 1.25;
+  }
+
+  .b2b-benefit p {
+    font-size: 0.72rem;
+    line-height: 1.42;
+  }
+
+  .b2b-calc {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .b2b-calc__photo {
+    aspect-ratio: 16 / 8;
+    margin-bottom: 14px;
+  }
+
+  .b2b-kg-value {
+    font-size: 1.9rem;
+  }
+
+  .b2b-range {
+    margin-bottom: 16px;
+  }
+
+  .b2b-stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-block: 12px;
+    margin-bottom: 16px;
+  }
+
+  .b2b-stat-box span {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .b2b-stat-box strong {
+    font-size: 0.9rem;
+  }
+
+  /* === 9. МАНИФЕСТ — СВАЙП-ЛЕНТА ОПОР === */
   .manifesto-section {
-    padding-block: 64px;
-  }
-
-  .manifesto-quote {
-    font-size: clamp(1.5rem, 6.4vw, 2.15rem);
-    text-align: left;
+    padding-block: 48px;
   }
 
   .manifesto-inner {
     text-align: left;
   }
 
-  .site-footer {
-    padding-bottom: 124px;
+  .manifesto-brand-word {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+    margin-top: 10px;
   }
 
-  /* Плавающий нижний Mobile Dock */
+  .manifesto-quote {
+    font-size: clamp(1.22rem, 5.2vw, 1.68rem);
+    line-height: 1.3;
+    margin-block: 16px 20px;
+    text-align: left;
+  }
+
+  .manifesto-pillars {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78vw;
+    gap: 10px;
+    margin-top: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .pillar-card {
+    scroll-snap-align: start;
+    padding: 18px;
+  }
+
+  .pillar-card__title {
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+  }
+
+  .pillar-card p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* === 10. ФУТЕР И MOBILE DOCK === */
+  .site-footer {
+    padding: 40px 0 98px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 28px;
+  }
+
+  .footer-top > div:first-child,
+  .footer-top > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col__title {
+    margin-bottom: 10px;
+    font-size: 0.66rem;
+  }
+
+  .footer-links {
+    gap: 7px;
+    font-size: 0.82rem;
+  }
+
+  .footer-monument {
+    padding-block: 22px 8px;
+  }
+
+  .footer-lift-wrap {
+    padding: 2px 0 14px;
+  }
+
+  .dombra-lift {
+    width: 64px;
+    height: 112px;
+  }
+
+  .dombra-lift__svg {
+    width: 52px;
+    height: 108px;
+  }
+
+  .footer-bottom {
+    font-size: 0.7rem;
+    gap: 6px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Изящный нижний Mobile Dock */
   .mobile-dock {
     position: fixed;
     left: 12px;
     right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: max(10px, env(safe-area-inset-bottom));
     z-index: 140;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1.35fr;
+    grid-template-columns: 1fr 1fr 1fr 1.3fr;
     align-items: center;
     gap: 4px;
-    padding: 6px;
-    border-radius: 22px;
-    background: rgba(14, 14, 16, 0.95);
+    padding: 5px;
+    border-radius: 18px;
+    background: rgba(14, 14, 16, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -4396,10 +4862,10 @@ body.is-ready .hero__title-word {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    min-height: 44px;
-    border-radius: 16px;
-    font-size: 0.66rem;
+    gap: 1px;
+    min-height: 40px;
+    border-radius: 13px;
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: rgba(255, 255, 255, 0.78);
@@ -4412,18 +4878,18 @@ body.is-ready .hero__title-word {
   }
 
   .mobile-dock__icon {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     line-height: 1;
   }
 
   .mobile-dock__cart {
     flex-direction: row;
-    gap: 8px;
+    gap: 6px;
     background: var(--white);
     color: var(--black);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
 
   .mobile-dock__cart .cart-trigger__count {
@@ -4432,17 +4898,14 @@ body.is-ready .hero__title-word {
   }
 
   .toast-container {
-    bottom: 84px;
+    bottom: 72px;
     left: 14px;
     right: 14px;
   }
 }
 
-@media (max-width: 540px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-  }
-  .b2b-stats-row {
+@media (max-width: 360px) {
+  .hero-cinema__actions {
     grid-template-columns: 1fr;
   }
 }

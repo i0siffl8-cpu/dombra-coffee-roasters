@@ -1804,54 +1804,128 @@
   }
 
   .compass-board {
-    aspect-ratio: 1 / 1.04;
+    aspect-ratio: 1 / 0.9;
+    max-height: 310px;
+  }
+
+  .compass-presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .compass-presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .compass-preset-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .compass-hud {
-    padding: 9px 12px;
+    padding: 8px 11px;
   }
 
   .compass-match-pill {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
   }
 
   .compass-quad {
-    font-size: 0.5rem;
+    font-size: 0.48rem;
     letter-spacing: 0.05em;
   }
 
-  .compass-quad--tl { top: 38px; left: 12px; }
-  .compass-quad--tr { top: 38px; right: 12px; }
-  .compass-quad--bl { bottom: 38px; left: 12px; }
-  .compass-quad--br { bottom: 38px; right: 12px; }
+  .compass-quad--tl { top: 34px; left: 10px; }
+  .compass-quad--tr { top: 34px; right: 10px; }
+  .compass-quad--bl { bottom: 34px; left: 10px; }
+  .compass-quad--br { bottom: 34px; right: 10px; }
 
   .compass-axis {
-    font-size: 0.52rem;
-    letter-spacing: 0.06em;
-    padding: 3px 7px;
-  }
-
-  .compass-node__dot {
-    width: 13px;
-    height: 13px;
-  }
-
-  .compass-node__label {
-    font-size: 0.56rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
     padding: 2px 6px;
   }
 
+  .compass-node__dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .compass-node__label {
+    font-size: 0.54rem;
+    padding: 2px 6px;
+  }
+
+  /* Компактная не-квадратная витрина товара и фикс перелива эквалайзера */
   .showcase-stage {
-    aspect-ratio: 4 / 3.2;
+    aspect-ratio: 16 / 10;
+  }
+
+  .showcase-body {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .showcase-title {
+    font-size: 1.32rem;
+  }
+
+  .showcase-desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .taste-eq {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 11px 12px;
+    overflow: hidden;
+  }
+
+  .eq-col {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .eq-bars {
+    height: 24px;
+    gap: 3px;
+  }
+
+  .eq-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  .eq-label strong {
+    font-size: 0.68rem;
+    color: var(--black);
+  }
+
+  .showcase-recipe {
+    padding: 10px 12px;
+    font-size: 0.76rem;
   }
 
   .showcase-buy-row {
     flex-wrap: wrap;
+    padding-top: 10px;
+  }
+
+  .showcase-price {
+    font-size: 1.32rem;
   }
 
   .showcase-buy-row .btn {
     flex: 1;
-    min-height: 48px;
+    min-height: 44px;
   }
 
   .modal-dialog { grid-template-columns: 1fr; }
