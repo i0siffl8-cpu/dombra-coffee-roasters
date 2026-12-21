@@ -4164,12 +4164,12 @@ section[id] {
     font-size: 0.76rem;
   }
 
-  /* Широкое кино-видео 16:10 вместо гигантского вертикального столба 522px */
+  /* Портретное кинематографичное видео на мобильном (близко к вертикальному 4:5) */
   .hero-cinema__frame {
-    min-height: 215px;
-    max-height: 255px;
-    aspect-ratio: 16 / 10;
-    border-radius: 16px;
+    min-height: 410px;
+    max-height: 520px;
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
   }
 
   .hero-cinema__frame-top {
@@ -4275,7 +4275,7 @@ section[id] {
   }
 
   .pack-gallery__canvas {
-    height: 235px;
+    height: 340px;
   }
 
   .pack-gallery__buy-card {
@@ -4398,11 +4398,11 @@ section[id] {
     gap: 14px;
   }
 
-  /* Широкий экран ростера 16:11 с чистой телеметрией без наездов */
+  /* Портретный экран ростера 4:4.6 — фото свободно дышит между датчиком и графиком */
   .roast-visual {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 4 / 4.6;
     max-height: none;
-    border-radius: 16px;
+    border-radius: 18px;
   }
 
   .roast-visual__overlay {
@@ -4501,32 +4501,32 @@ section[id] {
     padding: 3px 8px;
   }
 
-  /* === 5. DOMBRA DRIP — БЕЗ КВАДРАТНОГО ФОТО === */
+  /* === 5. DOMBRA DRIP — ПОРТРЕТНАЯ ПОДАЧА ПАЧКИ === */
   .drip-grid {
-    gap: 20px;
+    gap: 24px;
   }
 
   .drip-steps {
-    margin-block: 18px;
+    margin-block: 22px;
   }
 
   .drip-stage {
-    padding: 12px;
-    border-radius: 18px;
+    padding: 16px;
+    border-radius: 20px;
   }
 
   .drip-photo-wrap {
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
   }
 
   .drip-floating-card {
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    gap: 10px;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    gap: 12px;
   }
 
   .drip-pour-anim {
@@ -4578,16 +4578,16 @@ section[id] {
     font-size: 0.88rem !important;
   }
 
-  /* === 7. SPEAKING CLUB — ГОРИЗОНТАЛЬНАЯ КАРТОЧКА + 2 СЛОТА В РЯД === */
+  /* === 7. SPEAKING CLUB — ПОРТРЕТНАЯ КАРТОЧКА + 2 СЛОТА В РЯД === */
   .club-grid {
-    gap: 16px;
+    gap: 20px;
   }
 
   .club-media-card {
-    min-height: 265px;
-    aspect-ratio: 16 / 11.5;
-    padding: 14px;
-    border-radius: 18px;
+    min-height: 430px;
+    aspect-ratio: 4 / 5;
+    padding: 18px;
+    border-radius: 20px;
   }
 
   .club-badges {
@@ -4707,8 +4707,8 @@ section[id] {
   }
 
   .b2b-calc__photo {
-    aspect-ratio: 16 / 8;
-    margin-bottom: 14px;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 16px;
   }
 
   .b2b-kg-value {
@@ -4735,55 +4735,53 @@ section[id] {
     font-size: 0.9rem;
   }
 
-  /* === 9. МАНИФЕСТ — СВАЙП-ЛЕНТА ОПОР === */
+  /* === 9. МАНИФЕСТ («ПОЧЕМУ DOMBRA») — ПРОСТОРНЫЙ БЛОК БЕЗ СУЖЕНИЯ === */
   .manifesto-section {
-    padding-block: 48px;
+    padding-block: 76px;
+    min-height: 78svh;
   }
 
   .manifesto-inner {
-    text-align: left;
+    text-align: center;
   }
 
   .manifesto-brand-word {
-    font-size: clamp(2.6rem, 14vw, 4rem);
-    margin-top: 10px;
+    font-size: clamp(2.15rem, 11vw, 3.2rem);
+    max-width: 100%;
+    margin-top: 14px;
   }
 
   .manifesto-quote {
-    font-size: clamp(1.22rem, 5.2vw, 1.68rem);
-    line-height: 1.3;
-    margin-block: 16px 20px;
-    text-align: left;
+    font-size: clamp(1.38rem, 6vw, 1.85rem);
+    line-height: 1.28;
+    margin-block: 20px 28px;
+    text-align: center;
   }
 
   .manifesto-pillars {
     display: grid;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 78vw;
-    gap: 10px;
-    margin-top: 24px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    scrollbar-width: none;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 30px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    text-align: left;
   }
 
   .pillar-card {
-    scroll-snap-align: start;
-    padding: 18px;
+    padding: 24px 22px;
+    border-radius: 18px;
   }
 
   .pillar-card__title {
-    font-size: 1.08rem;
-    margin-bottom: 6px;
+    font-size: 1.18rem;
+    margin-bottom: 8px;
   }
 
   .pillar-card p {
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.88rem;
+    line-height: 1.58;
   }
 
   /* === 10. ФУТЕР И MOBILE DOCK === */
