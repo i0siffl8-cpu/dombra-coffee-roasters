@@ -18,7 +18,7 @@
       btn_sound_on: 'Звук: Вкл',
       btn_cart: 'Корзина',
 
-      hero_badge: 'Алматы · Люби кофе, люби людей',
+      hero_badge: 'Люби кофе, люби людей',
       hero_h1_1: 'Жарим кофе',
       hero_h1_2: 'в своём темпе.',
       hero_lead: 'Независимая обжарочная в Алматы. Малые партии 100% арабики с доставкой домой и в кофейни — а по вторникам и воскресеньям собираем живой English Speaking Club.',
@@ -207,7 +207,7 @@
       btn_sound_on: 'Дыбыс: Қосулы',
       btn_cart: 'Себет',
 
-      hero_badge: 'Алматы · Кофені сүй, адамдарды сүй',
+      hero_badge: 'Кофені сүй, адамдарды сүй',
       hero_h1_1: 'Кофені асықпай,',
       hero_h1_2: 'өз ырғағында қуырамыз.',
       hero_lead: 'Алматыдағы тәуелсіз кофе қуыру шеберханасы. Үйге және кофеханаларға арналған 100% арабиканың шағын партиялары — ал сейсенбі мен жексенбіде жанды English Speaking Club өткіземіз.',
@@ -396,7 +396,7 @@
       btn_sound_on: 'Sound: On',
       btn_cart: 'Cart',
 
-      hero_badge: 'Almaty · Love coffee, love people',
+      hero_badge: 'Love coffee, love people',
       hero_h1_1: 'Small-batch coffee,',
       hero_h1_2: 'roasted unhurried.',
       hero_lead: 'Independent specialty roastery in Almaty. Fresh 250g & 1kg bags of 100% Arabica for home and cafes — plus our weekly English Speaking Club hosted at partner venues.',
