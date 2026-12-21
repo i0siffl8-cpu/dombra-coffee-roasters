@@ -257,6 +257,87 @@
         });
       });
     }
+
+    // Живой скользящий овал-заполнение внутри .site-nav (hover + ScrollSpy)
+    const nav = document.querySelector('.site-nav');
+    if (nav) {
+      const links = Array.from(nav.querySelectorAll('.site-nav__link'));
+      const pill = document.createElement('span');
+      pill.className = 'site-nav__pill';
+      pill.setAttribute('aria-hidden', 'true');
+      nav.prepend(pill);
+
+      let hoveredLink = null;
+      let activeLink = links.find((l) => l.classList.contains('is-active')) || null;
+
+      function movePillTo(el) {
+        if (!el || !nav.offsetWidth) {
+          pill.classList.remove('is-visible');
+          return;
+        }
+        pill.style.width = el.offsetWidth + 'px';
+        pill.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+        pill.classList.add('is-visible');
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+          hoveredLink = link;
+          movePillTo(link);
+        });
+        link.addEventListener('focus', () => {
+          hoveredLink = link;
+          movePillTo(link);
+        });
+      });
+
+      nav.addEventListener('mouseleave', () => {
+        hoveredLink = null;
+        movePillTo(activeLink);
+      });
+
+      // ScrollSpy по секциям главной страницы
+      const sectionPairs = links
+        .map((link) => {
+          const href = link.getAttribute('href') || '';
+          if (!href.startsWith('#') || href.length < 2) return null;
+          const sec = document.querySelector(href);
+          return sec ? { link, sec } : null;
+        })
+        .filter(Boolean);
+
+      if (sectionPairs.length) {
+        const updateSpy = () => {
+          const mid = window.scrollY + window.innerHeight * 0.32;
+          let found = null;
+          for (const pair of sectionPairs) {
+            const top = pair.sec.offsetTop;
+            const bottom = top + pair.sec.offsetHeight;
+            if (mid >= top && mid < bottom) {
+              found = pair.link;
+              break;
+            }
+          }
+          if (found !== activeLink) {
+            activeLink = found;
+            links.forEach((l) => l.classList.toggle('is-active', l === activeLink));
+            if (!hoveredLink) movePillTo(activeLink);
+          }
+        };
+        let spyTick = false;
+        window.addEventListener('scroll', () => {
+          if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; updateSpy(); }); }
+        }, { passive: true });
+        updateSpy();
+      } else if (activeLink) {
+        movePillTo(activeLink);
+      }
+
+      window.addEventListener('resize', () => movePillTo(hoveredLink || activeLink), { passive: true });
+      window.addEventListener('dombra:langchange', () => {
+        requestAnimationFrame(() => movePillTo(hoveredLink || activeLink));
+      });
+    }
   }
 
   /* --- 5. SMOOTH SCROLL REVEAL --- */
@@ -286,11 +367,9 @@
     const timerEl = document.getElementById('roast-timer');
     const curveTimeEl = document.getElementById('roast-curve-time');
     const glowEl = document.getElementById('roast-thermal-glow');
-    const beanOrb = document.getElementById('roast-bean-orb');
-    const beanSvg = document.getElementById('roast-bean-svg');
-    const stopHi = document.getElementById('bean-stop-hi');
-    const stopMid = document.getElementById('bean-stop-mid');
-    const stopLo = document.getElementById('bean-stop-lo');
+    const crackPill = document.getElementById('roast-crack-pill');
+    const colorDot = document.getElementById('roast-color-dot');
+    const agtronVal = document.getElementById('roast-agtron-val');
     const heatRad = document.getElementById('heat-rad');
     const heatAir = document.getElementById('heat-air');
     const heatDrum = document.getElementById('heat-drum');
@@ -385,26 +464,22 @@
         dotEl.setAttribute('cy', pt.y.toFixed(1));
       }
 
-      // 3. Трансформация живого кофейного зерна (цвет + поворот + расширение при крэке)
-      const hi = sampleRGB(beanColors, 'hi', currentProgress);
+      // 3. Колориметр Agtron (92 → 62) + тепловой ореол + акустический бейдж Первого крэка
       const mid = sampleRGB(beanColors, 'mid', currentProgress);
-      const lo = sampleRGB(beanColors, 'lo', currentProgress);
       const gl = sampleRGB(beanColors, 'glow', currentProgress);
+      const agtron = Math.round(92 - 30 * currentProgress);
 
-      if (stopHi) stopHi.setAttribute('stop-color', `rgb(${hi[0]},${hi[1]},${hi[2]})`);
-      if (stopMid) stopMid.setAttribute('stop-color', `rgb(${mid[0]},${mid[1]},${mid[2]})`);
-      if (stopLo) stopLo.setAttribute('stop-color', `rgb(${lo[0]},${lo[1]},${lo[2]})`);
+      if (colorDot) {
+        const c = `rgb(${mid[0]},${mid[1]},${mid[2]})`;
+        colorDot.style.backgroundColor = c;
+        colorDot.style.boxShadow = `0 0 10px rgba(${gl[0]},${gl[1]},${gl[2]},0.6)`;
+      }
+      if (agtronVal) agtronVal.textContent = `AGTRON ${agtron}`;
       if (glowEl) glowEl.style.background = `radial-gradient(circle at 32% 48%, rgba(${gl[0]},${gl[1]},${gl[2]},0.22), transparent 64%)`;
 
       const isCracking = currentProgress >= 0.56 && currentProgress <= 0.78;
-      if (beanSvg) {
-        const rot = -22 + currentProgress * 56;
-        const scale = 0.92 + currentProgress * 0.2 + (isCracking ? 0.04 : 0);
-        beanSvg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-      }
-
-      if (beanOrb) {
-        beanOrb.classList.toggle('is-cracking', isCracking);
+      if (crackPill) {
+        crackPill.classList.toggle('is-cracking', isCracking);
         if (isCracking && !crackSoundPlayed) {
           crackSoundPlayed = true;
           DombraAudio.pluck(0, 0.14);
@@ -497,24 +572,26 @@
     applyProgress(0.06);
   }
 
-  /* --- 7. MANIFESTO + GPU PATTERN --- */
+  /* --- 7. MANIFESTO + ФИЗИЧЕСКИЙ ВЗРЫВ И БРОСОК БУКВ DOMBRA (60 FPS) --- */
   function initManifesto() {
     const section = document.getElementById('manifesto');
     const quoteEl = document.getElementById('manifesto-quote');
     const patternLayer = document.getElementById('brand-pattern-layer');
+    const shockwave = document.getElementById('manifesto-shockwave');
+    const burstBtn = document.getElementById('manifesto-burst-btn');
     if (!section) return;
 
     const quotes = {
       ru: [
         ['У', false], ['каждого', false], ['человека', false], ['и', false], ['культуры', false],
         ['есть', false], ['свой', false], ['ритм.', true], ['В', false], ['Казахстане', false],
-        ['домбра', false], ['оживляет', false], ['истории', false], ['—', false], ['а', false],
+        ['домбра', true], ['оживляет', false], ['истории', false], ['—', false], ['а', false],
         ['мы', false], ['верим,', false], ['что', false], ['лучшие', false], ['истории', false],
         ['рождаются', false], ['за', false], ['чашкой', false], ['кофе.', true]
       ],
       kk: [
         ['Әр', false], ['адамның', false], ['және', false], ['әр', false], ['мәдениеттің', false],
-        ['өз', false], ['ырғағы', false], ['бар.', false], ['Қазақстанда', false], ['домбыра', true],
+        ['өз', false], ['ырғағы', true], ['бар.', false], ['Қазақстанда', false], ['домбыра', true],
         ['оқиғаларға', false], ['жан', false], ['бітіреді', false], ['—', false], ['ал', false],
         ['ең', false], ['жылы', false], ['әңгімелер', false], ['бір', false], ['шыныаяқ', false],
         ['кофеден', true], ['басталады.', false]
@@ -522,7 +599,7 @@
       en: [
         ['Every', false], ['person', false], ['and', false], ['every', false], ['culture', false],
         ['has', false], ['its', false], ['rhythm.', true], ['In', false], ['Kazakhstan,', false],
-        ['the', false], ['dombra', false], ['brings', false], ['stories', false], ['to', false],
+        ['the', false], ['dombra', true], ['brings', false], ['stories', false], ['to', false],
         ['life', false], ['—', false], ['and', false], ['the', false], ['best', false],
         ['stories', false], ['begin', false], ['over', false], ['coffee.', true]
       ]
@@ -531,6 +608,7 @@
     let words = [];
     let lastLitCount = -1;
     let isVisible = false;
+    let hasBurst = false;
     let ticking = false;
 
     function buildQuote() {
@@ -549,41 +627,248 @@
       if (!isVisible || !quoteEl || !words.length) return;
       const rect = quoteEl.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (rect.height + vh * 0.2)));
+      const progress = Math.max(0, Math.min(1, (vh * 0.88 - rect.top) / (rect.height + vh * 0.22)));
       const litCount = Math.floor(progress * (words.length + 2));
       if (litCount === lastLitCount) return;
       lastLitCount = litCount;
       for (let i = 0; i < words.length; i++) words[i].classList.toggle('is-lit', i < litCount);
     }
 
+    /* --- ФИЗИКА 24 БУКВ DOMBRA: ВЗРЫВ, СВОБОДНЫЙ ПОЛЁТ, ЗАХВАТ И БРОСОК МЫШКОЙ --- */
+    const bodies = [];
+    let rafId = null;
+    let grabbed = null;
+    let pointerHistory = [];
+    let bounds = { w: 1200, h: 720 };
+
+    function measureBounds() {
+      if (!patternLayer) return;
+      const r = patternLayer.getBoundingClientRect();
+      bounds.w = Math.max(320, r.width);
+      bounds.h = Math.max(420, r.height);
+    }
+
     if (patternLayer) {
       const letters = ['D', 'O', 'M', 'B', 'R', 'A'];
-      const palette = ['#dc3538', '#16a34a', '#2563eb', '#eab308', '#7c3aed', '#ec4899'];
+      const palette = ['#dc3538', '#16a34a', '#2563eb', '#eab308', '#7c3aed', '#ec4899', '#e0a96d'];
       const frag = document.createDocumentFragment();
-      for (let i = 0; i < 18; i++) {
+      const count = 24;
+
+      for (let i = 0; i < count; i++) {
         const span = document.createElement('span');
         span.className = 'pattern-glyph';
         span.textContent = letters[i % 6];
-        span.style.left = ((i % 6) * 16.5 + 3) + '%';
-        span.style.top = (Math.floor(i / 6) * 32 + 6 + ((i * 7) % 10)) + '%';
-        span.style.fontSize = (32 + ((i * 11) % 30)) + 'px';
-        span.style.color = palette[i % 6];
-        span.style.setProperty('--r0', (-20 + ((i * 17) % 40)) + 'deg');
-        span.style.setProperty('--r1', (10 - ((i * 13) % 30)) + 'deg');
-        span.style.setProperty('--dx', ((i % 2 ? 1 : -1) * 14) + 'px');
-        span.style.setProperty('--dy', ((i % 3 ? -1 : 1) * 14) + 'px');
-        span.style.setProperty('--dur', (15 + (i % 6) * 2) + 's');
-        span.style.setProperty('--delay', (-i * 0.8) + 's');
+        const size = 38 + ((i * 13) % 38);
+        span.style.fontSize = size + 'px';
+        span.style.color = palette[i % palette.length];
         frag.appendChild(span);
+
+        const body = {
+          el: span,
+          size,
+          radius: size * 0.48,
+          x: 600,
+          y: 340,
+          vx: 0,
+          vy: 0,
+          rot: 0,
+          vrot: 0,
+          scale: 0.15,
+          targetScale: 1,
+          opacity: 0,
+          baseOpacity: 0.36 + ((i % 4) * 0.11),
+          driftAngle: (i / count) * Math.PI * 2,
+          driftSpeed: 0.45 + (i % 5) * 0.14
+        };
+
+        span.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          measureBounds();
+          grabbed = body;
+          body.el.classList.add('is-grabbed');
+          body.targetScale = 1.3;
+          body.vx = 0;
+          body.vy = 0;
+          const lr = patternLayer.getBoundingClientRect();
+          const px = e.clientX - lr.left;
+          const py = e.clientY - lr.top;
+          body.x = px;
+          body.y = py;
+          pointerHistory = [{ x: px, y: py, t: performance.now() }];
+          try { span.setPointerCapture(e.pointerId); } catch (_) {}
+          DombraAudio.pluck(i % 2, 0.25);
+        });
+
+        bodies.push(body);
       }
+
       patternLayer.appendChild(frag);
+      measureBounds();
+
+      window.addEventListener('pointermove', (e) => {
+        if (!grabbed) return;
+        const lr = patternLayer.getBoundingClientRect();
+        const px = e.clientX - lr.left;
+        const py = e.clientY - lr.top;
+        const now = performance.now();
+        grabbed.x = px;
+        grabbed.y = py;
+        pointerHistory.push({ x: px, y: py, t: now });
+        while (pointerHistory.length > 6 || (pointerHistory.length > 2 && now - pointerHistory[0].t > 75)) {
+          pointerHistory.shift();
+        }
+      });
+
+      const releaseGrab = () => {
+        if (!grabbed) return;
+        const b = grabbed;
+        b.el.classList.remove('is-grabbed');
+        b.targetScale = 1;
+        if (pointerHistory.length >= 2) {
+          const first = pointerHistory[0];
+          const last = pointerHistory[pointerHistory.length - 1];
+          const dt = Math.max(10, last.t - first.t);
+          // Реальный импульс броска!
+          b.vx = Math.max(-34, Math.min(34, ((last.x - first.x) / dt) * 18));
+          b.vy = Math.max(-34, Math.min(34, ((last.y - first.y) / dt) * 18));
+          b.vrot = (b.vx * 0.45) + (Math.random() - 0.5) * 4;
+        }
+        grabbed = null;
+        pointerHistory = [];
+      };
+
+      window.addEventListener('pointerup', releaseGrab);
+      window.addEventListener('pointercancel', releaseGrab);
+      window.addEventListener('resize', measureBounds, { passive: true });
     }
+
+    function triggerBurst() {
+      measureBounds();
+      hasBurst = true;
+      section.classList.add('is-burst');
+
+      if (shockwave) {
+        shockwave.classList.remove('is-popping');
+        void shockwave.offsetWidth;
+        shockwave.classList.add('is-popping');
+      }
+
+      const cx = bounds.w * 0.5;
+      const cy = bounds.h * 0.42;
+
+      bodies.forEach((b, i) => {
+        const angle = (i / bodies.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.42;
+        const speed = 11 + Math.random() * 14;
+        b.x = cx + Math.cos(angle) * 14;
+        b.y = cy + Math.sin(angle) * 14;
+        b.vx = Math.cos(angle) * speed * (bounds.w > 700 ? 1.28 : 0.85);
+        b.vy = Math.sin(angle) * speed * 0.92;
+        b.rot = (Math.random() - 0.5) * 120;
+        b.vrot = (Math.random() - 0.5) * 13;
+        b.scale = 0.14;
+        b.targetScale = 1;
+        b.opacity = 0;
+      });
+
+      DombraAudio.pluck(0, 0.35);
+      if (!rafId) rafId = requestAnimationFrame(stepPhysics);
+    }
+
+    function stepPhysics() {
+      if (!isVisible && !grabbed) {
+        rafId = null;
+        return;
+      }
+
+      const w = bounds.w;
+      const h = bounds.h;
+      const pad = 26;
+
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        b.scale += (b.targetScale - b.scale) * 0.14;
+        const goalOpacity = b === grabbed ? 0.98 : b.baseOpacity;
+        b.opacity += (goalOpacity - b.opacity) * 0.09;
+
+        if (b !== grabbed) {
+          // Плавное сопротивление воздуха после взрыва или сильного броска
+          const speed = Math.hypot(b.vx, b.vy);
+          if (speed > b.driftSpeed) {
+            b.vx *= 0.972;
+            b.vy *= 0.972;
+          } else {
+            // Лёгкий свободный невесомый дрейф по всей секции
+            b.driftAngle += 0.008;
+            b.vx += Math.cos(b.driftAngle) * 0.014;
+            b.vy += Math.sin(b.driftAngle * 0.85) * 0.014;
+          }
+
+          b.x += b.vx;
+          b.y += b.vy;
+          b.rot += b.vrot;
+          b.vrot = Math.abs(b.vrot) > 0.35 ? b.vrot * 0.975 : b.vrot;
+
+          // Упругий отскок от стен секции
+          if (b.x < pad) { b.x = pad; b.vx = Math.abs(b.vx) * 0.82; b.vrot *= -0.8; }
+          if (b.x > w - pad) { b.x = w - pad; b.vx = -Math.abs(b.vx) * 0.82; b.vrot *= -0.8; }
+          if (b.y < pad) { b.y = pad; b.vy = Math.abs(b.vy) * 0.82; b.vrot *= -0.8; }
+          if (b.y > h - pad) { b.y = h - pad; b.vy = -Math.abs(b.vy) * 0.82; b.vrot *= -0.8; }
+        }
+      }
+
+      // Упругие столкновения букв между собой (эффект «космического бильярда» при броске!)
+      for (let i = 0; i < bodies.length; i++) {
+        const a = bodies[i];
+        for (let j = i + 1; j < bodies.length; j++) {
+          const b = bodies[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const minD = a.radius + b.radius;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0.01 && distSq < minD * minD) {
+            const dist = Math.sqrt(distSq);
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minD - dist) * 0.5;
+            if (a !== grabbed) { a.x -= nx * overlap; a.y -= ny * overlap; }
+            if (b !== grabbed) { b.x += nx * overlap; b.y += ny * overlap; }
+
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              const impulse = -0.82 * velAlongNormal;
+              if (a !== grabbed) { a.vx -= impulse * nx; a.vy -= impulse * ny; }
+              if (b !== grabbed) { b.vx += impulse * nx; b.vy += impulse * ny; }
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        b.el.style.transform = `translate3d(${(b.x - b.radius).toFixed(1)}px, ${(b.y - b.radius).toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg) scale(${b.scale.toFixed(3)})`;
+        b.el.style.opacity = b.opacity.toFixed(2);
+      }
+
+      rafId = requestAnimationFrame(stepPhysics);
+    }
+
+    burstBtn?.addEventListener('click', triggerBurst);
 
     new IntersectionObserver((entries) => {
       isVisible = entries[0].isIntersecting;
       section.classList.toggle('is-in-view', isVisible);
-      if (isVisible) updateWords();
-    }, { threshold: 0.05 }).observe(section);
+      if (isVisible) {
+        updateWords();
+        if (!hasBurst) {
+          triggerBurst();
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(stepPhysics);
+        }
+      }
+    }, { threshold: 0.18 }).observe(section);
 
     window.addEventListener('scroll', () => {
       if (isVisible && !ticking) { ticking = true; requestAnimationFrame(updateWords); }
@@ -593,8 +878,57 @@
     buildQuote();
   }
 
-  /* --- 8. BRAND VIDEOS / REELS --- */
+  /* --- 8. BRAND VIDEOS / REELS + HERO FILM SWITCHER --- */
   function initBrandVideos() {
+    const heroVideo = document.getElementById('hero-bg-video');
+    const heroSoundBtn = document.getElementById('hero-reel-sound');
+    const filmBtns = Array.from(document.querySelectorAll('[data-hero-video]'));
+
+    if (heroVideo) {
+      heroVideo.muted = true;
+      heroVideo.addEventListener('timeupdate', () => {
+        if (heroVideo.src.includes('video-one-rhythm') && heroVideo.currentTime >= 23.2) {
+          heroVideo.currentTime = 0;
+        }
+      });
+      heroVideo.play().catch(() => {});
+
+      if (heroSoundBtn) {
+        heroSoundBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          heroVideo.muted = !heroVideo.muted;
+          heroSoundBtn.textContent = heroVideo.muted ? '🔇' : '🔊';
+          if (heroVideo.paused) heroVideo.play().catch(() => {});
+        });
+      }
+
+      filmBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-hero-video');
+          if (!src) return;
+          filmBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (!heroVideo.getAttribute('src') || heroVideo.getAttribute('src') !== src) {
+            heroVideo.setAttribute('src', src);
+            heroVideo.currentTime = 0;
+            heroVideo.play().catch(() => {});
+          }
+        });
+      });
+
+      const heroEl = document.getElementById('hero') || heroVideo;
+      new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          heroVideo.play().catch(() => {});
+        } else {
+          heroVideo.pause();
+          if (!heroVideo.muted) {
+            heroVideo.muted = true;
+            if (heroSoundBtn) heroSoundBtn.textContent = '🔇';
+          }
+        }
+      }, { threshold: 0.05 }).observe(heroEl);
+    }
+
     const cards = Array.from(document.querySelectorAll('[data-video-card]'));
     if (!cards.length) return;
 
@@ -642,6 +976,28 @@
     });
   }
 
+  /* --- 9. ОРИГИНАЛЬНЫЙ ВЗЛЁТ НАВЕРХ ПО СТРУНЕ ДОМБРЫ --- */
+  function initDombraLift() {
+    const triggers = document.querySelectorAll('[data-scroll-top]');
+    const liftEl = document.getElementById('dombra-lift');
+    if (!triggers.length) return;
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (liftEl) {
+          liftEl.classList.remove('is-launching');
+          void liftEl.offsetWidth;
+          liftEl.classList.add('is-launching');
+          setTimeout(() => liftEl.classList.remove('is-launching'), 800);
+        }
+        // Двухнотный восходящий аккорд домбры (если звук включён)
+        DombraAudio.pluck(0, 0.38);
+        setTimeout(() => DombraAudio.pluck(1, 0.42), 95);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPreloader();
     initSoundAndLogo();
@@ -651,5 +1007,6 @@
     initRoastCurve();
     initManifesto();
     initBrandVideos();
+    initDombraLift();
   });
 })();

@@ -300,7 +300,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0.05, 6.2);
+    camera.position.set(0, -0.06, 7.5);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -422,15 +422,20 @@
 
     function resize() {
       const rect = container.getBoundingClientRect();
-      const w = Math.max(240, rect.width);
-      const h = Math.max(300, rect.height);
+      const w = Math.max(260, rect.width);
+      const h = Math.max(340, rect.height);
       camera.aspect = w / h;
+      // На узком контейнере чуть отодвигаем камеру, чтобы пачка не резалась по бокам
+      camera.position.z = w < 380 ? 8.3 : 7.5;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
     }
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => resize()).observe(container);
+    }
 
     // Pointer drag (мышь + тач, не мешая вертикальному скроллу страницы!)
     const dom = renderer.domElement;

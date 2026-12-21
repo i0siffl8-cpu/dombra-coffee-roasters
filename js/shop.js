@@ -1,5 +1,9 @@
 /* ==========================================================================
-   DOMBRA COFFEE ROASTERS — Bilingual Shop (RU/EN), Chroma Cards, Quick View & Cart
+   DOMBRA COFFEE ROASTERS — Hybrid Catalog JS:
+   - Mode 1: «Трек-лист обжарки» + мобильная лента + свайп
+   - Mode 2: «Компас вкуса» (интерактивная 2D-карта с магнитным прицелом)
+   - Живая витрина с 12-полосным аудио-эквалайзером вкуса, весом и помолом
+   - Полная поддержка RU / KZ / EN + Корзина с localStorage и WhatsApp
    ========================================================================== */
 
 (function () {
@@ -10,10 +14,13 @@
   const products = window.DOMBRA_PRODUCTS || [];
 
   const state = {
+    mode: 'tracklist', // 'tracklist' | 'compass' | 'grid'
     category: 'all',
-    brewMatch: null,
-    flavorMatch: null,
+    activeId: products[0] ? products[0].id : null,
     selectedVariantById: {},
+    selectedGrindById: {},
+    compassCursor: { x: 84, y: 18 },
+    compassMatchPct: 100,
     deliveryIdx: 0,
     cart: loadCart(),
     quickViewProduct: null,
@@ -71,46 +78,49 @@
     }, 2600);
   }
 
-  /* --- СЦЕНА КАРТОЧКИ С ЧИСТЫМ GPU CHROMA-HOVER --- */
-  function buildPackMarkup(product, variant) {
-    const pos = product.imgPos || '50% 50%';
-    if (product.useFullPhoto) {
-      return `
-        <div class="chroma-frame" style="--chroma-a:${product.chromaA || product.color}; --chroma-b:${product.chromaB || '#38bdf8'};">
-          <img class="chroma-layer chroma-layer--a" src="${product.photo}" alt="" style="object-position:${pos}" aria-hidden="true" loading="lazy">
-          <img class="chroma-layer chroma-layer--b" src="${product.photo}" alt="" style="object-position:${pos}" aria-hidden="true" loading="lazy">
-          <img class="chroma-layer chroma-layer--main" src="${product.photo}" alt="${product.name}" style="object-position:${pos}" loading="lazy">
-        </div>
-      `;
-    }
+  function getFiltered() {
+    return products.filter((p) => state.category === 'all' || p.category === state.category);
+  }
 
-    const themeClass = product.packTheme === 'light' ? 'dombra-pack--light' : '';
-    const sizeClass = variant.isLarge ? 'dombra-pack--large' : '';
-    const waveStroke = product.packTheme === 'light' ? '#e0a96d' : product.color;
+  function ensureActiveInList(list) {
+    if (!list.length) return null;
+    let found = list.find((p) => p.id === state.activeId);
+    if (!found) {
+      found = list[0];
+      state.activeId = found.id;
+    }
+    return found;
+  }
+
+  /* --- ВСПОМОГАТЕЛЬНЫЙ МАКЕТ ПАЧКИ DOMBRA --- */
+  function buildPackVisual(p, variant) {
+    const pos = p.imgPos || '50% 50%';
+    if (p.useFullPhoto) {
+      return `<img class="showcase-stage__photo" src="${p.photo}" alt="${p.name}" style="object-position:${pos}">`;
+    }
+    const themeClass = p.packTheme === 'light' ? 'dombra-pack--light' : '';
+    const waveStroke = p.packTheme === 'light' ? '#e0a96d' : p.color;
     return `
-      <div class="chroma-aura" style="--chroma-a:${product.chromaA || product.color}; --chroma-b:${product.chromaB || '#38bdf8'};"></div>
-      <img class="product-card__bg-photo" src="${product.photo}" alt="" style="object-position:${pos}" loading="lazy">
-      <div class="dombra-pack-wrap" style="--chroma-a:${product.chromaA || product.color}; --chroma-b:${product.chromaB || '#38bdf8'};">
-        <div class="dombra-pack ${themeClass} ${sizeClass}">
+      <img class="showcase-stage__photo" src="${p.photo}" alt="" style="object-position:${pos}; opacity:0.35; filter:grayscale(80%) contrast(1.1);">
+      <div class="showcase-pack-wrap">
+        <div class="dombra-pack ${themeClass}">
           <div class="dombra-pack__sheen"></div>
           <div class="dombra-pack__label">
             <div>
               <div class="dombra-pack__label-head">
-                <span class="dombra-pack__origin">${loc(product.origin)}</span>
+                <span class="dombra-pack__origin">${loc(p.origin)}</span>
                 <span class="dombra-pack__mini-logo">DOM<br>BRA</span>
               </div>
-              <span class="dombra-pack__sub">${product.region}</span>
+              <span class="dombra-pack__sub">${p.region}</span>
             </div>
-
             <svg class="dombra-pack__wave" viewBox="0 0 180 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M-8 34 C 30 34, 48 8, 92 14 C 132 20, 148 36, 188 10" stroke="${waveStroke}" stroke-width="5.5" stroke-linecap="round"/>
-              <path d="M-8 42 C 36 42, 54 18, 98 24 C 136 29, 154 42, 188 20" stroke="${product.packTheme === 'light' ? '#ffffff' : '#111111'}" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
+              <path d="M-8 42 C 36 42, 54 18, 98 24 C 136 29, 154 42, 188 20" stroke="${p.packTheme === 'light' ? '#ffffff' : '#111111'}" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
             </svg>
-
             <div>
               <div class="dombra-pack__rhythm">FIND YOUR<br>RHYTHM</div>
               <div class="dombra-pack__foot">
-                <span>${loc(product.roast)}</span>
+                <span>${loc(p.roast)}</span>
                 <strong>${variant.weightCode}</strong>
               </div>
             </div>
@@ -120,110 +130,272 @@
     `;
   }
 
-  function getFilteredProducts() {
-    let list = products.filter((p) => state.category === 'all' || p.category === state.category);
-    list = list.map((p) => {
-      let score = 0;
-      if (state.brewMatch && p.brewMethods.includes(state.brewMatch)) score += 2;
-      if (state.flavorMatch && p.flavorProfile === state.flavorMatch) score += 2;
-      return { product: p, matchScore: score };
-    });
-    if (state.brewMatch || state.flavorMatch) {
-      list.sort((a, b) => b.matchScore - a.matchScore);
-    }
-    return list;
+  /* 4 музыкальных столбика для одного параметра вкуса */
+  function eqBarsMarkup(val, color) {
+    const factors = [0.68, 1.0, 0.84, 0.56];
+    return factors.map((f) => {
+      const h = Math.max(18, Math.min(100, Math.round(val * f)));
+      return `<span class="eq-bar" style="height:${h}%; --eq-color:${color};"></span>`;
+    }).join('');
   }
 
-  function renderCatalog() {
-    const grid = document.getElementById('products-grid');
-    if (!grid) return;
+  /* --- 1. РЕНДЕР ТРЕК-ЛИСТА + МОБИЛЬНОЙ ЛЕНТЫ --- */
+  function renderTracklist(list) {
+    const panel = document.getElementById('tracklist-panel');
+    const mobileStrip = document.getElementById('mobile-track-strip');
+    if (!panel) return;
 
-    const l = lang();
-    const meta = document.getElementById('catalog-meta');
-    const items = getFilteredProducts();
-    const hasMatcher = Boolean(state.brewMatch || state.flavorMatch);
-    const maxScore = hasMatcher ? Math.max(...items.map((x) => x.matchScore)) : 0;
+    panel.innerHTML = list.map((p, idx) => {
+      const isAct = p.id === state.activeId;
+      const vIdx = state.selectedVariantById[p.id] ?? 0;
+      const variant = p.variants[vIdx];
+      const num = String(idx + 1).padStart(2, '0');
+      const notes = (loc(p.notes) || []).join(' · ');
 
-    if (meta) {
-      if (l === 'en') {
-        meta.textContent = hasMatcher
-          ? `Matched to your taste · ${items.length} lots`
-          : `Freshly roasted in Almaty · ${items.length} lots`;
-      } else if (l === 'kk') {
-        meta.textContent = hasMatcher
-          ? `Дәміңізге сай таңдалды · ${items.length} сорт`
-          : `Алматыда жаңа қуырылған · ${items.length} сорт`;
-      } else {
-        meta.textContent = hasMatcher
-          ? `Подобрали по вашему вкусу · ${items.length} лотов`
-          : `Свежая обжарка в Алматы · ${items.length} лотов`;
+      return `
+        <div class="track-row ${isAct ? 'is-active' : ''}" data-track-id="${p.id}" role="button" tabindex="0">
+          <span class="track-row__num">${num}</span>
+          <div class="track-row__main">
+            <div class="track-row__head">
+              <span class="track-row__dot" style="background:${p.color}"></span>
+              <span class="track-row__name">${p.name}</span>
+              <span class="track-row__pill">${loc(p.score)}</span>
+            </div>
+            <div class="track-row__notes">${notes}</div>
+          </div>
+          <span class="track-row__price">${formatKZT(variant.price)}</span>
+          <button type="button" class="track-row__quick" data-track-add="${p.id}" aria-label="Add">+</button>
+        </div>
+      `;
+    }).join('');
+
+    if (mobileStrip) {
+      mobileStrip.innerHTML = list.map((p, idx) => {
+        const isAct = p.id === state.activeId;
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" class="mobile-track-chip ${isAct ? 'is-active' : ''}" data-track-id="${p.id}">
+            <span class="track-row__dot" style="background:${p.color}"></span>
+            <span>${num} ${p.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+  }
+
+  /* --- ВСПОМОГАТЕЛЬНЫЙ МАКЕТ ПАЧКИ ДЛЯ КАРТОЧКИ ВИТРИНЫ --- */
+  function buildCardVisual(p, variant) {
+    const pos = p.imgPos || '50% 50%';
+    if (p.useFullPhoto) {
+      return `<img class="coffee-card__photo" src="${p.photo}" alt="${p.name}" loading="lazy" style="object-position:${pos}">`;
+    }
+    const themeClass = p.packTheme === 'light' ? 'dombra-pack--light' : '';
+    const waveStroke = p.packTheme === 'light' ? '#e0a96d' : p.color;
+    return `
+      <img class="coffee-card__photo" src="${p.photo}" alt="" loading="lazy" style="object-position:${pos}; opacity:0.32; filter:grayscale(85%) contrast(1.1);">
+      <div class="coffee-card__pack-wrap">
+        <div class="dombra-pack ${themeClass}">
+          <div class="dombra-pack__sheen"></div>
+          <div class="dombra-pack__label">
+            <div>
+              <div class="dombra-pack__label-head">
+                <span class="dombra-pack__origin">${loc(p.origin)}</span>
+                <span class="dombra-pack__mini-logo">DOM<br>BRA</span>
+              </div>
+              <span class="dombra-pack__sub">${p.region}</span>
+            </div>
+            <svg class="dombra-pack__wave" viewBox="0 0 180 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-8 34 C 30 34, 48 8, 92 14 C 132 20, 148 36, 188 10" stroke="${waveStroke}" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M-8 42 C 36 42, 54 18, 98 24 C 136 29, 154 42, 188 20" stroke="${p.packTheme === 'light' ? '#ffffff' : '#111111'}" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
+            </svg>
+            <div>
+              <div class="dombra-pack__rhythm">FIND YOUR<br>RHYTHM</div>
+              <div class="dombra-pack__foot">
+                <span>${loc(p.roast)}</span>
+                <strong>${variant.weightCode}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* --- 2. РЕНДЕР 2D КОМПАСА ВКУСА (V13: 60 FPS без лишней перерисовки DOM) --- */
+  function updateCompassVisuals(list) {
+    const reticle = document.getElementById('compass-reticle');
+    const spotlight = document.getElementById('compass-spotlight');
+    const pathEl = document.getElementById('compass-link-path');
+    const glowEl = document.getElementById('compass-link-glow');
+    const matchText = document.getElementById('compass-match-text');
+    const matchDot = document.getElementById('compass-match-dot');
+    const nodesWrap = document.getElementById('compass-nodes');
+
+    const activeProd = list.find((p) => p.id === state.activeId) || list[0];
+    if (!activeProd) return;
+
+    const rawColor = activeProd.color || '#e0a96d';
+    const color = rawColor === '#111111' ? '#e0a96d' : rawColor;
+    const cx = state.compassCursor.x;
+    const cy = state.compassCursor.y;
+
+    if (reticle) {
+      reticle.style.left = cx + '%';
+      reticle.style.top = cy + '%';
+      reticle.style.setProperty('--reticle-color', color);
+    }
+
+    if (spotlight) {
+      spotlight.style.left = cx + '%';
+      spotlight.style.top = cy + '%';
+      spotlight.style.setProperty('--spot-color', color);
+    }
+
+    if (activeProd.compass && (pathEl || glowEl)) {
+      const x1 = cx * 4;
+      const y1 = cy * 4;
+      const x2 = activeProd.compass.x * 4;
+      const y2 = activeProd.compass.y * 4;
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      const bend = Math.min(32, dist * 0.22);
+      const nx = dist > 1 ? (-dy / dist) * bend : 0;
+      const ny = dist > 1 ? (dx / dist) * bend : 0;
+      const dStr = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${(mx + nx).toFixed(1)} ${(my + ny).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+      if (pathEl) {
+        pathEl.setAttribute('d', dStr);
+        pathEl.setAttribute('stroke', color);
+      }
+      if (glowEl) {
+        glowEl.setAttribute('d', dStr);
+        glowEl.setAttribute('stroke', color);
       }
     }
 
-    const lblAcid = l === 'en' ? 'Acidity' : l === 'kk' ? 'Қышқылдық' : 'Кислотность';
-    const lblSweet = l === 'en' ? 'Sweetness' : l === 'kk' ? 'Тәттілік' : 'Сладость';
-    const lblBody = l === 'en' ? 'Body' : l === 'kk' ? 'Тығыздық' : 'Плотность';
-    const lblMatch = l === 'en' ? 'Best match' : l === 'kk' ? 'Сізге сай' : 'Подходит вам';
-    const lblDetails = l === 'en' ? 'Recipe & details →' : l === 'kk' ? 'Рецепт және толығырақ →' : 'Рецепт и детали →';
-    const lblAdd = l === 'en' ? 'Add +' : l === 'kk' ? 'Себетке +' : 'В корзину +';
+    if (matchText) {
+      const l = lang();
+      const word = l === 'en' ? 'match' : l === 'kk' ? 'сәйкестік' : 'совпадение';
+      matchText.textContent = `${state.compassMatchPct}% ${word} · ${activeProd.name}`;
+    }
+    if (matchDot) {
+      matchDot.style.background = color;
+      matchDot.style.boxShadow = `0 0 10px ${color}`;
+    }
 
-    grid.innerHTML = items.map(({ product, matchScore }) => {
-      const vIdx = state.selectedVariantById[product.id] ?? 0;
-      const variant = product.variants[vIdx];
-      const isRec = hasMatcher && matchScore > 0 && matchScore === maxScore;
-      const notes = loc(product.notes) || [];
+    // Подсвечиваем активный квадрант настроения
+    const activeQuad = (cy < 50 ? 't' : 'b') + (cx < 50 ? 'l' : 'r');
+    document.querySelectorAll('.compass-quad[data-quad]').forEach((q) => {
+      q.classList.toggle('is-lit', q.getAttribute('data-quad') === activeQuad);
+    });
+
+    // Обновляем класс активной точки без перестройки DOM
+    if (nodesWrap) {
+      nodesWrap.querySelectorAll('[data-compass-id]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-compass-id') === state.activeId);
+      });
+    }
+
+    // Подсветка активного пресета
+    document.querySelectorAll('[data-compass-preset]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-compass-preset') === state.activeId);
+    });
+  }
+
+  function renderCompass(list) {
+    const nodesWrap = document.getElementById('compass-nodes');
+    if (!nodesWrap) return;
+
+    nodesWrap.innerHTML = list.map((p) => {
+      const isAct = p.id === state.activeId;
+      const cx = p.compass ? p.compass.x : 50;
+      const cy = p.compass ? p.compass.y : 50;
+      const nodeColor = p.color === '#111111' ? '#e0a96d' : p.color;
+      const shortName = p.name
+        .replace('Colombia ', '')
+        .replace('Nicaragua ', '')
+        .replace('Ethiopia ', 'Eth. ')
+        .replace('Dombra Drip · Mix', 'Drip Mix');
+      return `
+        <button type="button" class="compass-node ${isAct ? 'is-active' : ''}" data-compass-id="${p.id}" style="left:${cx}%; top:${cy}%; --node-color:${nodeColor};">
+          <span class="compass-node__dot"></span>
+          <span class="compass-node__label">${shortName}</span>
+        </button>
+      `;
+    }).join('');
+
+    updateCompassVisuals(list);
+  }
+
+  /* --- 3. РЕЖИМ «ВИТРИНА»: КОМПАКТНЫЕ КАРТОЧКИ (V13) --- */
+  function renderCardsGrid(list) {
+    const grid = document.getElementById('cards-grid-panel');
+    if (!grid) return;
+
+    const l = lang();
+    const lblAcid = l === 'en' ? 'Acid' : l === 'kk' ? 'Қышқ.' : 'Кисл.';
+    const lblSweet = l === 'en' ? 'Sweet' : l === 'kk' ? 'Тәтті' : 'Слад.';
+    const lblBody = l === 'en' ? 'Body' : l === 'kk' ? 'Тығыз.' : 'Плотн.';
+    const lblAdd = l === 'en' ? 'Add' : l === 'kk' ? 'Қосу' : 'В корзину';
+    const lblDetails = l === 'en' ? 'Details →' : l === 'kk' ? 'Толығырақ →' : 'Подробнее →';
+
+    grid.innerHTML = list.map((p) => {
+      const vIdx = state.selectedVariantById[p.id] ?? 0;
+      const variant = p.variants[vIdx];
+      const notes = (loc(p.notes) || []).slice(0, 3);
 
       return `
-        <article class="product-card ${isRec ? 'is-recommended' : ''}" data-product-id="${product.id}">
-          <div class="product-card__stage ${product.packTheme === 'dark' ? 'product-card__stage--dark' : ''}" data-action="quick-view">
-            <span class="product-card__tag">${loc(product.badge)}</span>
-            ${isRec ? `<span class="product-card__match-ribbon">${lblMatch}</span>` : ''}
-            ${buildPackMarkup(product, variant)}
-            <div class="product-card__hover-bar">
-              <span>${lblDetails}</span>
+        <article class="coffee-card" style="--card-color:${p.color};">
+          <div class="coffee-card__media" data-card-qv="${p.id}">
+            ${buildCardVisual(p, variant)}
+            <div class="coffee-card__shade"></div>
+            <div class="coffee-card__top">
+              <span class="coffee-card__badge">${loc(p.badge)}</span>
+              <span class="coffee-card__score">${loc(p.score)}</span>
             </div>
+            <span class="coffee-card__qv-hint">${lblDetails}</span>
           </div>
 
-          <div class="product-card__body">
-            <div class="product-card__top">
-              <div>
-                <h3 class="product-card__title" data-action="quick-view">${product.name}</h3>
-                <div class="product-card__process">${product.region} · ${loc(product.process)}</div>
-              </div>
-              <span class="product-card__score">${loc(product.score)}</span>
+          <div class="coffee-card__body">
+            <div>
+              <h3 class="coffee-card__title" data-card-qv="${p.id}">${p.name}</h3>
+              <div class="coffee-card__sub">${p.region} · ${loc(p.process)}</div>
             </div>
 
-            <div class="flavor-tags">
-              ${notes.map((n) => `<span class="flavor-tag">${n}</span>`).join('')}
+            <div class="coffee-card__notes">
+              ${notes.map((n) => `<span class="coffee-card__note">${n}</span>`).join('')}
             </div>
 
-            <div class="taste-bars">
+            <div class="coffee-card__bars">
               <div>
-                <div class="taste-bar__label">${lblAcid}</div>
-                <div class="taste-bar__track"><div class="taste-bar__fill" style="width:${product.taste.acidity}%; background:${product.color}"></div></div>
+                <div class="mini-meter__head"><span>${lblAcid}</span></div>
+                <div class="mini-meter__track"><div class="mini-meter__fill" style="width:${p.taste.acidity}%; --bar-color:${p.color};"></div></div>
               </div>
               <div>
-                <div class="taste-bar__label">${lblSweet}</div>
-                <div class="taste-bar__track"><div class="taste-bar__fill" style="width:${product.taste.sweetness}%"></div></div>
+                <div class="mini-meter__head"><span>${lblSweet}</span></div>
+                <div class="mini-meter__track"><div class="mini-meter__fill" style="width:${p.taste.sweetness}%; --bar-color:#141414;"></div></div>
               </div>
               <div>
-                <div class="taste-bar__label">${lblBody}</div>
-                <div class="taste-bar__track"><div class="taste-bar__fill" style="width:${product.taste.body}%"></div></div>
+                <div class="mini-meter__head"><span>${lblBody}</span></div>
+                <div class="mini-meter__track"><div class="mini-meter__fill" style="width:${p.taste.body}%; --bar-color:#c87941;"></div></div>
               </div>
             </div>
 
-            <div class="variant-switcher">
-              ${product.variants.map((v, idx) => `
-                <button type="button" class="variant-btn ${idx === vIdx ? 'is-active' : ''}" data-action="select-variant" data-variant="${idx}">
+            <div class="coffee-card__variants">
+              ${p.variants.map((v, idx) => `
+                <button type="button" class="coffee-card__var-btn ${idx === vIdx ? 'is-active' : ''}" data-card-var-id="${p.id}" data-card-var-idx="${idx}">
                   ${loc(v.label)}
                 </button>
               `).join('')}
             </div>
 
-            <div class="product-card__footer">
-              <div class="product-card__price">${formatKZT(variant.price)}</div>
-              <button type="button" class="product-card__add" data-action="add-to-cart">
-                ${lblAdd}
+            <div class="coffee-card__foot">
+              <span class="coffee-card__price">${formatKZT(variant.price)}</span>
+              <button type="button" class="coffee-card__add" data-card-add="${p.id}">
+                <span>${lblAdd}</span> <span>+</span>
               </button>
             </div>
           </div>
@@ -232,37 +404,216 @@
     }).join('');
   }
 
-  function initCatalogControls() {
-    const grid = document.getElementById('products-grid');
-    if (grid) {
-      grid.addEventListener('click', (e) => {
-        const card = e.target.closest('.product-card');
-        if (!card) return;
-        const id = card.getAttribute('data-product-id');
-        const product = products.find((p) => p.id === id);
-        if (!product) return;
+  /* --- 3. РЕНДЕР ПРАВОЙ ЖИВОЙ ВИТРИНЫ-ПОДИУМА --- */
+  function renderShowcase(list) {
+    const card = document.getElementById('showcase-card');
+    if (!card) return;
+    const p = ensureActiveInList(list);
+    if (!p) return;
 
-        const variantBtn = e.target.closest('[data-action="select-variant"]');
-        if (variantBtn) {
-          state.selectedVariantById[id] = Number(variantBtn.getAttribute('data-variant'));
-          renderCatalog();
-          return;
-        }
+    const l = lang();
+    const vIdx = state.selectedVariantById[p.id] ?? 0;
+    const gIdx = state.selectedGrindById[p.id] ?? 0;
+    const variant = p.variants[vIdx];
+    const notes = loc(p.notes) || [];
+    const grinds = loc(p.grinds) || [];
 
-        const addBtn = e.target.closest('[data-action="add-to-cart"]');
-        if (addBtn) {
-          const vIdx = state.selectedVariantById[id] ?? 0;
-          addToCart(product, vIdx, 0);
-          return;
-        }
+    const lblAcid = l === 'en' ? 'Acidity' : l === 'kk' ? 'Қышқылдық' : 'Кислотность';
+    const lblSweet = l === 'en' ? 'Sweetness' : l === 'kk' ? 'Тәттілік' : 'Сладость';
+    const lblBody = l === 'en' ? 'Body' : l === 'kk' ? 'Тығыздық' : 'Плотность';
+    const lblGrind = l === 'en' ? 'Grind (free)' : l === 'kk' ? 'Тарту (тегін)' : 'Помол (бесплатно)';
+    const lblRecipe = l === 'en' ? 'Brew recipe' : l === 'kk' ? 'Дайындау рецепті' : 'Рецепт заваривания';
+    const lblAdd = l === 'en' ? 'Add to cart' : l === 'kk' ? 'Себетке салу' : 'В корзину';
 
-        const quickBtn = e.target.closest('[data-action="quick-view"]');
-        if (quickBtn) {
-          openQuickView(product, state.selectedVariantById[id] ?? 0);
-        }
-      });
+    card.innerHTML = `
+      <div class="showcase-stage" id="showcase-stage-swipe">
+        ${buildPackVisual(p, variant)}
+        <div class="showcase-stage__shade"></div>
+        <div class="showcase-stage__top">
+          <span class="showcase-badge">${loc(p.badge)}</span>
+          <span class="showcase-score">${loc(p.score)}</span>
+        </div>
+        <div class="showcase-nav-arrows">
+          <button type="button" class="showcase-arrow" data-step-dir="-1" aria-label="Prev">←</button>
+          <button type="button" class="showcase-arrow" data-step-dir="1" aria-label="Next">→</button>
+        </div>
+      </div>
+
+      <div class="showcase-body">
+        <div class="showcase-head">
+          <div>
+            <h3 class="showcase-title">${p.name}</h3>
+            <div class="showcase-sub">${p.region} · ${loc(p.process)}</div>
+          </div>
+        </div>
+
+        <div class="flavor-tags">
+          ${notes.map((n) => `<span class="flavor-tag">${n}</span>`).join('')}
+        </div>
+
+        <p class="showcase-desc">${loc(p.description)}</p>
+
+        <!-- Аудио-эквалайзер вкуса -->
+        <div class="taste-eq">
+          <div class="eq-col">
+            <div class="eq-bars">${eqBarsMarkup(p.taste.acidity, p.color)}</div>
+            <div class="eq-label"><span>${lblAcid}</span><strong>${Math.round(p.taste.acidity / 10)}/10</strong></div>
+          </div>
+          <div class="eq-col">
+            <div class="eq-bars">${eqBarsMarkup(p.taste.sweetness, '#141414')}</div>
+            <div class="eq-label"><span>${lblSweet}</span><strong>${Math.round(p.taste.sweetness / 10)}/10</strong></div>
+          </div>
+          <div class="eq-col">
+            <div class="eq-bars">${eqBarsMarkup(p.taste.body, '#c87941')}</div>
+            <div class="eq-label"><span>${lblBody}</span><strong>${Math.round(p.taste.body / 10)}/10</strong></div>
+          </div>
+        </div>
+
+        <!-- Выбор веса -->
+        <div class="variant-switcher">
+          ${p.variants.map((v, idx) => `
+            <button type="button" class="variant-btn ${idx === vIdx ? 'is-active' : ''}" data-sc-variant="${idx}">
+              ${loc(v.label)} · ${formatKZT(v.price)}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Выбор помола -->
+        <div>
+          <div style="font-size:0.66rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6b655c; margin-bottom:6px;">${lblGrind}</div>
+          <div class="grind-grid">
+            ${grinds.map((g, idx) => `
+              <button type="button" class="grind-chip ${idx === gIdx ? 'is-active' : ''}" data-sc-grind="${idx}">${g}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Рецепт от обжарщика -->
+        <div class="showcase-recipe">
+          <strong>${lblRecipe}</strong>
+          ${loc(p.recipe)}
+        </div>
+
+        <div class="showcase-buy-row">
+          <div class="showcase-price">${formatKZT(variant.price)}</div>
+          <button type="button" class="btn btn--dark" data-sc-add="${p.id}">
+            ${lblAdd} <span class="btn__arrow">→</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  /* --- ОБЩИЙ РЕНДЕР КАТАЛОГА --- */
+  function renderCatalog() {
+    const list = getFiltered();
+    ensureActiveInList(list);
+
+    const meta = document.getElementById('catalog-meta');
+    if (meta) {
+      const l = lang();
+      meta.textContent = l === 'en'
+        ? `Freshly roasted in Almaty · ${list.length} lots`
+        : l === 'kk'
+          ? `Алматыда жаңа қуырылған · ${list.length} сорт`
+          : `Свежая обжарка в Алматы · ${list.length} лотов`;
     }
 
+    const stage = document.getElementById('catalog-stage');
+    const trackPanel = document.getElementById('tracklist-panel');
+    const compassPanel = document.getElementById('compass-panel');
+    const mobileStrip = document.getElementById('mobile-track-strip');
+    const cardsGrid = document.getElementById('cards-grid-panel');
+
+    const isGrid = state.mode === 'grid';
+    if (stage) stage.classList.toggle('is-hidden', isGrid);
+    if (cardsGrid) cardsGrid.classList.toggle('is-hidden', !isGrid);
+    if (trackPanel) trackPanel.classList.toggle('is-hidden', state.mode !== 'tracklist');
+    if (compassPanel) compassPanel.classList.toggle('is-hidden', state.mode !== 'compass');
+    if (mobileStrip) mobileStrip.classList.toggle('is-hidden', state.mode !== 'tracklist');
+
+    document.querySelectorAll('[data-catalog-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-catalog-mode') === state.mode);
+    });
+
+    renderTracklist(list);
+    renderCompass(list);
+    renderShowcase(list);
+    renderCardsGrid(list);
+  }
+
+  function selectProduct(id, syncCompass = true) {
+    const list = getFiltered();
+    const p = list.find((item) => item.id === id);
+    if (!p) return;
+    state.activeId = p.id;
+    if (syncCompass && p.compass) {
+      state.compassCursor = { x: p.compass.x, y: p.compass.y };
+      state.compassMatchPct = 100;
+    }
+    renderTracklist(list);
+    updateCompassVisuals(list);
+    renderShowcase(list);
+  }
+
+  function stepProduct(delta) {
+    const list = getFiltered();
+    if (!list.length) return;
+    const idx = list.findIndex((p) => p.id === state.activeId);
+    const next = list[(idx + delta + list.length) % list.length];
+    selectProduct(next.id, true);
+  }
+
+  /* --- ИНТЕРАКТИВ 2D КОМПАСА ВКУСА (60 FPS) --- */
+  function handleCompassPointer(e) {
+    const board = document.getElementById('compass-board');
+    if (!board) return;
+    const rect = board.getBoundingClientRect();
+    const x = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+
+    state.compassCursor = { x, y };
+
+    // Ищем ближайший лот по Евклидову расстоянию на карте вкуса
+    const list = getFiltered();
+    let best = list[0];
+    let minDist = Infinity;
+    for (const p of list) {
+      if (!p.compass) continue;
+      const d = Math.hypot(p.compass.x - x, p.compass.y - y);
+      if (d < minDist) {
+        minDist = d;
+        best = p;
+      }
+    }
+
+    state.compassMatchPct = Math.max(72, Math.min(100, Math.round(100 - minDist * 0.52)));
+    const changed = best && best.id !== state.activeId;
+    if (best) state.activeId = best.id;
+
+    // Мгновенно двигаем прицел, прожектор и кривую без перестройки DOM
+    updateCompassVisuals(list);
+    if (changed) {
+      renderShowcase(list);
+      renderTracklist(list);
+    }
+  }
+
+  function initCatalogControls() {
+    // Переключатель режимов Трек-лист | Компас вкуса
+    document.querySelectorAll('[data-catalog-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.getAttribute('data-catalog-mode');
+        const active = products.find((p) => p.id === state.activeId);
+        if (active && active.compass) {
+          state.compassCursor = { x: active.compass.x, y: active.compass.y };
+          state.compassMatchPct = 100;
+        }
+        renderCatalog();
+      });
+    });
+
+    // Фильтры категорий
     document.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         state.category = tab.getAttribute('data-category');
@@ -271,44 +622,150 @@
       });
     });
 
-    document.querySelectorAll('[data-match-brew]').forEach((btn) => {
+    // Клики и плавное наведение в Трек-листе
+    const trackPanel = document.getElementById('tracklist-panel');
+    if (trackPanel) {
+      trackPanel.addEventListener('click', (e) => {
+        const quickAdd = e.target.closest('[data-track-add]');
+        if (quickAdd) {
+          e.stopPropagation();
+          const id = quickAdd.getAttribute('data-track-add');
+          const p = products.find((item) => item.id === id);
+          if (p) addToCart(p, state.selectedVariantById[id] ?? 0, state.selectedGrindById[id] ?? 0);
+          return;
+        }
+        const row = e.target.closest('[data-track-id]');
+        if (row) selectProduct(row.getAttribute('data-track-id'), true);
+      });
+
+      // На десктопе — плавное переключение витрины по наведению на строку
+      trackPanel.addEventListener('mouseenter', () => {}, true);
+      trackPanel.addEventListener('mouseover', (e) => {
+        if (window.matchMedia('(hover: none)').matches) return;
+        const row = e.target.closest('[data-track-id]');
+        if (!row) return;
+        const id = row.getAttribute('data-track-id');
+        if (id && id !== state.activeId) selectProduct(id, true);
+      });
+    }
+
+    // Мобильная свайп-лента чипов
+    document.getElementById('mobile-track-strip')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-track-id]');
+      if (chip) selectProduct(chip.getAttribute('data-track-id'), true);
+    });
+
+    // События внутри правой Витрины (вес, помол, стрелки, купить, свайп)
+    const showcase = document.getElementById('showcase-card');
+    if (showcase) {
+      showcase.addEventListener('click', (e) => {
+        const stepBtn = e.target.closest('[data-step-dir]');
+        if (stepBtn) {
+          stepProduct(Number(stepBtn.getAttribute('data-step-dir')));
+          return;
+        }
+        const varBtn = e.target.closest('[data-sc-variant]');
+        if (varBtn) {
+          state.selectedVariantById[state.activeId] = Number(varBtn.getAttribute('data-sc-variant'));
+          renderCatalog();
+          return;
+        }
+        const grindBtn = e.target.closest('[data-sc-grind]');
+        if (grindBtn) {
+          state.selectedGrindById[state.activeId] = Number(grindBtn.getAttribute('data-sc-grind'));
+          renderCatalog();
+          return;
+        }
+        const addBtn = e.target.closest('[data-sc-add]');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-sc-add');
+          const p = products.find((item) => item.id === id);
+          if (p) addToCart(p, state.selectedVariantById[id] ?? 0, state.selectedGrindById[id] ?? 0);
+        }
+      });
+
+      // Тач-свайп влево/вправо по обложке витрины на телефоне
+      let touchStartX = 0;
+      showcase.addEventListener('touchstart', (e) => {
+        if (e.target.closest('#showcase-stage-swipe')) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      showcase.addEventListener('touchend', (e) => {
+        if (!touchStartX) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = 0;
+        if (Math.abs(dx) > 48) stepProduct(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    // 2D Компас: плавное ведение курсора, клик и перетаскивание
+    const board = document.getElementById('compass-board');
+    if (board) {
+      let dragging = false;
+      board.addEventListener('pointerdown', (e) => {
+        const node = e.target.closest('[data-compass-id]');
+        if (node) {
+          selectProduct(node.getAttribute('data-compass-id'), true);
+          return;
+        }
+        dragging = true;
+        handleCompassPointer(e);
+      });
+      board.addEventListener('pointermove', (e) => {
+        if (dragging || e.pointerType === 'mouse') {
+          if (!dragging && e.target.closest('[data-compass-id]')) {
+            const nodeId = e.target.closest('[data-compass-id]').getAttribute('data-compass-id');
+            if (nodeId && nodeId !== state.activeId) selectProduct(nodeId, true);
+            return;
+          }
+          handleCompassPointer(e);
+        }
+      });
+      const stop = () => { dragging = false; };
+      window.addEventListener('pointerup', stop);
+      window.addEventListener('pointercancel', stop);
+    }
+
+    // 3-й режим «Витрина»: переключение веса, быстрый + и открытие Quick View
+    const cardsGrid = document.getElementById('cards-grid-panel');
+    if (cardsGrid) {
+      cardsGrid.addEventListener('click', (e) => {
+        const varBtn = e.target.closest('[data-card-var-id]');
+        if (varBtn) {
+          const id = varBtn.getAttribute('data-card-var-id');
+          state.selectedVariantById[id] = Number(varBtn.getAttribute('data-card-var-idx'));
+          renderCardsGrid(getFiltered());
+          if (id === state.activeId) renderShowcase(getFiltered());
+          return;
+        }
+        const addBtn = e.target.closest('[data-card-add]');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-card-add');
+          const p = products.find((item) => item.id === id);
+          if (p) addToCart(p, state.selectedVariantById[id] ?? 0, state.selectedGrindById[id] ?? 0);
+          return;
+        }
+        const qvTrigger = e.target.closest('[data-card-qv]');
+        if (qvTrigger) {
+          const id = qvTrigger.getAttribute('data-card-qv');
+          const p = products.find((item) => item.id === id);
+          if (p) openQuickView(p);
+        }
+      });
+    }
+
+    // 3 пресета под Компасом вкуса
+    document.querySelectorAll('[data-compass-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-match-brew');
-        state.brewMatch = state.brewMatch === val ? null : val;
-        document.querySelectorAll('[data-match-brew]').forEach((b) =>
-          b.classList.toggle('is-active', b.getAttribute('data-match-brew') === state.brewMatch)
-        );
         state.category = 'all';
         document.querySelectorAll('.filter-tab').forEach((t) =>
           t.classList.toggle('is-active', t.getAttribute('data-category') === 'all')
         );
-        renderCatalog();
+        const id = btn.getAttribute('data-compass-preset');
+        selectProduct(id, true);
       });
     });
 
-    document.querySelectorAll('[data-match-flavor]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-match-flavor');
-        state.flavorMatch = state.flavorMatch === val ? null : val;
-        document.querySelectorAll('[data-match-flavor]').forEach((b) =>
-          b.classList.toggle('is-active', b.getAttribute('data-match-flavor') === state.flavorMatch)
-        );
-        state.category = 'all';
-        document.querySelectorAll('.filter-tab').forEach((t) =>
-          t.classList.toggle('is-active', t.getAttribute('data-category') === 'all')
-        );
-        renderCatalog();
-      });
-    });
-
-    document.getElementById('matcher-reset')?.addEventListener('click', () => {
-      state.brewMatch = null;
-      state.flavorMatch = null;
-      document.querySelectorAll('.matcher-pill').forEach((b) => b.classList.remove('is-active'));
-      renderCatalog();
-    });
-
-    // Делегирование для кнопок быстрого добавления (включая 3D-пачку с динамическим data-quick-add)
+    // Быстрые кнопки добавления вне каталога (Hero 3D-пачка, Dombra Drip)
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-quick-add]');
       if (!btn) return;
@@ -318,126 +775,9 @@
     });
   }
 
-  /* --- QUICK VIEW --- */
-  function openQuickView(product, vIdx = 0) {
-    const backdrop = document.getElementById('quickview-modal');
-    if (!backdrop) return;
-    state.quickViewProduct = product;
-    state.quickViewVariantIdx = vIdx;
-    state.quickViewGrindIdx = 0;
-    renderQuickViewContent();
-    backdrop.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeQuickView() {
-    document.getElementById('quickview-modal')?.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
-  function renderQuickViewContent() {
-    const p = state.quickViewProduct;
-    if (!p) return;
-    const l = lang();
-    const v = p.variants[state.quickViewVariantIdx];
-    const grinds = loc(p.grinds) || [];
-    const notes = loc(p.notes) || [];
-
-    const mediaEl = document.getElementById('qv-media');
-    const bodyEl = document.getElementById('qv-body');
-    if (!mediaEl || !bodyEl) return;
-
-    mediaEl.innerHTML = `
-      <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative; min-height:320px;">
-        ${p.useFullPhoto
-          ? `<img src="${p.photo}" alt="${p.name}" style="width:100%; height:100%; max-height:460px; object-fit:cover; object-position:${p.imgPos || '50% 50%'}; border-radius:14px;">`
-          : `<div class="dombra-pack ${p.packTheme === 'light' ? 'dombra-pack--light' : ''}" style="width:236px; transform:none;">
-               <div class="dombra-pack__sheen"></div>
-               <div class="dombra-pack__label">
-                 <div>
-                   <div class="dombra-pack__label-head"><span class="dombra-pack__origin">${loc(p.origin)}</span><span class="dombra-pack__mini-logo">DOM<br>BRA</span></div>
-                   <span class="dombra-pack__sub">${p.region}</span>
-                 </div>
-                 <svg class="dombra-pack__wave" viewBox="0 0 180 44" fill="none" preserveAspectRatio="none"><path d="M-8 34 C 30 34, 48 8, 92 14 C 132 20, 148 36, 188 10" stroke="${p.color}" stroke-width="5.5" stroke-linecap="round"/><path d="M-8 42 C 36 42, 54 18, 98 24 C 136 29, 154 42, 188 20" stroke="#111" stroke-width="4" stroke-linecap="round" opacity="0.88"/></svg>
-                 <div><div class="dombra-pack__rhythm">FIND YOUR<br>RHYTHM</div><div class="dombra-pack__foot"><span>${loc(p.roast)}</span><strong>${v.weightCode}</strong></div></div>
-               </div>
-             </div>`
-        }
-      </div>
-    `;
-
-    bodyEl.innerHTML = `
-      <span class="eyebrow eyebrow--dark">${loc(p.categoryLabel)} · ${loc(p.score)}</span>
-      <h3 class="display-font" style="font-size:clamp(1.6rem, 2.8vw, 2.3rem); margin-top:4px;">${p.name}</h3>
-      <p style="font-size:0.9rem; color:#4a4742; line-height:1.6;">${loc(p.description)}</p>
-
-      <div class="modal-specs">
-        <div><span>${l === 'en' ? 'Origin / Farm' : l === 'kk' ? 'Аймақ / Ферма' : 'Происхождение'}</span><strong>${p.region}</strong></div>
-        <div><span>${l === 'en' ? 'Process' : l === 'kk' ? 'Өңдеу' : 'Обработка'}</span><strong>${loc(p.process)}</strong></div>
-        <div><span>${l === 'en' ? 'Roasting' : l === 'kk' ? 'Қуыру' : 'Обжарка'}</span><strong>${loc(p.roast)}</strong></div>
-        <div><span>${l === 'en' ? 'Tasting Notes' : l === 'kk' ? 'Дәмі' : 'Вкус'}</span><strong>${notes.join(', ')}</strong></div>
-      </div>
-
-      <div class="modal-recipe">
-        <strong>${l === 'en' ? 'Roaster’s Brew Recipe' : l === 'kk' ? 'Дайындау рецепті' : 'Рецепт от обжарщика'}</strong>
-        ${loc(p.recipe)}
-      </div>
-
-      <div>
-        <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#666; margin-bottom:8px;">${l === 'en' ? 'Bag Size' : l === 'kk' ? 'Салмағы / Формат' : 'Вес / Формат'}</div>
-        <div class="variant-switcher">
-          ${p.variants.map((item, idx) => `
-            <button type="button" class="variant-btn ${idx === state.quickViewVariantIdx ? 'is-active' : ''}" data-qv-variant="${idx}">
-              ${loc(item.label)} · ${formatKZT(item.price)}
-            </button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div>
-        <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#666; margin-bottom:8px;">${l === 'en' ? 'Grind (Free upon request)' : l === 'kk' ? 'Тарту (жөнелтер алдында тегін)' : 'Помол (бесплатно перед отправкой)'}</div>
-        <div class="grind-grid">
-          ${grinds.map((g, idx) => `
-            <button type="button" class="grind-chip ${idx === state.quickViewGrindIdx ? 'is-active' : ''}" data-qv-grind="${idx}">${g}</button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; border-top:1px solid rgba(0,0,0,0.1); margin-top:4px;">
-        <div>
-          <div style="font-size:0.7rem; color:#777; text-transform:uppercase; letter-spacing:0.1em;">${l === 'en' ? 'Total' : l === 'kk' ? 'Барлығы' : 'Итого'}</div>
-          <strong style="font-size:1.5rem; font-weight:800;">${formatKZT(v.price)}</strong>
-        </div>
-        <button type="button" class="btn btn--dark" id="qv-add-btn">
-          ${l === 'en' ? 'Add to Cart' : l === 'kk' ? 'Себетке салу' : 'Добавить в корзину'} <span class="btn__arrow">→</span>
-        </button>
-      </div>
-    `;
-
-    bodyEl.querySelectorAll('[data-qv-variant]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.quickViewVariantIdx = Number(btn.getAttribute('data-qv-variant'));
-        renderQuickViewContent();
-      });
-    });
-
-    bodyEl.querySelectorAll('[data-qv-grind]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.quickViewGrindIdx = Number(btn.getAttribute('data-qv-grind'));
-        renderQuickViewContent();
-      });
-    });
-
-    document.getElementById('qv-add-btn')?.addEventListener('click', () => {
-      addToCart(p, state.quickViewVariantIdx, state.quickViewGrindIdx);
-      closeQuickView();
-      openCart();
-    });
-  }
-
-  /* --- КОРЗИНА --- */
+  /* --- КОРЗИНА (CART DRAWER + WHATSAPP CHECKOUT) --- */
   function addToCart(product, variantIdx, grindIdx) {
-    const variant = product.variants[variantIdx];
+    const variant = product.variants[variantIdx] || product.variants[0];
     const grindsRu = product.grinds.ru || [];
     const grindsKk = product.grinds.kk || grindsRu;
     const grindsEn = product.grinds.en || [];
@@ -467,7 +807,7 @@
   }
 
   function bumpCartBadge() {
-    document.querySelectorAll('.cart-trigger').forEach((btn) => {
+    document.querySelectorAll('.cart-trigger, .mobile-dock__cart').forEach((btn) => {
       btn.classList.remove('is-bumped');
       void btn.offsetWidth;
       btn.classList.add('is-bumped');
@@ -618,7 +958,7 @@
     showToast(l === 'en' ? 'Opening WhatsApp with your order!' : l === 'kk' ? 'Тапсырыс дайын — WhatsApp ашылуда.' : 'Заказ сформирован — открываем WhatsApp.');
   }
 
-  /* --- B2B КАЛЬКУЛЯТОР --- */
+  /* --- ОПТОВЫЙ КАЛЬКУЛЯТОР --- */
   function initB2BCalc() {
     const slider = document.getElementById('b2b-kg-slider');
     const kgOut = document.getElementById('b2b-kg-val');
@@ -676,11 +1016,153 @@
     });
   }
 
+  /* --- QUICK VIEW MODAL (ДЛЯ КАРТОЧЕК ВИТРИНЫ) --- */
+  function openQuickView(product) {
+    state.quickViewProduct = product;
+    state.quickViewVariantIdx = state.selectedVariantById[product.id] ?? 0;
+    state.quickViewGrindIdx = state.selectedGrindById[product.id] ?? 0;
+    renderQuickView();
+    document.getElementById('quickview-modal')?.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeQuickView() {
+    document.getElementById('quickview-modal')?.classList.remove('is-open');
+    document.body.style.overflow = '';
+    state.quickViewProduct = null;
+  }
+
+  function renderQuickView() {
+    const p = state.quickViewProduct;
+    if (!p) return;
+    const media = document.getElementById('qv-media');
+    const body = document.getElementById('qv-body');
+    if (!media || !body) return;
+
+    const l = lang();
+    const v = p.variants[state.quickViewVariantIdx] || p.variants[0];
+    const grinds = loc(p.grinds) || [];
+    const notes = loc(p.notes) || [];
+
+    const lblRegion = l === 'en' ? 'Region' : l === 'kk' ? 'Аймақ' : 'Регион';
+    const lblProcess = l === 'en' ? 'Process' : l === 'kk' ? 'Өңдеу' : 'Обработка';
+    const lblRoast = l === 'en' ? 'Roast' : l === 'kk' ? 'Қуыру' : 'Обжарка';
+    const lblScore = l === 'en' ? 'Score' : l === 'kk' ? 'Бағасы' : 'Оценка';
+    const lblGrind = l === 'en' ? 'Grind (free)' : l === 'kk' ? 'Тарту (тегін)' : 'Помол (бесплатно)';
+    const lblRecipe = l === 'en' ? 'Brew recipe' : l === 'kk' ? 'Дайындау рецепті' : 'Рецепт заваривания';
+    const lblAdd = l === 'en' ? 'Add to cart' : l === 'kk' ? 'Себетке салу' : 'В корзину';
+    const lblAcid = l === 'en' ? 'Acidity' : l === 'kk' ? 'Қышқылдық' : 'Кислотность';
+    const lblSweet = l === 'en' ? 'Sweetness' : l === 'kk' ? 'Тәттілік' : 'Сладость';
+    const lblBody = l === 'en' ? 'Body' : l === 'kk' ? 'Тығыздық' : 'Плотность';
+
+    media.innerHTML = `
+      <div class="showcase-stage" style="width:100%; height:100%; border-radius:14px; min-height:280px;">
+        ${buildPackVisual(p, v)}
+        <div class="showcase-stage__shade"></div>
+        <div class="showcase-stage__top">
+          <span class="showcase-badge">${loc(p.badge)}</span>
+          <span class="showcase-score">${loc(p.score)}</span>
+        </div>
+      </div>
+    `;
+
+    body.innerHTML = `
+      <div>
+        <h3 class="showcase-title" style="font-size:1.65rem;">${p.name}</h3>
+        <div class="showcase-sub">${p.region} · ${loc(p.process)}</div>
+      </div>
+
+      <div class="flavor-tags">
+        ${notes.map((n) => `<span class="flavor-tag">${n}</span>`).join('')}
+      </div>
+
+      <p class="showcase-desc">${loc(p.description)}</p>
+
+      <div class="taste-eq">
+        <div class="eq-col">
+          <div class="eq-bars">${eqBarsMarkup(p.taste.acidity, p.color)}</div>
+          <div class="eq-label"><span>${lblAcid}</span><strong>${Math.round(p.taste.acidity / 10)}/10</strong></div>
+        </div>
+        <div class="eq-col">
+          <div class="eq-bars">${eqBarsMarkup(p.taste.sweetness, '#141414')}</div>
+          <div class="eq-label"><span>${lblSweet}</span><strong>${Math.round(p.taste.sweetness / 10)}/10</strong></div>
+        </div>
+        <div class="eq-col">
+          <div class="eq-bars">${eqBarsMarkup(p.taste.body, '#c87941')}</div>
+          <div class="eq-label"><span>${lblBody}</span><strong>${Math.round(p.taste.body / 10)}/10</strong></div>
+        </div>
+      </div>
+
+      <div class="modal-specs">
+        <div><span>${lblRegion}</span><strong>${p.region}</strong></div>
+        <div><span>${lblProcess}</span><strong>${loc(p.process)}</strong></div>
+        <div><span>${lblRoast}</span><strong>${loc(p.roast)}</strong></div>
+        <div><span>${lblScore}</span><strong>${loc(p.score)}</strong></div>
+      </div>
+
+      <div class="variant-switcher">
+        ${p.variants.map((vr, idx) => `
+          <button type="button" class="variant-btn ${idx === state.quickViewVariantIdx ? 'is-active' : ''}" data-qv-var="${idx}">
+            ${loc(vr.label)} · ${formatKZT(vr.price)}
+          </button>
+        `).join('')}
+      </div>
+
+      <div>
+        <div style="font-size:0.66rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6b655c; margin-bottom:6px;">${lblGrind}</div>
+        <div class="grind-grid">
+          ${grinds.map((g, idx) => `
+            <button type="button" class="grind-chip ${idx === state.quickViewGrindIdx ? 'is-active' : ''}" data-qv-grind="${idx}">${g}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="modal-recipe">
+        <strong>${lblRecipe}</strong>
+        ${loc(p.recipe)}
+      </div>
+
+      <div class="showcase-buy-row">
+        <div class="showcase-price">${formatKZT(v.price)}</div>
+        <button type="button" class="btn btn--dark" id="qv-add-btn">
+          ${lblAdd} <span class="btn__arrow">→</span>
+        </button>
+      </div>
+    `;
+
+    body.querySelectorAll('[data-qv-var]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quickViewVariantIdx = Number(btn.getAttribute('data-qv-var'));
+        state.selectedVariantById[p.id] = state.quickViewVariantIdx;
+        renderQuickView();
+        renderCardsGrid(getFiltered());
+      });
+    });
+
+    body.querySelectorAll('[data-qv-grind]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quickViewGrindIdx = Number(btn.getAttribute('data-qv-grind'));
+        state.selectedGrindById[p.id] = state.quickViewGrindIdx;
+        renderQuickView();
+      });
+    });
+
+    document.getElementById('qv-add-btn')?.addEventListener('click', () => {
+      addToCart(p, state.quickViewVariantIdx, state.quickViewGrindIdx);
+      closeQuickView();
+    });
+  }
+
   function initOverlays() {
     document.querySelectorAll('[data-open-cart]').forEach((btn) => btn.addEventListener('click', openCart));
     document.getElementById('cart-close')?.addEventListener('click', closeCart);
     document.getElementById('cart-backdrop')?.addEventListener('click', closeCart);
     document.getElementById('cart-checkout-btn')?.addEventListener('click', checkoutViaWhatsApp);
+
+    document.getElementById('qv-close')?.addEventListener('click', closeQuickView);
+    document.getElementById('quickview-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'quickview-modal') closeQuickView();
+    });
 
     document.querySelectorAll('.delivery-opt').forEach((btn, idx) => {
       btn.addEventListener('click', () => {
@@ -689,13 +1171,11 @@
       });
     });
 
-    document.getElementById('qv-close')?.addEventListener('click', closeQuickView);
-    document.getElementById('quickview-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'quickview-modal') closeQuickView();
-    });
-
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeQuickView(); closeCart(); }
+      if (e.key === 'Escape') {
+        closeCart();
+        closeQuickView();
+      }
     });
   }
 
@@ -710,9 +1190,7 @@
     window.addEventListener('dombra:langchange', () => {
       renderCatalog();
       renderCart();
-      if (document.getElementById('quickview-modal')?.classList.contains('is-open')) {
-        renderQuickViewContent();
-      }
+      if (state.quickViewProduct) renderQuickView();
     });
   });
 })();

@@ -109,6 +109,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Dark berries', 'Mandarin', 'Lavender', 'Cacao']
     },
     taste: { acidity: 84, sweetness: 90, body: 66 },
+    compass: { x: 74, y: 20 },
     brewMethods: ['filter', 'universal'],
     flavorProfile: 'floral',
     variants: [
@@ -160,6 +161,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Pineapple', 'Whiskey', 'Licorice', 'Caramel']
     },
     taste: { acidity: 80, sweetness: 94, body: 84 },
+    compass: { x: 64, y: 58 },
     brewMethods: ['filter', 'universal'],
     flavorProfile: 'fruity',
     variants: [
@@ -211,6 +213,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Raspberry', 'Mandarin', 'Mango']
     },
     taste: { acidity: 86, sweetness: 92, body: 72 },
+    compass: { x: 54, y: 27 },
     brewMethods: ['filter'],
     flavorProfile: 'fruity',
     variants: [
@@ -262,6 +265,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Chocolate', 'Caramel', 'Berries']
     },
     taste: { acidity: 44, sweetness: 90, body: 92 },
+    compass: { x: 24, y: 76 },
     brewMethods: ['espresso', 'turka', 'universal'],
     flavorProfile: 'chocolate',
     variants: [
@@ -313,6 +317,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Red apples', 'Orange', 'Chocolate']
     },
     taste: { acidity: 68, sweetness: 86, body: 78 },
+    compass: { x: 40, y: 60 },
     brewMethods: ['filter', 'universal', 'turka'],
     flavorProfile: 'fruity',
     variants: [
@@ -364,6 +369,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Berries', 'Mandarin', 'Lavender', 'Cacao']
     },
     taste: { acidity: 72, sweetness: 88, body: 84 },
+    compass: { x: 66, y: 74 },
     brewMethods: ['espresso', 'turka'],
     flavorProfile: 'floral',
     variants: [
@@ -415,6 +421,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Blood orange', 'Pomegranate', 'Red apple']
     },
     taste: { acidity: 88, sweetness: 88, body: 70 },
+    compass: { x: 79, y: 36 },
     brewMethods: ['filter'],
     flavorProfile: 'fruity',
     variants: [
@@ -466,6 +473,7 @@ window.DOMBRA_PRODUCTS = [
       en: ['Berries', 'Citrus', 'Chocolate']
     },
     taste: { acidity: 76, sweetness: 88, body: 70 },
+    compass: { x: 32, y: 31 },
     brewMethods: ['drip'],
     flavorProfile: 'chocolate',
     variants: [
