@@ -512,6 +512,12 @@
         if (tagEl && stages[stageIdx]) {
           tagEl.textContent = stages[stageIdx].tag[l] || stages[stageIdx].tag.ru;
         }
+        // На мобильном/планшете мягко подкручиваем горизонтальную ленту этапов 01–04 к активному шагу
+        if (stepsWrap.scrollWidth > stepsWrap.clientWidth + 4 && stepBtns[stageIdx]) {
+          const btn = stepBtns[stageIdx];
+          const targetLeft = btn.offsetLeft - (stepsWrap.clientWidth - btn.offsetWidth) / 2;
+          stepsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
       }
     }
 
@@ -520,8 +526,9 @@
       if (!isVisible) return;
       const rect = track.getBoundingClientRect();
       const scrollable = track.offsetHeight - window.innerHeight;
-      if (scrollable <= 80) return; // На мобильном/узком экране управляем кликами
-      const raw = (-rect.top + 86) / scrollable;
+      if (scrollable <= 80) return;
+      const topOffset = window.innerWidth <= 860 ? 68 : 86;
+      const raw = (-rect.top + topOffset) / scrollable;
       applyProgress(raw);
     }
 
@@ -541,14 +548,15 @@
       }
     }
 
-    // Клик по этапу: на десктопе плавно доскролливает к нужной точке обжарки, на мобильном — сразу выставляет этап
+    // Клик по этапу: плавно доскролливает к нужной точке обжарки
     stepBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const targetP = idx === 0 ? 0.08 : idx === 1 ? 0.38 : idx === 2 ? 0.67 : 0.96;
         const scrollable = track.offsetHeight - window.innerHeight;
         if (scrollable > 80) {
+          const topOffset = window.innerWidth <= 860 ? 68 : 86;
           const trackTop = track.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: trackTop - 86 + scrollable * targetP, behavior: 'smooth' });
+          window.scrollTo({ top: trackTop - topOffset + scrollable * targetP, behavior: 'smooth' });
         } else {
           applyProgress(targetP);
         }

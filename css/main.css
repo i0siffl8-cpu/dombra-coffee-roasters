@@ -2651,10 +2651,11 @@ body.is-ready .hero__title-word {
 
 @media (max-width: 1100px) {
   .roast-scroll-track {
-    height: auto;
+    height: 245vh;
   }
   .roast-sticky-stage {
-    position: static;
+    position: sticky;
+    top: 76px;
     min-height: auto;
   }
   .roast-visual {
@@ -4375,15 +4376,16 @@ section[id] {
   }
 
   .roast-scroll-track {
-    height: auto !important;
+    height: 235vh !important;
     margin-top: 20px;
   }
 
   .roast-sticky-stage {
-    position: static;
-    top: auto;
+    position: sticky;
+    top: 68px;
     min-height: auto;
-    gap: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
   }
 
   .roast-stage-bar {
