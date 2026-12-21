@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Montserrat:wght@200;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=10">
-  <link rel="stylesheet" href="css/main.css?v=10">
-  <link rel="stylesheet" href="css/shop.css?v=10">
+  <link rel="stylesheet" href="css/tokens.css?v=27">
+  <link rel="stylesheet" href="css/main.css?v=27">
+  <link rel="stylesheet" href="css/shop.css?v=27">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
 
   <!-- ================= 1. FLOATING EDITORIAL HEADER ================= -->
   <header class="site-header" id="site-header">
-    <!-- Главный логотип с морфингом в ДОМБРУ по наведению -->
+    <!-- Фирменный двухстрочный логотип DOM / BRA с морфингом в домбру по наведению -->
     <a href="#hero" class="brand-logo brand-logo--morph" aria-label="Dombra Coffee Roasters — На главную">
       <span class="brand-logo__text">
         <span class="brand-logo__mark"><span>DOM</span><span>BRA</span></span>
@@ -40,24 +40,18 @@
       </span>
       <span class="brand-logo__dombra" aria-hidden="true">
         <svg viewBox="0 0 124 46" fill="none">
-          <!-- Каплевидный корпус казахской домбры -->
-          <path class="dombra-body-path" d="M12 23 C12 10, 26 6, 40 12 C48 15, 53 19, 57 20 L57 26 C53 27, 48 31, 40 34 C26 40, 12 36, 12 23 Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Резонаторное отверстие (розетка) и порожек -->
-          <circle cx="31" cy="23" r="3.2" stroke="#e0a96d" stroke-width="1.6"/>
-          <line x1="21" y1="18.5" x2="21" y2="27.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Тонкий гриф и головка с двумя колками -->
-          <path class="dombra-neck-path" d="M57 20.5 L108 20.5 L118 18 L118 28 L108 25.5 L57 25.5" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-          <!-- Лады на грифе -->
-          <line x1="68" y1="20.5" x2="68" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-          <line x1="78" y1="20.5" x2="78" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-          <line x1="88" y1="20.5" x2="88" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-          <line x1="98" y1="20.5" x2="98" y2="25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-          <!-- Две золотые вибрирующие струны -->
-          <line class="dombra-str dombra-str--1" x1="21" y1="21.5" x2="114" y2="21.5" stroke="#e0a96d" stroke-width="1.2"/>
-          <line class="dombra-str dombra-str--2" x1="21" y1="24.5" x2="114" y2="24.5" stroke="#ffffff" stroke-width="1.2"/>
-          <!-- Два колка -->
-          <circle cx="113" cy="16" r="1.8" fill="#e0a96d"/>
-          <circle cx="113" cy="30" r="1.8" fill="#e0a96d"/>
+          <path class="dombra-body-path" d="M12 23 C12 10, 26 6, 40 12 C48 15, 53 19, 57 20 L57 26 C53 27, 48 31, 40 34 C26 40, 12 36, 12 23 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="31" cy="23" r="3.2" stroke="#c87941" stroke-width="1.6"/>
+          <line x1="21" y1="18.5" x2="21" y2="27.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="dombra-neck-path" d="M57 20.5 L108 20.5 L118 18 L118 28 L108 25.5 L57 25.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="68" y1="20.5" x2="68" y2="25.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="78" y1="20.5" x2="78" y2="25.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="88" y1="20.5" x2="88" y2="25.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="98" y1="20.5" x2="98" y2="25.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+          <line class="dombra-str dombra-str--1" x1="21" y1="21.5" x2="114" y2="21.5" stroke="#c87941" stroke-width="1.2"/>
+          <line class="dombra-str dombra-str--2" x1="21" y1="24.5" x2="114" y2="24.5" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="113" cy="16" r="1.8" fill="#c87941"/>
+          <circle cx="113" cy="30" r="1.8" fill="#c87941"/>
         </svg>
       </span>
     </a>
@@ -115,106 +109,164 @@
     </div>
   </div>
 
-  <!-- ================= 2. HERO + ИНТЕРАКТИВНАЯ WebGL 3D-ПАЧКА ================= -->
+  <!-- ================= 2. HERO — КИНО-АФИША DOMBRA (V18) ================= -->
   <main>
-    <section class="hero" id="hero">
-      <div class="hero__media">
-        <img class="hero__img" src="assets/images/hero-beans.jpg" alt="Свежеобжаренные зёрна Dombra Coffee Roasters">
-      </div>
-      <div class="hero__vignette"></div>
-
-      <!-- Две интерактивные физические струны домбры -->
+    <section class="hero-cinema" id="hero">
       <canvas class="dombra-strings-canvas" id="dombra-strings"></canvas>
 
-      <div class="hero__inner container">
-        <div>
-          <div class="hero__badge">
-            <span class="hero__pulse"></span>
-            <span data-i18n="hero_badge">Алматы · Люби кофе, люби людей</span>
+      <div class="hero-cinema__grid container">
+        <!-- ЛЕВАЯ СЦЕНА: ЧИСТАЯ СМЕЛАЯ ТИПОГРАФИКА И ЖИВОЕ ДЕЙСТВИЕ -->
+        <div class="hero-cinema__left">
+          <div class="hero-cinema__top-meta">
+            <span class="hero__kicker">
+              <span class="hero__kicker-rule" aria-hidden="true"></span>
+              <span data-i18n="hero_badge">Алматы · Люби кофе, люби людей</span>
+            </span>
           </div>
 
-          <h1 class="hero__title">
-            <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_1">Жарим кофе</span></span>
-            <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_2">в своём темпе.</span></span>
-            <span class="hero__title-line"><span class="hero__title-word">Find your rhythm</span></span>
-          </h1>
+          <div class="hero-cinema__headline-wrap">
+            <h1 class="hero-cinema__title">
+              <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_1">Жарим кофе</span></span>
+              <span class="hero__title-line"><span class="hero__title-word" data-i18n="hero_h1_2">в своём темпе.</span></span>
+              <span class="hero__title-line"><span class="hero__title-word">Find your rhythm</span></span>
+            </h1>
 
-          <p class="hero__lead" data-i18n="hero_lead">
-            Независимая обжарочная в Алматы. Малые партии 100% арабики с доставкой домой и в кофейни — а по вторникам и воскресеньям собираем живой English Speaking Club.
-          </p>
+            <p class="hero-cinema__lead" data-i18n="hero_lead">
+              Независимая обжарочная в Алматы. Малые партии 100% арабики с доставкой домой и в кофейни — а по вторникам и воскресеньям собираем живой English Speaking Club.
+            </p>
 
-          <div class="hero__cta-row">
-            <a href="#catalog" class="btn btn--primary">
-              <span data-i18n="hero_cta_shop">Выбрать кофе</span> <span class="btn__arrow">→</span>
-            </a>
-            <a href="#club" class="btn btn--outline" data-i18n="hero_cta_club">
-              Speaking Club
-            </a>
+            <!-- Строгие прямоугольные кнопки без стрелок с фирменными SVG-иконками (v20) -->
+            <div class="hero-cinema__actions">
+              <a href="#catalog" class="hero-btn-primary">
+                <svg class="hero-btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 3.5h10l1.2 2.5v10a1.5 1.5 0 0 1-1.5 1.5H5.3A1.5 1.5 0 0 1 3.8 16V6L5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M3.8 6h12.4" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M6.8 11.2c1.4-1.2 2.4-1.2 3.4 0s2 1.2 3.2-.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="hero-btn-primary__label" data-i18n="hero_cta_shop">Выбрать кофе</span>
+              </a>
+
+              <a href="#club" class="hero-btn-secondary">
+                <svg class="hero-btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v4.5a2.5 2.5 0 0 1-2.5 2.5H9.2L5.5 15.5V12.5A2.5 2.5 0 0 1 4 10V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <circle cx="8" cy="7.8" r="0.9" fill="currentColor"/>
+                  <circle cx="10.2" cy="7.8" r="0.9" fill="currentColor"/>
+                  <circle cx="12.4" cy="7.8" r="0.9" fill="currentColor"/>
+                </svg>
+                <span class="hero-btn-secondary__label" data-i18n="hero_cta_club">Speaking Club</span>
+                <span class="hero-btn-secondary__meta" data-i18n="hero_club_days">Вт и Вс</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Нижний индекс обжарочной -->
+          <div class="hero-cinema__facts">
+            <div class="hero-fact">
+              <span class="hero-fact__num">01</span>
+              <span class="hero-fact__txt" data-i18n="disp_1_v">Ethiopia 86 · Limoncillo 89</span>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact__num">02</span>
+              <span class="hero-fact__txt" data-i18n="disp_2_v">Малые партии до 850 г</span>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact__num">03</span>
+              <span class="hero-fact__txt" data-i18n="disp_4_v">Бесплатный помол · Алматы и РК</span>
+            </div>
           </div>
         </div>
 
-        <!-- Фирменная упаковка Dombra -->
-        <aside class="hero-3d-panel" id="pack3d-panel">
-          <div class="hero-3d-head">
-            <span data-i18n="pack_hint">Свежая партия · 250 г</span>
-            <span class="hero-3d-badge">↻ 360°</span>
-          </div>
+        <!-- ПРАВАЯ СЦЕНА: БОЛЬШОЕ ЖИВОЕ ВИДЕО ВО ВСЮ ВЫСОТУ ЭКРАНА (ОБЖАРКА ПО УМОЛЧАНИЮ) -->
+        <div class="hero-cinema__stage">
+          <div class="hero-cinema__frame">
+            <video class="hero-cinema__video" id="hero-bg-video" src="assets/brand/video-one-rhythm.mp4" poster="assets/brand/real-1.webp" autoplay muted loop playsinline preload="auto"></video>
+            <div class="hero-cinema__frame-shade"></div>
 
-          <div class="webgl-pack-canvas" id="webgl-pack-canvas" aria-label="Упаковка кофе Dombra"></div>
-
-          <div class="pack3d-switcher" role="group" aria-label="Выбор сорта">
-            <button type="button" class="pack3d-pill is-active" data-pack3d-select="ethiopia-natural">Ethiopia</button>
-            <button type="button" class="pack3d-pill" data-pack3d-select="nicaragua-natural">Limoncillo</button>
-            <button type="button" class="pack3d-pill" data-pack3d-select="colombia-papayo">Papayo</button>
-            <button type="button" class="pack3d-pill" data-pack3d-select="rhythm-blend">Rhythm</button>
-          </div>
-
-          <div class="pack3d-bar">
-            <div style="min-width:0;">
-              <div class="hero__showcase-title" id="pack3d-title" style="font-size:1.12rem; margin-bottom:2px;">Ethiopia Natural</div>
-              <div class="hero__showcase-notes" id="pack3d-notes" style="font-size:0.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Тёмные ягоды · Мандарин · Лаванда</div>
+            <div class="hero-cinema__frame-top">
+              <span class="hero-cinema__live-pill"><span class="dispatch-dot"></span> ALMATY · LIVE</span>
+              <button type="button" class="hero-reel-sound" id="hero-reel-sound" aria-label="Включить звук">🔇</button>
             </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
-              <strong id="pack3d-price" style="font-size:1.05rem;">6 500 ₸</strong>
-              <button type="button" class="btn btn--accent btn--sm" id="pack3d-add-btn" data-quick-add="ethiopia-natural">
-                <span data-i18n="pack_add">В корзину</span> +
-              </button>
+
+            <div class="hero-cinema__frame-bottom">
+              <div class="hero-film-switch" role="group" aria-label="Выбор ролика">
+                <button type="button" class="hero-film-btn is-active" data-hero-video="assets/brand/video-one-rhythm.mp4" data-i18n="hero_film_1">01 · Обжарка</button>
+                <button type="button" class="hero-film-btn" data-hero-video="assets/brand/video-day-at-dombra.mp4" data-i18n="hero_film_2">02 · День в Dombra</button>
+              </div>
+              <a href="#pack-gallery" class="hero-cinema__scroll-cue" aria-label="К 3D-пачке">↓</a>
             </div>
           </div>
-        </aside>
-      </div>
-
-      <div class="hero__bottom container">
-        <div class="hero__stats">
-          <div class="hero__stat" data-i18n="hero_stat_1"><strong>Электрический ростер</strong> чистый вкус</div>
-          <div class="hero__stat" data-i18n="hero_stat_2"><strong>до 89 SCA</strong> 250 г и 1 кг</div>
-          <div class="hero__stat" data-i18n="hero_stat_3"><strong>Вт и Вс</strong> Speaking Club</div>
-        </div>
-
-        <div class="hero__string-hint" data-i18n="hero_hint">
-          ✦ Покрутите пачку, чтобы рассмотреть
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. БЕГУЩАЯ ПОЛОСА ================= -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">Love coffee, love people <span class="marquee-dot"></span></span>
-        <span class="marquee-item marquee-item--art">#FINDYOURRHYTHM <span class="marquee-dot"></span></span>
-        <span class="marquee-item">Small-batch roastery · Almaty <span class="marquee-dot"></span></span>
-        <span class="marquee-item">Nicaragua Limoncillo 89 SCA <span class="marquee-dot"></span></span>
-        <span class="marquee-item">English Speaking Club <span class="marquee-dot"></span></span>
-        <!-- Дубль -->
-        <span class="marquee-item">Love coffee, love people <span class="marquee-dot"></span></span>
-        <span class="marquee-item marquee-item--art">#FINDYOURRHYTHM <span class="marquee-dot"></span></span>
-        <span class="marquee-item">Small-batch roastery · Almaty <span class="marquee-dot"></span></span>
-        <span class="marquee-item">Nicaragua Limoncillo 89 SCA <span class="marquee-dot"></span></span>
-        <span class="marquee-item">English Speaking Club <span class="marquee-dot"></span></span>
-      </div>
-    </div>
+    <!-- ================= 3. ТАКТИЛЬНАЯ 3D-ГАЛЕРЕЯ ПАЧКИ (ВМЕСТО БЕГУЩЕЙ СТРОКИ) ================= -->
+    <section class="pack-gallery-section" id="pack-gallery">
+      <div class="pack-gallery__bg-word" aria-hidden="true">FIND YOUR RHYTHM</div>
 
-    <!-- ================= 4. КАТАЛОГ ЗЕРНА (CHROMA SPLIT HOVER) ================= -->
+      <div class="container pack-gallery__grid">
+        <!-- Левая колонка: заголовок + 4 сорта -->
+        <div class="pack-gallery__info" data-reveal>
+          <span class="eyebrow eyebrow--dark" data-i18n="pack_sec_eyebrow">Фирменная упаковка · 360°</span>
+          <h2 class="section-title pack-gallery__title" data-i18n="pack_sec_title">Покрутите пачку<br>в руках</h2>
+          <p class="pack-gallery__desc" data-i18n="pack_sec_desc">
+            Матовый чёрный дой-пак с клапаном дегазации и нашей волной ритма. Выберите сорт — пачка провернётся и покажет вкусовой профиль.
+          </p>
+
+          <div class="pack-gallery__list" role="group" aria-label="Выбор сорта">
+            <button type="button" class="pack-list-item is-active" data-pack3d-select="ethiopia-natural">
+              <span class="pack-list-item__num">01</span>
+              <span class="pack-list-item__name">Ethiopia Natural</span>
+              <span class="pack-list-item__tag">SCA 86</span>
+            </button>
+            <button type="button" class="pack-list-item" data-pack3d-select="nicaragua-natural">
+              <span class="pack-list-item__num">02</span>
+              <span class="pack-list-item__name">Nicaragua Limoncillo</span>
+              <span class="pack-list-item__tag">SCA 89</span>
+            </button>
+            <button type="button" class="pack-list-item" data-pack3d-select="colombia-papayo">
+              <span class="pack-list-item__num">03</span>
+              <span class="pack-list-item__name">Colombia Papayo</span>
+              <span class="pack-list-item__tag">Natural</span>
+            </button>
+            <button type="button" class="pack-list-item" data-pack3d-select="rhythm-blend">
+              <span class="pack-list-item__num">04</span>
+              <span class="pack-list-item__name">Rhythm Blend</span>
+              <span class="pack-list-item__tag">Espresso</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Центр: ОГРОМНАЯ СКУЛЬПТУРНАЯ ЧЁРНАЯ 3D-ПАЧКА НА СВЕТЛОЙ БУМАГЕ -->
+        <div class="pack-gallery__podium" id="pack3d-panel">
+          <span class="pack-gallery__rotate-hint" aria-hidden="true">↻ 360°</span>
+          <div class="webgl-pack-canvas pack-gallery__canvas" id="webgl-pack-canvas" aria-label="Фирменная упаковка Dombra"></div>
+        </div>
+
+        <!-- Правая колонка: живая карточка выбранного лота -->
+        <div class="pack-gallery__buy-card" data-reveal>
+          <span class="pack-gallery__lot-kicker" data-i18n="pack_hint">Свежая партия · 250 г</span>
+          <h3 class="pack-gallery__lot-title" id="pack3d-title">Ethiopia Natural</h3>
+          <p class="pack-gallery__lot-notes" id="pack3d-notes">Тёмные ягоды · Мандарин · Лаванда</p>
+
+          <div class="pack-gallery__lot-price-row">
+            <strong class="pack-gallery__lot-price" id="pack3d-price">6 500 ₸</strong>
+            <span class="pack-gallery__lot-weight">250 g</span>
+          </div>
+
+          <button type="button" class="pack-gallery__add-btn" id="pack3d-add-btn" data-quick-add="ethiopia-natural">
+            <span data-i18n="pack_add">В корзину</span>
+            <span aria-hidden="true">+</span>
+          </button>
+
+          <a href="#catalog" class="pack-gallery__all-link">
+            <span data-i18n="cat_full_btn">Все лоты и рецепты заваривания</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ГИБРИДНЫЙ КАТАЛОГ: ТРЕК-ЛИСТ + КОМПАС ВКУСА ================= -->
     <section class="catalog-section" id="catalog">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -227,49 +279,115 @@
           </p>
         </div>
 
-        <!-- Быстрый подбор -->
-        <div class="matcher-bar" data-reveal>
+        <!-- Верхняя панель: Крупный переключатель 3 режимов + Фильтры -->
+        <div class="catalog-controls-bar" data-reveal>
+          <div class="catalog-mode-bar">
+            <span class="catalog-mode-bar__label" data-i18n="cat_view_label">Вид каталога</span>
+
+            <div class="mode-switch" role="tablist" aria-label="Режим каталога">
+              <button type="button" class="mode-btn is-active" data-catalog-mode="tracklist">
+                <span class="mode-btn__icon">♫</span>
+                <span class="mode-btn__text">
+                  <span class="mode-btn__title" data-i18n="cat_mode_tracklist">Трек-лист</span>
+                  <span class="mode-btn__sub" data-i18n="cat_mode_tracklist_sub">Список и профиль вкуса</span>
+                </span>
+              </button>
+              <button type="button" class="mode-btn" data-catalog-mode="compass">
+                <span class="mode-btn__icon">◎</span>
+                <span class="mode-btn__text">
+                  <span class="mode-btn__title" data-i18n="cat_mode_compass">Компас вкуса</span>
+                  <span class="mode-btn__sub" data-i18n="cat_mode_compass_sub">Подбор по вкусу</span>
+                </span>
+              </button>
+              <button type="button" class="mode-btn" data-catalog-mode="grid">
+                <span class="mode-btn__icon">⊞</span>
+                <span class="mode-btn__text">
+                  <span class="mode-btn__title" data-i18n="cat_mode_grid">Витрина</span>
+                  <span class="mode-btn__sub" data-i18n="cat_mode_grid_sub">Все карточки</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-filter-row">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab is-active" data-category="all" data-i18n="tab_all">Все лоты</button>
+              <button type="button" class="filter-tab" data-category="filter" data-i18n="tab_filter">Фильтр</button>
+              <button type="button" class="filter-tab" data-category="espresso" data-i18n="tab_espresso">Эспрессо</button>
+              <button type="button" class="filter-tab" data-category="drip" data-i18n="tab_drip">Dombra Drip</button>
+            </div>
+
+            <div class="catalog-meta" id="catalog-meta">Свежая обжарка в Алматы</div>
+          </div>
+        </div>
+
+        <!-- Мобильная быстрая лента сортов (видна на <= 960px в режиме Трек-листа) -->
+        <div class="mobile-track-strip" id="mobile-track-strip"></div>
+
+        <!-- Основная 2-колоночная сцена (Трек-лист / Компас вкуса + Живая витрина) -->
+        <div class="catalog-stage" id="catalog-stage">
+          <!-- ЛЕВАЯ ЧАСТЬ: Трек-лист ИЛИ 2D Компас вкуса -->
           <div>
-            <span class="eyebrow" data-i18n="matcher_eyebrow">Не знаете, что взять?</span>
-            <div class="matcher-bar__title" data-i18n="matcher_title">Подберём лот<br>за два клика</div>
+            <!-- Режим 1: Трек-лист обжарки -->
+            <div class="tracklist-panel" id="tracklist-panel"></div>
+
+            <!-- Режим 2: Интерактивный 2D Компас вкуса -->
+            <div class="compass-panel is-hidden" id="compass-panel">
+              <div class="compass-shell">
+                <div class="compass-hud">
+                  <span class="compass-match-pill" id="compass-match-pill">
+                    <span class="compass-match-pill__dot" id="compass-match-dot"></span>
+                    <span id="compass-match-text">100% совпадение</span>
+                  </span>
+                  <span class="compass-hud__badge" data-i18n="cat_mode_compass">Компас вкуса</span>
+                </div>
+
+                <div class="compass-board" id="compass-board">
+                  <div class="compass-sweep" aria-hidden="true"></div>
+                  <div class="compass-spotlight" id="compass-spotlight" aria-hidden="true"></div>
+
+                  <svg class="compass-grid-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="200" y1="0" x2="200" y2="400" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 6"/>
+                    <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 6"/>
+                    <line x1="0" y1="0" x2="400" y2="400" stroke="rgba(255,255,255,0.04)"/>
+                    <line x1="400" y1="0" x2="0" y2="400" stroke="rgba(255,255,255,0.04)"/>
+                    <circle cx="200" cy="200" r="65" fill="none" stroke="rgba(255,255,255,0.09)"/>
+                    <circle cx="200" cy="200" r="126" fill="none" stroke="rgba(255,255,255,0.07)"/>
+                    <circle cx="200" cy="200" r="182" fill="none" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 8"/>
+                    <path id="compass-link-glow" d="" fill="none" stroke="#e0a96d" stroke-width="7" stroke-linecap="round" opacity="0.22"/>
+                    <path id="compass-link-path" class="compass-tether-line" d="" fill="none" stroke="#e0a96d" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+
+                  <span class="compass-quad compass-quad--tl" data-quad="tl" data-i18n="compass_q_tl">Мягкий баланс</span>
+                  <span class="compass-quad compass-quad--tr" data-quad="tr" data-i18n="compass_q_tr">Яркий фильтр</span>
+                  <span class="compass-quad compass-quad--bl" data-quad="bl" data-i18n="compass_q_bl">С молоком и турка</span>
+                  <span class="compass-quad compass-quad--br" data-quad="br" data-i18n="compass_q_br">Ягодный эспрессо</span>
+
+                  <span class="compass-axis compass-axis--top" data-i18n="compass_top">↑ Легче · Фильтр</span>
+                  <span class="compass-axis compass-axis--bottom" data-i18n="compass_bottom">↓ Плотнее · Эспрессо</span>
+                  <span class="compass-axis compass-axis--left" data-i18n="compass_left">← Шоколадней</span>
+                  <span class="compass-axis compass-axis--right" data-i18n="compass_right">Ягодней →</span>
+
+                  <div class="compass-reticle" id="compass-reticle" style="left:84%; top:18%;"></div>
+                  <div id="compass-nodes"></div>
+                </div>
+              </div>
+
+              <div class="compass-presets">
+                <button type="button" class="compass-preset-btn" data-compass-preset="rhythm-blend" data-i18n="compass_p1">С молоком, без кислинки</button>
+                <button type="button" class="compass-preset-btn" data-compass-preset="colombia-papayo" data-i18n="compass_p2">Яркие ягоды в воронке</button>
+                <button type="button" class="compass-preset-btn" data-compass-preset="nicaragua-natural" data-i18n="compass_p3">Удивите редким лотом</button>
+              </div>
+              <p class="compass-hint-text" data-i18n="compass_hint">Ведите курсор или нажмите в нужную зону вкуса — компас сразу подберёт ваш сорт</p>
+            </div>
           </div>
 
-          <div class="matcher-controls">
-            <div class="matcher-group">
-              <span class="matcher-group__label" data-i18n="matcher_q1">1. Как варите дома?</span>
-              <div class="matcher-pills">
-                <button type="button" class="matcher-pill" data-match-brew="filter" data-i18n="matcher_brew_filter">Воронка / Фильтр</button>
-                <button type="button" class="matcher-pill" data-match-brew="espresso" data-i18n="matcher_brew_espresso">Эспрессо / Машина</button>
-                <button type="button" class="matcher-pill" data-match-brew="turka" data-i18n="matcher_brew_turka">Турка / Гейзер</button>
-                <button type="button" class="matcher-pill" data-match-brew="drip" data-i18n="matcher_brew_drip">В кружке (Дрип)</button>
-              </div>
-            </div>
-
-            <div class="matcher-group">
-              <span class="matcher-group__label" data-i18n="matcher_q2">2. Какой вкус ближе?</span>
-              <div class="matcher-pills">
-                <button type="button" class="matcher-pill" data-match-flavor="chocolate" data-i18n="matcher_fl_choc">Шоколад и карамель</button>
-                <button type="button" class="matcher-pill" data-match-flavor="fruity" data-i18n="matcher_fl_fruit">Ягоды и фрукты</button>
-                <button type="button" class="matcher-pill" data-match-flavor="floral" data-i18n="matcher_fl_flor">Цветы и цитрус</button>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="matcher-reset" id="matcher-reset" data-i18n="matcher_reset">Сбросить</button>
+          <!-- ПРАВАЯ ЧАСТЬ: Живая витрина-подиум с аудио-эквалайзером вкуса -->
+          <aside class="showcase-card" id="showcase-card"></aside>
         </div>
 
-        <!-- Фильтры -->
-        <div class="catalog-toolbar" data-reveal>
-          <div class="filter-tabs" role="tablist">
-            <button type="button" class="filter-tab is-active" data-category="all" data-i18n="tab_all">Все лоты</button>
-            <button type="button" class="filter-tab" data-category="filter" data-i18n="tab_filter">Фильтр</button>
-            <button type="button" class="filter-tab" data-category="espresso" data-i18n="tab_espresso">Эспрессо</button>
-            <button type="button" class="filter-tab" data-category="drip" data-i18n="tab_drip">Dombra Drip</button>
-          </div>
-          <div class="catalog-meta" id="catalog-meta">Свежая обжарка в Алматы</div>
-        </div>
-
-        <div class="products-grid" id="products-grid"></div>
+        <!-- Режим 3: Компактная элегантная Витрина (сетка карточек) -->
+        <div class="cards-grid is-hidden" id="cards-grid-panel"></div>
 
         <div style="text-align:center; margin-top:42px;" data-reveal>
           <a href="catalog.html" class="btn btn--outline-dark">
@@ -333,29 +451,21 @@
 
                 <div class="roast-visual__overlay">
                   <div class="roast-telemetry">
-                    <span class="roast-pill" id="roast-tag">01 · СУШКА</span>
+                    <div class="roast-telemetry-left">
+                      <span class="roast-pill" id="roast-tag">01 · СУШКА</span>
+                      <!-- Минималистичный цветовой индикатор цвета зерна (Agtron) -->
+                      <span class="roast-agtron" title="Цвет обжарки (шкала Agtron)">
+                        <span class="roast-agtron__dot" id="roast-color-dot"></span>
+                        <span id="roast-agtron-val">AGTRON 92</span>
+                      </span>
+                    </div>
                     <div class="roast-temp-readout" id="roast-temp">160<span class="deg-unit">°C</span></div>
                   </div>
 
-                  <!-- Живое трансформирующееся кофейное зерно по центру сцены -->
-                  <div class="roast-bean-orb" id="roast-bean-orb" aria-hidden="true">
-                    <span class="roast-crack-ring roast-crack-ring--1"></span>
-                    <span class="roast-crack-ring roast-crack-ring--2"></span>
-                    <span class="roast-crack-label" data-i18n="roast_crack_badge">✦ Первый крэк</span>
-                    <svg class="roast-bean-svg" id="roast-bean-svg" viewBox="0 0 120 120" fill="none">
-                      <defs>
-                        <radialGradient id="beanGrad" cx="38%" cy="32%" r="68%">
-                          <stop offset="0%" id="bean-stop-hi" stop-color="#9ca676"/>
-                          <stop offset="55%" id="bean-stop-mid" stop-color="#6d7849"/>
-                          <stop offset="100%" id="bean-stop-lo" stop-color="#3c4427"/>
-                        </radialGradient>
-                      </defs>
-                      <!-- Объёмное кофейное зерно -->
-                      <ellipse cx="60" cy="60" rx="34" ry="46" fill="url(#beanGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-                      <!-- Характерная S-образная бороздка кофейного зерна -->
-                      <path d="M62 16 C 50 38, 72 52, 60 62 C 48 72, 68 88, 58 104" stroke="rgba(12,8,5,0.72)" stroke-width="4.2" stroke-linecap="round"/>
-                      <path d="M63 17 C 52 38, 73 52, 61 62 C 50 72, 69 88, 59 103" stroke="rgba(255,245,225,0.34)" stroke-width="1.2" stroke-linecap="round"/>
-                    </svg>
+                  <!-- Деликатный акустический бейдж Первого крэка (появляется только на 56–78% скролла) -->
+                  <div class="roast-crack-pill" id="roast-crack-pill" aria-hidden="true">
+                    <span class="roast-crack-bars"><span></span><span></span><span></span><span></span></span>
+                    <span data-i18n="roast_crack_badge">✦ Первый крэк</span>
                   </div>
 
                   <div class="roast-curve-box">
@@ -589,8 +699,8 @@
         </div>
 
         <div class="club-grid">
-          <div class="club-media-card" data-video-card data-reveal="scale" style="cursor:pointer;">
-            <video class="club-media-card__bg" src="assets/brand/video-warm-talks.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="club-media-card" data-reveal="scale">
+            <img class="club-media-card__bg club-media-card__photo" src="assets/brand/real-3.webp" alt="Атмосфера встреч Dombra Speaking Club в Алматы" loading="lazy">
             <div class="club-media-card__overlay"></div>
 
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
@@ -599,7 +709,6 @@
                 <span class="club-badge">Trivia Night</span>
                 <span class="club-badge">470+ Telegram</span>
               </div>
-              <button type="button" class="reel-sound-btn" aria-label="Sound">🔇</button>
             </div>
 
             <div class="club-partner-box">
@@ -749,15 +858,17 @@
       </div>
     </section>
 
-    <!-- ================= 10. МАНИФЕСТ ================= -->
+    <!-- ================= 10. МАНИФЕСТ + ИНТЕРАКТИВНЫЙ ВЗРЫВ БУКВ DOMBRA ================= -->
     <section class="manifesto-section" id="manifesto">
+      <div class="manifesto-shockwave" id="manifesto-shockwave" aria-hidden="true"></div>
       <div class="pattern-layer" id="brand-pattern-layer" aria-hidden="true"></div>
 
-      <div class="container manifesto-inner">
+      <div class="container manifesto-inner" id="manifesto-inner">
         <span class="eyebrow" data-i18n="man_eyebrow">Почему Dombra</span>
+        <div class="manifesto-brand-word" aria-hidden="true">DOMBRA</div>
         <p class="manifesto-quote" id="manifesto-quote"></p>
 
-        <div class="manifesto-pillars" data-reveal>
+        <div class="manifesto-pillars">
           <div class="pillar-card">
             <h3 class="pillar-card__title" data-i18n="man_p1_t">Люби людей</h3>
             <p data-i18n="man_p1_p">Кофе для нас — повод собраться. Честные отношения с фермерами, кофейнями и гостями важнее цифр.</p>
@@ -820,7 +931,46 @@
         </div>
       </div>
 
-      <div class="footer-monument" aria-hidden="true">DOMBRA</div>
+      <button type="button" class="footer-monument" data-scroll-top aria-label="Вернуться в начало">DOMBRA</button>
+
+      <!-- Оригинальный взлёт наверх: полный вертикальный силуэт казахской домбры ниже логотипа -->
+      <div class="footer-lift-wrap">
+        <button type="button" class="dombra-lift" id="dombra-lift" data-scroll-top aria-label="В начало страницы">
+          <svg class="dombra-lift__svg" viewBox="0 0 64 134" fill="none" aria-hidden="true">
+            <!-- Головка (басы) и два боковых колка (құлақтар) -->
+            <path d="M27.5 16 L26 7 Q32 4 38 7 L36.5 16" stroke="rgba(255,255,255,0.72)" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="21" y1="10.5" x2="27" y2="10.5" stroke="#e0a96d" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="20" cy="10.5" r="2.2" fill="#e0a96d"/>
+            <line x1="37" y1="13" x2="43" y2="13" stroke="#e0a96d" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="44" cy="13" r="2.2" fill="#e0a96d"/>
+
+            <!-- Длинный тонкий гриф (мойын) -->
+            <path d="M28.5 16 L27.6 69 L36.4 69 L35.5 16 Z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.52)" stroke-width="1.4" stroke-linejoin="round"/>
+
+            <!-- Лады (пернелер) -->
+            <line x1="27.8" y1="25" x2="36.2" y2="25" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <line x1="27.7" y1="34" x2="36.3" y2="34" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <line x1="27.6" y1="43" x2="36.4" y2="43" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <line x1="27.5" y1="52" x2="36.5" y2="52" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <line x1="27.4" y1="61" x2="36.6" y2="61" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+
+            <!-- Грушевидный корпус казахской домбры (шанақ) -->
+            <path class="dombra-lift__body" d="M27.6 69 C21 73, 12 84, 12 100 C12 116, 20.5 126, 32 126 C43.5 126, 52 116, 52 100 C52 84, 43 73, 36.4 69 Z" fill="rgba(224,169,109,0.08)" stroke="rgba(255,255,255,0.84)" stroke-width="1.8" stroke-linejoin="round"/>
+
+            <!-- Резонаторное отверстие (ойық) и подставка (тиек) -->
+            <circle cx="32" cy="96" r="4.8" fill="#0a0a0c" stroke="#e0a96d" stroke-width="1.5"/>
+            <line x1="24" y1="112" x2="40" y2="112" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Две натянутые вибрирующие струны -->
+            <line class="dombra-lift__str dombra-lift__str--1" x1="30.5" y1="10.5" x2="30.5" y2="112" stroke="#e0a96d" stroke-width="1.25"/>
+            <line class="dombra-lift__str dombra-lift__str--2" x1="33.5" y1="13" x2="33.5" y2="112" stroke="rgba(255,255,255,0.78)" stroke-width="1.1"/>
+
+            <!-- Светящаяся нота-бусина, взлетающая по грифу вверх -->
+            <circle class="dombra-lift__bead" cx="32" cy="96" r="3.6" fill="#e0a96d"/>
+          </svg>
+          <span class="dombra-lift__spark" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <div class="footer-bottom">
         <span>© 2026 Dombra Coffee Roasters · Almaty</span>
@@ -897,10 +1047,10 @@
   </nav>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/i18n.js?v=10"></script>
-  <script src="js/catalog-data.js?v=10"></script>
-  <script src="js/webgl-pack.js?v=10"></script>
-  <script src="js/animations.js?v=10"></script>
-  <script src="js/shop.js?v=10"></script>
+  <script src="js/i18n.js?v=23"></script>
+  <script src="js/catalog-data.js?v=23"></script>
+  <script src="js/webgl-pack.js?v=23"></script>
+  <script src="js/animations.js?v=27"></script>
+  <script src="js/shop.js?v=23"></script>
 </body>
 </html>
