@@ -1753,28 +1753,31 @@
   }
 
   .mode-switch {
+    display: flex;
+    align-items: stretch;
     width: 100%;
-    padding: 5px;
-    border-radius: 18px;
-    gap: 5px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    gap: 4px;
   }
 
   .mode-btn {
-    flex-direction: column;
+    flex: 1 1 auto;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 10px 6px;
-    min-height: 64px;
+    padding: 8px 9px;
+    min-height: 40px;
     gap: 5px;
-    border-radius: 13px;
+    border-radius: var(--radius-pill);
   }
 
   .mode-btn__icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-    font-size: 0.96rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.72rem;
   }
 
   .mode-btn__text {
@@ -1782,7 +1785,7 @@
   }
 
   .mode-btn__title {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
 
   .mode-btn__sub {
@@ -1859,9 +1862,9 @@
     padding: 2px 6px;
   }
 
-  /* Портретная витрина товара 4:4.5 и фикс перелива эквалайзера */
+  /* Компактная витрина товара 16:10 и фикс перелива эквалайзера */
   .showcase-stage {
-    aspect-ratio: 4 / 4.5;
+    aspect-ratio: 16 / 10;
   }
 
   .showcase-body {

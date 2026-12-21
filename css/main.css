@@ -4275,7 +4275,7 @@ section[id] {
   }
 
   .pack-gallery__canvas {
-    height: 340px;
+    height: 300px;
   }
 
   .pack-gallery__buy-card {
@@ -4344,6 +4344,7 @@ section[id] {
 
   .s7-bento-cards::-webkit-scrollbar,
   .drip-steps::-webkit-scrollbar,
+  .roast-steps::-webkit-scrollbar,
   .reels-grid::-webkit-scrollbar,
   .manifesto-pillars::-webkit-scrollbar {
     display: none;
@@ -4398,9 +4399,9 @@ section[id] {
     gap: 14px;
   }
 
-  /* Портретный экран ростера 4:4.6 — фото свободно дышит между датчиком и графиком */
+  /* Сбалансированный экран ростера 4:3.4 */
   .roast-visual {
-    aspect-ratio: 4 / 4.6;
+    aspect-ratio: 4 / 3.4;
     max-height: none;
     border-radius: 18px;
   }
@@ -4463,42 +4464,51 @@ section[id] {
     height: 36px;
   }
 
-  /* 4 этапа обжарки компактной сеткой 2×2 вместо 824px столба */
+  /* 4 этапа обжарки (01–04) аккуратной свайп-лентой, без тесной сетки 2×2 */
   .roast-steps {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 76vw;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
   }
 
   .roast-step {
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px;
-    gap: 6px;
-    border-radius: 14px;
+    padding: 16px 18px;
+    gap: 8px;
+    border-radius: 16px;
     text-align: left;
   }
 
   .roast-step__num {
-    font-size: 1.15rem;
+    font-size: 1.35rem;
   }
 
   .roast-step__title {
-    font-size: 0.82rem;
-    line-height: 1.22;
-    margin-bottom: 3px;
+    font-size: 0.94rem;
+    line-height: 1.24;
+    margin-bottom: 4px;
   }
 
   .roast-step__text {
-    font-size: 0.72rem;
-    line-height: 1.4;
+    font-size: 0.8rem;
+    line-height: 1.48;
   }
 
   .roast-step__metric {
     margin-top: auto;
-    font-size: 0.62rem;
-    padding: 3px 8px;
+    font-size: 0.66rem;
+    padding: 4px 10px;
   }
 
   /* === 5. DOMBRA DRIP — ПОРТРЕТНАЯ ПОДАЧА ПАЧКИ === */
@@ -4735,53 +4745,60 @@ section[id] {
     font-size: 0.9rem;
   }
 
-  /* === 9. МАНИФЕСТ («ПОЧЕМУ DOMBRA») — ПРОСТОРНЫЙ БЛОК БЕЗ СУЖЕНИЯ === */
+  /* === 9. МАНИФЕСТ («ПОЧЕМУ DOMBRA») — ПРОСТОРНАЯ ВЫСОТА + СВАЙП-ЛЕНТА ОПОР === */
   .manifesto-section {
-    padding-block: 76px;
-    min-height: 78svh;
+    padding-block: 84px;
+    min-height: 76svh;
+    display: flex;
+    align-items: center;
   }
 
   .manifesto-inner {
-    text-align: center;
+    text-align: left;
   }
 
   .manifesto-brand-word {
-    font-size: clamp(2.15rem, 11vw, 3.2rem);
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
     max-width: 100%;
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .manifesto-quote {
-    font-size: clamp(1.38rem, 6vw, 1.85rem);
-    line-height: 1.28;
-    margin-block: 20px 28px;
-    text-align: center;
+    font-size: clamp(1.28rem, 5.4vw, 1.72rem);
+    line-height: 1.3;
+    margin-block: 18px 26px;
+    text-align: left;
   }
 
   .manifesto-pillars {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 30px;
-    overflow: visible;
-    margin-inline: 0;
-    padding-inline: 0;
-    text-align: left;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78vw;
+    gap: 10px;
+    margin-top: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
   }
 
   .pillar-card {
-    padding: 24px 22px;
-    border-radius: 18px;
+    scroll-snap-align: start;
+    padding: 20px;
+    border-radius: 16px;
   }
 
   .pillar-card__title {
-    font-size: 1.18rem;
-    margin-bottom: 8px;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
   }
 
   .pillar-card p {
-    font-size: 0.88rem;
-    line-height: 1.58;
+    font-size: 0.82rem;
+    line-height: 1.52;
   }
 
   /* === 10. ФУТЕР И MOBILE DOCK === */
